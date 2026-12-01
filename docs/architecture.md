@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- |
 | M1 | 循迹采样 | sensors.cpp | 采六路、归一化、算线位置 | ADC1 ×6 | LineSample |
 | M2 | 里程 | encoder.cpp | 有符号增量、转速 | TIM2、TIM3 | WheelState ×2 |
-| M3 | 电机驱动 | motor.cpp | 指令转比较值、方向、使能 | MotorCmd ×2 | TIM1、PC_4、PC_5、PC_8 |
+| M3 | 电机驱动 | motor.cpp | 将有符号电机指令转换为 PWM 比较值，控制驱动使能 | MotorCmd ×2 | TIM1_CH1/CH2、PC_6、PC_7、PC_8 |
 | M4 | 轮速环 | control.cpp | 两路 PI | v_ref ×2、WheelState ×2 | MotorCmd ×2 |
 | M5 | 循迹 | control.cpp | 横向偏差转弯曲率 | LineSample、v | 曲率 |
 | M6 | 运动学 | control.cpp | 中心速度和曲率转轮速 | v、曲率 | v_ref ×2 |
@@ -19,7 +19,7 @@
 
 ## 数据流
 
-每个 5 ms 周期先由 M1 采集六路循迹信号，得到 `LineSample`，再由 M2 读取两轮编码器，得到 `WheelState`。M7 结合线状态、轮状态、主循环缓存的 `BleCmd` 与 `BattStatus` 决定模式、中心速度和驱动使能；M5 将横向偏差转换为曲率，M6 将中心速度与曲率转换为左右目标轮速，M4 分别闭合两路轮速 PI 环，最后由 M3 输出方向和 PWM 比较值。切换模式时清除积分，目标轮速允许为负，负逻辑 PWM 转换只在 `Motor` 内完成。M8 和 M9 在主循环运行，控制路径内不执行阻塞通信。
+每个 5 ms 周期先由 M1 采集六路循迹信号，得到 `LineSample`，再由 M2 读取两轮编码器，得到 `WheelState`。M7 结合线状态、轮状态、主循环缓存的 `BleCmd` 与 `BattStatus` 决定模式、中心速度和驱动使能。M5 将横向偏差转换为曲率，M6 将中心速度与曲率转换为左右目标轮速，M4 分别闭合两路轮速 PI 环，最后由 M3 把有符号电机指令转换为双极模式的 PWM 比较值。切换模式时清除积分，目标轮速允许为负。M8 和 M9 在主循环运行，控制路径内不执行阻塞通信。
 
 ## 时序预算
 

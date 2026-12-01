@@ -23,7 +23,7 @@ node --test tools/buggy-sim/model.test.cjs
 ## 硬件
 
 - Nucleo F401RE，STM32F401RET6，84 MHz，512 KB Flash，96 KB RAM
-- ESP 电机驱动板，unipolar，负逻辑 PWM，20 kHz
+- ESP 电机驱动板，双极模式（bipolar），20 kHz PWM
 - 两个减速电机，15:1，AEAT-601B 编码器，256 CPR，四倍频
 - 六路 TCRT5000 模拟循迹传感器，8 pin 排线
 - HM-10，USART1，9600 8N1
@@ -35,7 +35,7 @@ node --test tools/buggy-sim/model.test.cjs
 | --- | --- | --- | --- |
 | M1 | 循迹采样 | [src/sensors.cpp](src/sensors.cpp) | 采六路、归一化、算线位置 |
 | M2 | 里程 | [src/encoder.cpp](src/encoder.cpp) | 有符号增量、转速 |
-| M3 | 电机驱动 | [src/motor.cpp](src/motor.cpp) | 指令转比较值、方向、使能 |
+| M3 | 电机驱动 | [src/motor.cpp](src/motor.cpp) | 将有符号电机指令转换为 PWM 比较值，控制驱动使能 |
 | M4 | 轮速环 | [src/control.cpp](src/control.cpp) | 两路 PI |
 | M5 | 循迹 | [src/control.cpp](src/control.cpp) | 横向偏差转弯曲率 |
 | M6 | 运动学 | [src/control.cpp](src/control.cpp) | 中心速度和曲率转轮速 |
