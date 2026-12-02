@@ -13,7 +13,7 @@ Nucleo F401RE（STM32F401RET6）。
 | Analog A+ | PC_4 | ADC1_IN14，经差分放大 |
 | Analog B+ | PB_1 | ADC1_IN9，经差分放大 |
 | 编码器左 A/B | PA_0 / PA_1 | TIM2，编码器模式 X4，32 位 |
-| 编码器右 A/B | PA_6 / PA_7 | TIM3，编码器模式 X4，16 位 |
+| 编码器右 A/B | PA_6 / PA_7 | TIM5，编码器模式 X4，16 位 |
 | S1 | PA_4 | ADC1_IN4 |
 | S2 | PB_0 | ADC1_IN8 |
 | S3 | PC_0 | ADC1_IN10 |
