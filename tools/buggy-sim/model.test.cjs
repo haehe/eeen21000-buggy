@@ -155,6 +155,62 @@ test('mounting changes alter line sampling and the first part entering a finite 
   assert.equal(model.clearance(approach,model.footprint(c),model.gate),null);
 });
 
+test('current CAD car uses the measured wheel track, component envelope and nose clearance',()=>{
+  const preset=vm.runInContext('cadVehicleDesign()',context);
+  const c=model.conf('A',preset),parts=model.footprint(c);
+  assert.equal(c.vehicleModel,'currentCad');
+  near(c.axle,194.8,1e-9);near(c.driveDiameter,82,1e-9);near(c.tyre,39.27,1e-9);
+  near(c.gear,15,1e-9);near(c.height,114.53,1e-9);
+  near(c.casterX,78.26,1e-9);near(c.ballDiameter,20.2,1e-9);
+  const plate=model.planBounds(parts[0]),whole=model.planBounds(parts.flat());
+  near(plate.width,125,1e-9);near(plate.back,-19.32,1e-9);near(plate.front,130.68,1e-9);
+  near(whole.front,150.20,1e-9);near(whole.back,-41,1e-9);
+  near(whole.width,234.07,.011);
+  const narrow={x:0,y:0,a:0,length:5,half:140};
+  // A short slot at the axle sees the tyres; one at the nose sees the front controller.
+  near(model.clearance({x:0,y:0,a:0},parts,narrow),140-117.03,.006);
+  near(model.clearance({x:-145,y:0,a:0},parts,narrow),140-35.13,.01);
+  const lowWall=model.footprint(c,50);
+  assert.equal(model.clearance({x:-145,y:0,a:0},lowWall,narrow),null);
+  near(model.clearance({x:-125,y:0,a:0},lowWall,narrow),140-58.3,1e-9);
+  assert.equal(model.clearance({x:-151,y:0,a:0},parts,narrow),null);
+  assert.equal(model.conf('A').axle,130);
+  assert.equal(model.conf('B').layout,'distributed');
+});
+
+test('current CAD channels sample and cross the finish at the six installed coordinates',()=>{
+  const preset=vm.runInContext('cadVehicleDesign()',context);
+  const c=model.conf('A',{...preset,spatial:'box',spot:1,line:2});
+  const centres=[
+    [-36.371,120.645],[-21.372,120.830],[-6.373,121.016],
+    [5.626,121.164],[20.625,121.349],[35.623,121.534]
+  ];
+  assert.equal(c.positions.length,centres.length);near(c.sensorHeight,8,1e-9);
+  const track=model.course('gap',c);track.paint=model.paintTrack(track,c.line);
+  centres.forEach(([right,forward],i)=>{
+    near(c.positions[i].right,right,1e-9);near(c.look+c.positions[i].forward,forward,1e-9);
+    const atCentre={x:200-forward,y:-right,a:0};
+    const reading=model.sense(atCentre,c,track);
+    assert.equal(reading.hits,1);assert.ok(reading.ns[i]>.99);
+    const before={...atCentre,x:track.end.x-forward-.001},after={...before,x:before.x+.002};
+    assert.equal(model.crossesLineEnd(before,after,c,track.end),true);
+    assert.equal(model.crossesLineEnd({...before,x:before.x-.001},before,c,track.end),false);
+  });
+});
+
+test('current CAD replay integrates wheel commands using measured diameter and track',()=>{
+  const preset=vm.runInContext('cadVehicleDesign()',context);
+  const c=model.conf('B',{...preset,algorithm:'custom'});
+  const run=model.simulate(c,'gap','full',()=>[.2,.1]);
+  const [start,next]=run.frames;
+  assert.ok(next);
+  near(start.leftRPM,200*60/(82*Math.PI),1e-9);
+  near(start.rightRPM,100*60/(82*Math.PI),1e-9);
+  near(next.a-start.a,(200-100)*model.dt/194.8,1e-12);
+  near(next.distance-start.distance,150*model.dt,1e-12);
+  near(start.ball.right,(200-100)*78.26/194.8,1e-9);
+});
+
 test('front and rear rows see the same continuous stripe but cross a break independently',()=>{
   const opts={spatial:'box',pitch:8},row=model.conf('A',opts);
   const stagger=model.conf('B',{...opts,layout:'stagger'});
@@ -606,4 +662,65 @@ test('custom wheel commands govern motion, observation, reverse blind distance a
   assert.equal(invalid.frames.at(-1).left,0);
   const heavy=model.simulate({...c,mass:1000},'s','full',()=>[.5,.5]);
   assert.equal(heavy.reason,'supply');near(heavy.frames.at(-1).distance,0,0);
+});
+
+test('Group 52 trials use the fixed geometry after A/B edits and delay wheel commands by whole samples',()=>{
+  const local = vm.createContext({});
+  vm.runInContext(script,local);
+  const {trialConfig,simulate}=vm.runInContext(`Object.assign(designs.A,{pitch:16,algorithm:'custom',layout:'distributed'});
+    Object.assign(shared,{regime:'free',speed:.8,startYaw:10,threshold:.65});({trialConfig,simulate})`,local);
+  for(const ticks of [0,1,2,4]){
+    const c=trialConfig(40,15,.5,ticks);
+    assert.equal(c.look,62);assert.equal(c.sensorHeight,8);assert.equal(c.pitch,10);assert.equal(c.positions.length,6);
+    assert.equal(c.algorithm,'idealPD');assert.equal(c.threshold,.5);assert.equal(c.startYaw,0);assert.equal(c.regime,'course');
+    const run=simulate(c,'gap');
+    const f=run.frames[ticks];assert.ok(f.left!==f.right);
+    for(let i=0;i<ticks;i++)assert.equal(run.frames[i].distance,0);
+    near(f.distance,0,1e-12);near(run.frames[ticks+1].distance,2.5,1e-10);
+  }
+});
+
+test('Group 52 trials can use the measured CAD car independently of A/B and the legacy fixture',()=>{
+  const local=vm.createContext({});vm.runInContext(script,local);
+  const trialConfig=vm.runInContext("Object.assign(designs.A,{axle:310,gear:1}); trialConfig",local);
+  const cad=trialConfig(40,-15,.4,2,'dr2','currentCad'),original=trialConfig(40,-15,.4,2,'dr2');
+  near(cad.axle,194.8,1e-9);near(cad.gear,15,1e-9);
+  near(cad.look+cad.positions[5].forward,121.534,1e-9);near(cad.positions[5].right,35.623,1e-9);
+  assert.equal(cad.controlRef,40);assert.equal(cad.startOffset,-15);assert.equal(cad.delayTicks,2);
+  assert.equal(cad.steeringTuning,'dr2');assert.equal(cad.speed,.4);
+  assert.equal(original.axle,130);assert.equal(original.look,62);
+});
+
+test('R50 differential drive agrees with analytic arcs, straight travel and a pure pivot',()=>{
+  // Wheel speeds in mm/s, wheel centre spacing 130 mm, right-positive yaw.
+  const origin={x:0,y:0,a:0}, speed=500, T=Math.PI/20;
+  for(const direction of [-1,1]){
+    const l=speed*(1+direction*65/50),r=speed*(1-direction*65/50);
+    const end=model.advance(origin,(l+r)/2,(l-r)/130,T);
+    near(end.x,50,1e-10);near(end.y,direction*50,1e-10);near(end.a,direction*Math.PI/2,1e-12);
+  }
+  const straight=model.advance(origin,500,0,.005);
+  near(straight.x,2.5,1e-12);near(straight.y,0,1e-12);
+  const spin=model.advance(origin,0,1000/130,.005);
+  near(Math.hypot(spin.x,spin.y),0,1e-12);near(spin.a,1/26,1e-12);
+});
+
+test('blind stop occurs on the first sample at or beyond 20 mm at a non-divisible step length',()=>{
+  const c=model.conf('A',{algorithm:'custom',speed:.47});
+  const run=model.simulate(c,'gap','full',s=>{s.source='none';s.e=null;return [.47,.47];});
+  assert.equal(run.reason,'lost');near(run.frames.at(-2).blind,18.8,1e-9);
+  near(run.frames.at(-1).blind,21.15,1e-9);near(run.frames.at(-1).t,.045,1e-12);
+});
+
+test('DR2 steering settings affect derivative response and the signed curvature cap independently',()=>{
+  const scope=vm.createContext({});vm.runInContext(script,scope);
+  const {trialConfig,makeController}=vm.runInContext('({trialConfig,makeController})',scope);
+  for(const [name,kd,limit] of [['original',.008,.035],['dr2',.032,.030]]){
+    const config=trialConfig(62,0,.5,0,name),step=makeController(config);
+    const curv=(left,right)=>(left-right)/(config.speed*config.axle);
+    near(curv(...step({source:'steer',e:0},2.5)),0,1e-12);
+    near(curv(...step({source:'steer',e:1},2.5)),2/62**2+kd*(1/2.5)*(.005/.025),1e-12);
+    near(curv(...step({source:'steer',e:100},2.5)),limit,1e-12);
+    near(curv(...step({source:'steer',e:-100},2.5)),-limit,1e-12);
+  }
 });

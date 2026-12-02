@@ -1,78 +1,154 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小车设计对比 · EEEN21000</title>
-<style>
-:root{color-scheme:light;--ink:#232c32;--sub:#546068;--rule:#bdc6cb;--paper:#f7f8f8;--a:#236893;--b:#a25221;--mono:ui-monospace,Menlo,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:#e6e9eb;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-header{background:#30373d;color:white}header>div,main{max-width:1590px;margin:auto}header>div,.bar,nav,.pair-label{display:flex;gap:12px;align-items:center}header>div{padding:9px 15px}h1,h2,h3,p{margin:0}h1{font-size:18px;font-weight:620}header small{font:12px var(--mono);color:#c5ced3}header button{margin-left:auto;color:#26323b}
-main{padding:9px 12px 25px}nav{gap:0;border-bottom:1px solid #98a5ae;margin-bottom:8px;overflow:auto}button,select,input{color:inherit;font:inherit}button,select,input[type=number]{font-size:13px;background:#fff;border:1px solid #a3b0b9;border-radius:3px;padding:3px 7px}button,select{cursor:pointer;min-height:29px}button:hover{background:#e1e8ec}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #2682be;outline-offset:2px}nav button{padding:7px 17px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;white-space:nowrap}nav button[aria-pressed=true]{border-color:var(--a);background:#f8f9f9;font-weight:700;color:#184f72}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:9px;align-items:start}.work,aside,.sources{min-width:0;background:var(--paper);border:1px solid var(--rule)}.bar{justify-content:space-between;flex-wrap:wrap;padding:7px 11px;border-bottom:1px solid var(--rule);background:#f0f2f3}h2{font-size:15px}h3{font-size:13px}.pad{padding:9px 12px}.small,small{font-size:12px;color:var(--sub)}.mono,output,td:not(:first-child){font-family:var(--mono);font-variant-numeric:tabular-nums}.controls{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:7px 11px;border-block-end:1px solid var(--rule)}.controls label{font-size:12px}.controls output{color:var(--ink);font-size:12px}.controls input[type=range]{vertical-align:middle;max-width:125px}.controls input[type=number]{width:58px}.grow{flex:1;min-width:110px;max-width:none!important}input[type=range]{accent-color:var(--a)}
-.twins{display:grid;grid-template-columns:1fr 1fr}.pane{min-width:0}.pane+.pane{border-left:1px solid var(--rule)}.pair-label{background:#e9eef1;padding:4px 10px;gap:8px;font-size:12px}.pair-label strong,.ca{color:var(--a)}.pair-label.b strong,.cb{color:var(--b)}.pair-label.b{background:#f2ece6}canvas{display:block;width:100%}.boardplot{height:144px}.cadplot{height:207px}.heatplot{height:168px}.raceplot{height:clamp(190px,25vw,300px);background:#262c30}.scopeplot{height:135px}.strip{height:110px}.read{font:12px/1.65 var(--mono);padding:4px 9px;min-height:27px}.section{font-size:14px;padding:7px 11px;border-block:1px solid var(--rule);background:#eef1f2}.band{display:inline-block;width:12px;height:9px;margin:0 3px 0 8px}.metrics{width:100%;border-collapse:collapse;font-size:13px}.metrics th,.metrics td{padding:5px 10px;border-bottom:1px solid #d8dfe2;text-align:right}.metrics th:first-child,.metrics td:first-child{text-align:left}.metrics th{font-size:12px;font-weight:650}.metrics td{width:28%}.metrics td:first-child{width:44%}.metrics caption{text-align:left;padding:6px 10px;color:var(--sub);font-size:12px}.alert{color:#963c21}.fields{padding:0 10px}.field{display:grid;grid-template-columns:minmax(90px,1fr) 61px 61px;gap:5px;align-items:center;border-bottom:1px solid #dde2e5;padding:5px 0;font-size:12px}.field input{width:100%;font:12px var(--mono);text-align:right}.fields h3{margin-top:9px}.field small{font-size:10px}.field strong{text-align:right}.foot{margin:6px 10px;color:var(--sub);font-size:12px}.sources{padding:13px 16px}.sources h2,.sources h3{margin:8px 0 4px}.sources p{max-width:100ch;margin:6px 0}.sources table{max-width:850px}.sources #fitData{overflow-x:auto}a{color:#215d84}.status{font-size:12px;color:var(--sub);padding:5px 10px}.primary{background:#245c83;color:white;border-color:#245c83}.primary:hover{background:#174869}[hidden]{display:none!important}
-@media(max-width:880px){.layout{grid-template-columns:1fr}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.fields h3,.field.heading{grid-column:1/-1}.boardplot{height:130px}}@media(max-width:600px){main{padding:5px}.fields{display:block}header>div{padding:7px}header small{display:none}nav button{padding:7px 9px}.twins{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--rule)}.metrics td,.metrics th{padding:4px 5px}.scopeplot{height:105px}.raceplot{height:185px}.boardplot{height:100px}.cadplot{height:170px}.heatplot{height:145px}.bar,.pad,.controls{padding:6px 8px}}
-.board-toolbar{display:flex;align-items:flex-start;gap:10px;padding:7px 10px 0}.board-toolbar details{flex:1;min-width:0}.board-toolbar summary{cursor:pointer;font-size:12px;line-height:27px}.coordinates{width:100%;table-layout:fixed;font-size:11px}.coordinates th{font-weight:500}.coordinates input{width:100%;min-width:0;text-align:center;padding:3px 0;font:11px var(--mono);appearance:textfield}.coordinates input::-webkit-inner-spin-button{display:none}.boardplot{touch-action:none;height:170px;cursor:crosshair}@media(max-width:1150px){.board-toolbar{flex-wrap:wrap}.board-toolbar details[open]{flex-basis:100%}}
-.board-toolbar{flex-wrap:wrap}.board-toolbar details[open]{flex-basis:100%}.coordinates td,.coordinates th{text-align:left}.coordinates th:first-child,.coordinates th:last-child{width:13%}.coordinates select{max-width:100%;font-size:12px}.coordinates input{padding:4px 1px}.boardplot{height:248px}.read{overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="./workbench.css"><script src="./locale.js"></script><script src="./controller-files.js"></script></head><body>
-<header><div><h1>循迹小车仿真</h1><small>EEEN21000 / GROUP 52</small><div class="header-actions"><select id="language" data-language aria-label="Language / 语言"><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en-GB" lang="en-GB">English (UK)</option></select><button id="export">导出当前对比 CSV</button></div></div></header>
-<main><nav aria-label="分析视图"><button data-view="pcb">传感器布局</button><button data-view="cad">CAD 几何</button><button data-view="race">整车回放</button><button data-view="sweep">参数扫描</button><button data-view="source">数据与假设</button></nav>
-<div id="conditions" class="controls"><label>工况 <select id="regime"><option value="course">课程工况</option><option value="free">自由工况</option></select></label><details><summary>赛道尺寸</summary><div class="controls" id="trackFields"></div></details><small role="status" id="courseStatus"></small></div>
+<title>EEEN21000 循迹小车仿真</title>
+<link rel="stylesheet" href="./workbench.css?v=a95b02079d83"><script src="./locale.js?v=9317ef6a381d"></script><script src="./controller-files.js?v=39a2f294a449"></script><script src="./pd-trials.js?v=69698c0e11b2"></script></head><body>
+<header>
+  <div class="menubar">
+    <h1>循迹小车仿真</h1>
+    <div id="menus" class="menus"></div>
+    <span id="documentStatus" class="document-status"></span>
+    <select id="language" data-language aria-label="Language / 语言"><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en-GB" lang="en-GB">English (UK)</option></select>
+  </div>
+  <div class="toolbar">
+    <div class="viewport-strip" id="viewportStrip">
+      <div class="design-selector toolgroup" role="group" aria-label="显示方案">
+        <button data-design-mode="A" aria-pressed="true" title="方案 A" aria-label="方案 A"></button>
+        <button data-design-mode="B" aria-pressed="false" title="方案 B" aria-label="方案 B"></button>
+        <button data-design-mode="both" aria-pressed="false" title="并排比较" aria-label="并排比较"></button>
+      </div>
+      <div class="toolgroup">
+        <button id="inspectorToggle" aria-expanded="true" aria-controls="properties" title="参数面板" aria-label="参数面板"></button>
+        <button id="toolbarFit" title="显示整车" aria-label="显示整车"></button>
+      </div>
+    </div>
+    <div id="conditions" class="toolbar-fields">
+      <label>工况 <select id="regime"><option value="course">课程工况</option><option value="free">自由工况</option></select></label>
+      <div id="quickTrack"></div>
+      <details class="flyout"><summary>赛道尺寸</summary><div class="controls" id="trackFields"></div></details>
+    </div>
+    <button class="primary run-command" id="runCommand" aria-keyshortcuts="F5"><span>运行仿真</span><kbd>F5</kbd></button>
+  </div>
+</header>
+<main>
+<nav aria-label="分析视图"><button data-view="pcb">传感器布局</button><button data-view="cad">CAD 几何</button><button data-view="race">整车回放</button><button data-view="trials">Group 52 转向试验</button><button data-view="sweep">参数扫描</button><button data-view="source">数据与假设</button></nav>
+<div class="vehicle-models" id="vehicleModels" role="group" aria-label="车型">
+  <strong>车型</strong>
+  <label id="scanVehicleDesign" hidden>扫描方案 <select id="scanDesign"><option>A</option><option>B</option></select></label>
+  <label data-model-design="A">方案 A <select id="vehicleModelA" aria-label="方案 A 车型"><option value="custom">自定义</option><option value="currentCad">Group 52 当前实车（CAD）</option></select></label>
+  <label data-model-design="B">方案 B <select id="vehicleModelB" aria-label="方案 B 车型"><option value="custom">自定义</option><option value="currentCad">Group 52 当前实车（CAD）</option></select></label>
+</div>
 <div class="layout" id="layout" data-design="A"><section class="work">
-<div class="viewport-strip" id="viewportStrip"><div class="design-selector" role="group" aria-label="显示方案"><button data-design-mode="A" aria-pressed="true">方案 A</button><button data-design-mode="B" aria-pressed="false">方案 B</button><button data-design-mode="both" aria-pressed="false">并排比较</button></div><button id="inspectorToggle" aria-expanded="true" aria-controls="properties">参数面板</button></div>
 <div id="pcbView">
 <div class="instrument-bar"><div class="bar"><h2>TCRT5000 布局</h2><span class="instrument-type">X ↑　Y →　mm</span></div>
-<details class="setup"><summary>光学设置</summary><div class="controls"><label>光学模型 <select data-shared="spatial"></select></label><label>照明 <select data-shared="light"></select></label><label>白线 <input type="number" step="any" data-shared="line"> mm</label><label class="boxField">均匀核宽 <select data-shared="spot"></select></label><label>判定阈值 <select data-shared="threshold"></select></label></div></details>
+<details class="setup"><summary>光学设置</summary><div class="controls"><label>光学模型 <select data-shared="spatial"></select></label><label>照明 <select data-shared="light"></select></label><label>白线 <input type="number" step="any" data-shared="line"> <small class="unit">mm</small></label><label class="boxField">均匀核宽 <select data-shared="spot"></select></label><label>判定阈值 <select data-shared="threshold"></select></label></div></details>
 </div><div class="twins" id="boards"></div>
 <div class="dock-tabs" role="group" aria-label="读数区"><button data-target="scanDock" aria-pressed="true">直线横移</button><button data-target="pcbData" aria-pressed="false">测量结果</button></div><div id="scanDock"><h3 class="section dock-caption">直线横移 <small>　触发通道数</small></h3>
 <canvas class="strip" id="capture" aria-label="方案 A、B 随横向位置变化的零路、单路和多路区间"></canvas>
-<div class="controls"><label for="shift">白线横移</label><input class="grow" id="shift" type="range" min="-70" max="70" step=".5" value="0"><output id="shiftValue"></output><small><i class="band" style="background:#e1e4e6"></i>0 路<i class="band" style="background:#b7cbd7"></i>1 路<i class="band" style="background:#416b83"></i>≥2 路</small></div>
+<div class="controls"><label for="shift">白线横移</label><input class="grow" id="shift" type="range" min="-70" max="70" step=".5" value="0"><output id="shiftValue"></output><small id="captureIssue" class="alert" role="status"></small></div>
 </div><div id="pcbData" hidden><div id="physicsHint" class="foot"></div><div id="pcbMetrics"></div><p class="foot">¹ 两侧孔均放在封装外侧，按裸孔直径计算。</p><div class="section">线宽与光斑扫描</div><p class="pad" id="trade"></p><details class="pad"><summary>各工况读数</summary><div id="sensitivity"></div></details></div>
 </div>
 <div id="cadView" hidden><div class="bar"><h2>CAD 几何</h2><small><span id="gateLabel"></span></small></div>
-<div class="drawing-tabs" role="group" aria-label="CAD 视图"><button data-target="cadPlan" aria-pressed="true">整车尺寸图</button><button data-target="cadPose" aria-pressed="false">窄道净空</button><button data-target="cadTurn" aria-pressed="false">转弯占地</button></div><div id="cadPlan"><div class="controls"><button id="fitPlan">适合整车</button><small>后轴中心为原点，X 向前，Y 向右。尺寸单位 mm。</small></div><div class="twins" id="plans"></div></div><div id="cadPose" hidden><div class="controls" id="poseFields"></div><div class="twins" id="poses"></div></div><div id="cadTurn" hidden><h3 class="section">转弯占地</h3><div class="controls"><label>后轴中心轨迹半径 <input id="turnInputradius" type="number" step="any" min="0" value="0"> mm</label><label>转角 <input id="turnInputangle" type="number" min="-360" max="360" step="any" value="180"> °</label></div><div class="twins" id="turns"></div><p class="foot">半径为零时绕后轴中心原地转向，负角左转。A、B 两图同一比例。虚线框给出整个转动过程在初始车头方向及其横向所需的空间，实色车身为终点姿态。</p></div>
-<div class="dock-tabs" role="group" aria-label="读数区"><button data-target="cadData" aria-pressed="true">测量结果</button><button data-target="cadMap" aria-pressed="false">偏航范围</button><button data-target="cadOutline" aria-pressed="false">底板轮廓</button></div><div id="cadData"><div id="cadMetrics"></div></div><div id="cadMap" hidden><div class="twins" id="maps"></div><p class="foot">点图可选姿态，蓝灰色为有净空区域</p></div><div id="cadOutline" hidden><details open class="pad"><summary>底板轮廓</summary><p>沿底板边缘依次输入顶点，每行一组向前、向右坐标（mm）。最靠后的点定义后缘，向右为正，车身中心线为零。改底板长或宽时，顶点沿对应方向缩放。</p><div class="twins" id="outlines"></div></details><p class="foot">窄点下限 280 mm 来自 Canvas §1.4。轮径初值 76 mm 来自组内 DR1 实测。底板、轮距、轮座和安装坐标取当前 A/B 输入。</p></div></div>
+<div class="drawing-tabs" role="group" aria-label="CAD 视图"><button data-target="cadPlan" aria-pressed="true">整车尺寸图</button><button data-target="cadPose" aria-pressed="false">窄道净空</button><button data-target="cadTurn" aria-pressed="false">转弯占地</button></div><div id="cadPlan"><div class="controls"><button id="fitPlan">显示整车</button><small>后轴中心为原点，X 向前，Y 向右。尺寸单位 mm。</small></div><div class="twins" id="plans"></div></div><div id="cadPose" hidden><div class="controls" id="poseFields"></div><div class="twins" id="poses"></div></div><div id="cadTurn" hidden><h3 class="section">转弯占地</h3><div class="controls"><label>后轴中心轨迹半径 <input id="turnInputradius" type="number" step="any" min="0" value="0"> <small class="unit">mm</small></label><label>转角 <input id="turnInputangle" type="number" min="-360" max="360" step="any" value="180"> <small class="unit">°</small></label></div><div class="twins" id="turns"></div><p class="foot">半径设为零，小车就绕后轴中心原地转向。转角为负时向左转。A、B 两图的比例尺相同。虚线框沿初始车头方向和横向标出整个转弯所需的空间，实色车身表示转弯结束时的位置。</p></div>
+<div class="dock-tabs" role="group" aria-label="读数区"><button data-target="cadData" aria-pressed="true">测量结果</button><button data-target="cadMap" aria-pressed="false">偏航范围</button><button data-target="cadOutline" aria-pressed="false">底板轮廓</button></div><div id="cadData"><div id="cadMetrics"></div></div><div id="cadMap" hidden><div class="twins" id="maps"></div><p class="foot">点击图中任一点可选择姿态。蓝灰色表示车身与侧墙之间有余量。</p></div><div id="cadOutline" hidden><details open class="pad"><summary>底板轮廓</summary><p>沿底板边缘依次输入顶点，每行填写向前、向右两个坐标，单位为 mm。最靠后的顶点决定底板后缘。横向坐标从车身中心线起算，向右为正。修改底板长或宽时，顶点也沿该方向按比例移动。</p><div class="twins" id="outlines"></div></details><p class="foot">Canvas §1.4 规定窄道至少宽 280 mm。默认轮径 76 mm 是 Group 52 在 DR1 中记录的实测值。底板、轮距、轮座和安装位置取自各自方案。</p></div></div>
 <div id="raceView" hidden><div class="instrument-bar"><div class="bar"><h2>整车回放</h2><label>路段 <select id="scenario"><option value="s">S 弯 / 窄道</option><option value="left">左弯 / 窄道</option><option value="right">右弯 / 窄道</option><option value="gap">直道 / 断线</option><option value="extreme">综合极限赛道</option></select></label></div>
-<details class="setup"><summary>运行设置</summary><div class="controls"><label>光学模型 <select data-shared="spatial"></select></label><label>照明 <select data-shared="light"></select></label><label>白线 <input type="number" step="any" data-shared="line"> mm</label><label class="boxField">均匀核宽 <select data-shared="spot"></select></label><label>阈值 <select data-shared="threshold"></select></label><label>纵向核倍率 <select data-shared="aspect"></select></label><label>P / PD 参考距离 <select data-shared="controlRef"></select></label><label>轮速上限 <select data-shared="wheelCap"></select></label><label>车速 <select data-shared="speed"></select></label><label>起步横偏 <select data-shared="startOffset"></select></label><label>起步偏航 <select data-shared="startYaw"></select></label></div></details>
-</div><div id="raceStartFields" class="controls" hidden><label>试跑范围 <select id="raceStart"></select></label><small id="courseLength"></small><details><summary>赛道工况</summary><p class="foot">1 起步　2 强光、6 mm 断线与 4 mm 接缝　3 双向 R50 交错弯　4 每 50 mm 最多折转 45°　5 上坡 17.9°　6 双侧距线 140 mm、挡墙高 50 mm、隧道高 200 mm　7 下坡 17.9°　8 两个 R50 直角弯　9 单次 BLE 掉头。线宽分段取 14、17、20 mm。可输入材料反射标定；台阶冲击与制动距离待实测。决赛可能出现更急弯道和其他障碍，课程未公布尺寸。</p></details></div><div class="controls"><button id="sameCar">用 A 的硬件并排比较算法</button><details><summary>自定义算法接口</summary><p>下载模板，将循迹逻辑写入 step，每 5 ms 读取探头并用 wheels 输出左右轮速度（m/s）。可用静态变量保存跨帧状态，每次试跑重新初始化。首次导入 C/C++ 源码需联网加载 Clang，编译在浏览器内完成。也可导入使用同一接口的 .wasm 文件。</p><button id="controllerTemplate">下载 C/C++ 模板</button></details></div><div class="twins" id="races"></div><div class="controls"><button class="primary" id="play">▶ 运行</button><button id="rewind">回起点</button><select id="rate" aria-label="回放倍率"><option value=".25">¼×</option><option selected value=".5">½×</option><option value="1">1×</option></select><input id="time" class="grow" type="range" min="0" step="1" aria-label="回放时间"><output id="clock"></output></div>
-<div class="dock-tabs" role="group" aria-label="读数区"><button data-target="scopeDock" aria-pressed="true">传感器响应</button><button data-target="runData" aria-pressed="false">测量结果</button></div><div id="scopeDock"><div id="scopes" class="twins"></div></div><div id="runData" hidden><div id="raceMetrics"></div><div class="controls" id="events"></div><p class="foot">每 5 ms 读取探头。原模型 PD 和比例 P 在失线时保持上次曲率，Group 48 按记忆方向寻线。自定义程序决定轮速，可自行报告判线状态。连续盲行 20 mm 时中止，重新检测到线后清零。波形虚线表示单路触发阈值。短赛道在控制探头越过线尾时完成，综合赛道返程越过线尾后按盲行距离发停车指令。</p></div></div>
+<details class="setup"><summary>运行设置</summary><div class="controls"><label>光学模型 <select data-shared="spatial"></select></label><label>照明 <select data-shared="light"></select></label><label>白线 <input type="number" step="any" data-shared="line"> <small class="unit">mm</small></label><label class="boxField">均匀核宽 <select data-shared="spot"></select></label><label>阈值 <select data-shared="threshold"></select></label><label>纵向核倍率 <select data-shared="aspect"></select></label><label>P / PD 参考距离 <select data-shared="controlRef"></select></label><label>轮速上限 <select data-shared="wheelCap"></select></label><label>车速 <select data-shared="speed"></select></label><label>起步横偏 <select data-shared="startOffset"></select></label><label>起步偏航 <select data-shared="startYaw"></select></label></div></details>
+</div><div id="raceStartFields" class="controls" hidden><label>试跑范围 <select id="raceStart"></select></label><small id="courseLength"></small><details><summary>赛道工况</summary><p class="foot">第 1 段起步。第 2 段有强光、6 mm 断线和 4 mm 接缝。第 3 段是双向 R50 交错弯，第 4 段每 50 mm 最多转 45°。第 5 段上坡 17.9°，第 6 段的侧墙距线各 140 mm、墙高 50 mm、隧道高 200 mm，第 7 段下坡 17.9°。第 8 段有两个 R50 直角弯，第 9 段用 BLE 触发一次掉头。</p><p class="foot">各段白线宽 14、17 或 20 mm，可输入实测的材料反射读数。模型未计入台阶冲击和发出停车指令后的制动距离。决赛还可能有更急的弯道和其他障碍，课程资料未给出尺寸。</p></details></div><div class="controls"><button id="sameCar">用 A 的硬件并排比较算法</button><details><summary>自定义算法接口</summary><p>下载模板，在 step 中编写循迹算法。函数每 5 ms 读取一次探头，通过 wheels 输出左右轮速度（m/s）。静态变量可在两次调用之间保留数值，每次试跑开始时重置。首次导入 C/C++ 源码时，浏览器会联网下载 Clang 并在本地编译。也可以直接导入同一接口的 .wasm 文件。</p><button id="controllerTemplate">下载 C/C++ 模板</button></details></div><div class="twins" id="races"></div><div class="controls"><button class="primary" id="play">运行</button><button id="rewind">回起点</button><select id="rate" aria-label="回放倍率"><option value=".25">¼×</option><option selected value=".5">½×</option><option value="1">1×</option></select><input id="time" class="grow" type="range" min="0" step="1" aria-label="回放时间"><output id="clock"></output></div>
+<div class="dock-tabs" role="group" aria-label="读数区"><button data-target="scopeDock" aria-pressed="true">传感器响应</button><button data-target="runData" aria-pressed="false">测量结果</button></div><div id="scopeDock"><div id="scopes" class="twins"></div></div><div id="runData" hidden><div id="raceMetrics"></div><div class="controls" id="events"></div><p class="foot">每 5 ms 采样一次，波形虚线是各探头的触发阈值。丢线后，内置 PD 和比例 P 保持上一次的曲率，Group 48 算法向上次检测到白线的一侧寻线。自定义算法自行设定轮速，也可以报告是否检测到白线。</p><p class="foot">连续盲行达到 20 mm 时中止试跑，重新检测到白线就清零盲行距离。短赛道在控制探头越过线尾时结束。综合赛道返程时，控制探头已越过线尾且连续盲行已达 20 mm，才会发出停车指令。越过线尾时盲行距离继续累计。</p></div></div>
+<section id="trialsView" hidden aria-labelledby="trialTitle">
+<div class="trial-top"><div><h2 id="trialTitle">Group 52 转向试验</h2><p id="trialGeometry">六个探头排成一行，间距 10 mm，离地 8 mm。整排探头位于驱动轴前方 62 mm。</p></div>
+<div class="trial-actions"><label>试验车型 <select id="trialVehicle"><option value="draft">控制草案车型</option><option value="currentCad">Group 52 当前实车（CAD）</option></select></label><label>转向参数 <select id="trialTuning"><option value="original">模拟器原值</option><option value="dr2">DR2 草案</option></select></label><label>车速 <select id="trialSpeed"><option value="0.4">0.4 m/s</option><option value="0.5" selected>0.5 m/s</option></select></label>
+<label>循迹指令延迟 <select id="trialDelay"><option value="0">0 ms</option><option value="1">5 ms</option><option value="2">10 ms</option><option value="4">20 ms</option></select></label><button id="trialRun" class="primary">运行 12 组</button><button id="trialCancel" hidden>停止计算</button></div></div>
+<div class="trial-body"><div class="trial-cases">
+<div class="bar"><h3>全程往返结果</h3><output id="trialProgress" role="status"></output></div>
+<table class="trial-matrix"><caption>每一行使用同一个 PD 参考距离，每一列使用同一个起步横偏。点击任一结果可看回放。</caption><thead><tr><th scope="col">PD / mm</th><th scope="col">−15 mm</th><th scope="col">0 mm</th><th scope="col">+15 mm</th></tr></thead><tbody id="trialCells"></tbody></table>
+<div class="controls"><button id="trialCSV" disabled>导出试验汇总 CSV</button><button id="trialAudit">查看模型检验结果</button></div>
+<details class="pad trial-assumptions"><summary>试验设置与假设</summary><p>12 组试验使用同一辆车、同一套室内标定和内置 PD。起步偏航为零，设定车速全程不变。在这里切换车型不会改动方案 A、B。</p><p>每增加 5 ms 延迟，左右轮就晚一拍执行循迹指令。掉头时单独控制轮速，返程开始时清空排队的指令。切换延迟档位，可以比较小车是否丢线、在哪一段丢线。实车延迟尚未测量。</p><p>参考距离 L 只影响比例增益 Kp = 2/L²。模拟器默认 Kd 为 0.008/mm，曲率上限为 ±0.035/mm。DR2 草案分别取 0.032/mm 和 ±0.030/mm。两组参数都使用 20 ms 微分滤波。8 mm 离地高度的横向响应由台架数据外推。停车检查采用发出停车指令时的车身位置。</p><p>每帧的轮速用于计算小车到下一帧的位置，因此最后一帧没有轮速区间。浅橙色表示丢线，水平点线是探头阈值。</p></details>
+</div><div class="trial-detail"><div class="bar"><h3 id="trialDetailTitle" tabindex="-1">试跑回放</h3><button id="trialBack">返回矩阵</button><span class="mono" id="trialCaseLabel"></span></div>
+<p class="pad" id="trialEmpty">第一组跑完后就能查看回放。</p>
+<div id="trialPlayer" hidden><div class="trial-plot-grid"><div><div class="trial-plot-title">车身与白线</div><canvas id="trialMap" aria-label="所选帧附近的赛道、车身与探头"></canvas></div><div><div class="trial-plot-title">探头与轮速 <span class="trial-legend"><i></i>左轮 <i></i>右轮 <b></b>失线区间</span></div><canvas id="trialScope" aria-label="同一时间轴上的探头响应和左右轮速"></canvas></div></div>
+<div class="controls trial-playback"><button id="trialPlay">播放</button><button id="trialPrev" aria-label="上一帧">−5 ms</button><button id="trialNext" aria-label="下一帧">+5 ms</button><label class="trial-time">回放时间 <input id="trialTime" type="range" step="1" min="0" value="0"></label><output id="trialClock"></output></div>
+<div class="controls"><label>事件 <select id="trialEvent"></select></label><button id="trialLoss">最后一次丢线</button><button id="trialTrace">导出本次逐帧 CSV</button></div>
+<dl id="trialValues" class="trial-values"></dl>
+</div></div></div></section>
 <div id="sweepView" hidden><div class="bar"><h2>参数扫描</h2><button id="scanCSV" disabled>导出扫描 CSV</button></div>
-<div class="controls"><label>方案 <select id="scanDesign"><option>A</option><option>B</option></select></label><label>循迹算法 <select id="scanAlgorithm"></select></label><label>路段 <select id="scanScenario"><option value="s">S 弯 / 窄道</option><option value="left">左弯 / 窄道</option><option value="right">右弯 / 窄道</option><option value="gap">直道 / 断线</option><option value="extreme">综合极限赛道</option></select></label></div>
+<div class="controls"><label>循迹算法 <select id="scanAlgorithm"></select></label><label>路段 <select id="scanScenario"><option value="s">S 弯 / 窄道</option><option value="left">左弯 / 窄道</option><option value="right">右弯 / 窄道</option><option value="gap">直道 / 断线</option><option value="extreme">综合极限赛道</option></select></label></div>
 <div id="sweepStartFields" class="controls" hidden><label>试跑范围 <select id="sweepStart"></select></label></div><div id="scanAxes"></div><div class="controls"><button class="primary" id="scanRun">运行扫描</button><output id="scanStatus"></output></div>
-<div style="overflow:auto"><table class="metrics"><thead><tr><th>变量 1</th><th>变量 2</th><th>路段结果</th><th>控制失线 ms</th><th>横向捕获区间 mm</th><th>内部盲区 mm</th><th>当前姿态净空 mm</th><th>行驶最小净空 mm</th><th>峰值轮速 rpm</th><th>稳态需求 A / V</th><th>供电</th><th>隧道余量 mm</th><th>找回次数</th><th>最长找回 mm</th><th>封装</th></tr></thead><tbody id="scanBody"></tbody></table></div>
-<p class="foot">静态净空采用 CAD 页的后轴位置与偏航角。行驶净空取回放经过窄道时的上下界。稳态需求取直行参考值（综合赛道用上坡）；供电超限终止时取当帧首个超限电机的需求。</p></div>
-</section><aside id="properties"><div class="bar"><h2>设计参数</h2><button id="defaults">恢复示例</button></div><div class="property-units">尺寸单位 mm</div><div id="fields" class="fields"></div><div class="status" role="status" id="validation"></div><div class="controls"><button id="copyAB">复制 A 到 B</button></div></aside></div>
-<section id="sources" class="sources" hidden><details id="parameterGuide"><summary>参数公式与结果</summary><table class="metrics"><thead><tr><th>参数与公式</th><th>对结果的影响</th></tr></thead><tbody>
-<tr data-fields="length width outline"><th scope="row">底板长宽与轮廓<br><code>X = u L − a, Y = v W</code></th><td>L 为前后长，W 为左右宽，a 为后缘至后轴距离。自定义顶点分轴缩放。底板、轮胎、万向轮和探头的顶点共同决定外廓、扫掠净空与停车半径。</td></tr>
-<tr data-fields="axle tyre driveDiameter maxRPM wheelCap"><th scope="row">轮距、胎宽、轮径与轮速限幅<br><code>W_wheels = b + t; v_rpm = π D n / 60</code></th><td>b 为轮心距，t 为单条胎宽。轮径 D 用 mm 时，转速 n 给出 mm/s。各轮分别取线速度上限和 rpm 换算上限中的较小值。0 表示关闭相应限幅。轮径还影响电机转矩和转速。</td></tr>
-<tr data-fields="rearInset casterInset housingLength housingWidth ballDiameter"><th scope="row">后轴位置、万向轮座与球径<br><code>X_front = L − a; X_ball = X_front − d_castor; v_side = ω X_ball</code></th><td>球心距前缘决定轴距与转向时球心侧向速度。轮座长宽进入二维外廓；球突出轮座时也计入净空。自由滚动、无侧滑是模型假设。</td></tr>
-<tr data-fields="sensorInset boardRight boardWidth boardDepth hole"><th scope="row">PCB 安装、板宽深与端孔<br><code>X_PCB = L − a − d_PCB; Y_PCB = y₀; W_min = 2 (max |Yᵢ − y₀| + 2.9 + d_hole)</code></th><td>移动 PCB 会带动板上探头。板宽深影响封装边距和整车净空。端孔直径只用于两侧各布一个裸孔的最小居中板宽估算，螺头和制造余量需另计。</td></tr>
-<tr data-fields="layout pitch right forward mount role"><th scope="row">布局、探头坐标与职责<br><code>Yᵢ = (i − 2.5) p  (i = 0…5); e = Σ(nᵢYᵢ) / Σnᵢ</code></th><td>间距 p 作用于等距预设；双排每排三颗，分体预设按车身尺寸定位。板上探头随 PCB，独立探头固定于后轴坐标。内置算法优先使用主组，其次使用备用组。记录组只进波形。</td></tr>
+<div class="scan-results"><table class="metrics"><thead><tr><th>变量 1</th><th>变量 2</th><th>路段结果</th><th>控制失线 ms</th><th>横向捕获区间 mm</th><th>内部盲区 mm</th><th>当前姿态净空 mm</th><th>行驶最小净空 mm</th><th>峰值轮速 rpm</th><th>稳态需求 A / V</th><th>供电</th><th>隧道余量 mm</th><th>找回次数</th><th>最长找回 mm</th><th>封装</th></tr></thead><tbody id="scanBody"></tbody></table></div>
+<p class="foot">静态净空按 CAD 页选定的后轴位置和偏航角计算。行驶最小净空一栏给出小车经过窄道时的上下界。表中电流和电压按匀速直行估算，综合赛道取上坡工况。如果试跑因供电超限而中止，表中显示该帧首个超限电机的电流和电压。</p></div>
+<section id="sources" class="sources" hidden><div class="dock-head"><h2>数据与假设</h2><span class="meta">EEEN21000 / GROUP 52</span></div><details id="parameterGuide"><summary>参数公式与结果</summary><table class="metrics"><thead><tr><th>参数与公式</th><th>对结果的影响</th></tr></thead><tbody>
+<tr data-fields="length width outline"><th scope="row">底板长宽与轮廓<br><code>X = u L − a, Y = v W</code></th><td>L 是底板长度，W 是宽度，a 是后缘到后轴的距离。修改长或宽时，自定义顶点沿相应方向缩放。底板、轮胎、万向轮和探头的最外侧顶点决定整车外廓、运动中的净空和停车半径。</td></tr>
+<tr data-fields="axle tyre driveDiameter maxRPM wheelCap"><th scope="row">轮距、胎宽、轮径与轮速限幅<br><code>W_wheels = b + t; v_rpm = π D n / 60</code></th><td>b 是左右轮中心的间距，t 是单条轮胎的宽度。轮径 D 用 mm、转速 n 用 rpm 时，公式给出的线速度单位是 mm/s。线速度和转速都设了上限时，各轮取较低的速度。填 0 可关闭相应限幅。轮径也影响电机转矩和转速。</td></tr>
+<tr data-fields="rearInset casterInset housingLength housingWidth ballDiameter"><th scope="row">后轴位置、万向轮座与球径<br><code>X_front = L − a; X_ball = X_front − d_castor; v_side = ω X_ball</code></th><td>万向球距底板前缘越近，离后轴就越远，同一转速下球心的侧向速度也越大。轮座和伸出轮座的球体都计入净空。模型假设万向球自由滚动，车轮不侧滑。</td></tr>
+<tr data-fields="sensorInset boardRight boardWidth boardDepth hole"><th scope="row">PCB 安装、板宽深与端孔<br><code>X_PCB = L − a − d_PCB; Y_PCB = y₀; W_min = 2 (max |Yᵢ − y₀| + 2.9 + d_hole)</code></th><td>移动 PCB 时，板上探头跟着移动。板的宽度和前后尺寸会改变封装边距和整车净空。最小居中板宽按两侧各放一个裸孔计算，螺头和制造余量需要另留空间。</td></tr>
+<tr data-fields="layout pitch right forward mount role"><th scope="row">布局、探头坐标与职责<br><code>Yᵢ = (i − 2.5) p  (i = 0…5); e = Σ(nᵢYᵢ) / Σnᵢ</code></th><td>等距布局使用间距 p。双排布局每排三个探头，分体布局则按车身尺寸定位。板上探头随 PCB 移动，独立安装的探头相对后轴保持不动。主探头组有信号时负责转向，丢线时备用组接管。记录通道只显示在波形中。</td></tr>
 <tr data-fields="sensorHeight spatial spot aspect line"><th scope="row">离地高度、白线与光斑<br><code>f = ∫white K(x,y) dA; n_opt = fᵞ</code></th><td>横向响应来自 13.3 和 28.3 mm 两档横移实测。默认高度为 13.3 mm，两档间插值，低于 13.3 mm 外推。黑白电压另按高度扫描插值，8 mm 使用 3.3 和 8.1 mm 的电压数据。纵向核倍率为试算值。均匀核按白线覆盖面积计算。</td></tr>
-<tr data-fields="ledR load rxV light threshold surfaceBlack surfaceWhite"><th scope="row">LED、电路、照明、材料与阈值<br><code>I_LED ≈ (5 − 1.25) / R_LED; V ≈ I_rx R₂; n = clip((ADC − B) / (W − B), 0, 1)</code></th><td>实验基准负载 2.7 kΩ。接收级按供电减 0.2 V 限幅，ADC 为 3.3 V、12 位。各路 n 达到阈值即报白。环境光改变背景；自定义黑白材料作用于综合赛道第 2 段接缝后。LED 电阻 180 Ω 对应高度表是参考假设。接收电阻下限 1 kΩ 取自 Handbook §11.2.3。LED 压降取 Vishay 在 60 mA 下的典型值 1.25 V，其他电流下按固定压降近似。</td></tr>
+<tr data-fields="ledR load rxV light threshold surfaceBlack surfaceWhite"><th scope="row">LED、电路、照明、材料与阈值<br><code>I_LED ≈ (5 − 1.25) / R_LED; V ≈ I_rx R₂; n = clip((ADC − B) / (W − B), 0, 1)</code></th><td>台架的基准负载为 2.7 kΩ。接收级的电压上限比供电低 0.2 V，ADC 量程为 3.3 V，分辨率为 12 位。探头的归一化读数 n 达到阈值时判为白线。环境光改变背景读数，自定义材料的黑白反射值用于综合赛道第 2 段接缝之后。模型假设高度扫描时的 LED 电阻为 180 Ω。接收电阻下限 1 kΩ 来自 Handbook §11.2.3。LED 压降取 Vishay 在 60 mA 下给出的典型值 1.25 V，其他电流也沿用这个近似值。</td></tr>
 <tr data-fields="speed controlRef startOffset startYaw"><th scope="row">速度、PD 参考距离与起步姿态<br><code>κ = clip(2e / Lref² + 0.008 d e/ds, ±0.035); vL,R = v (1 ± κ b/2)</code></th><td>导数按行程估算并作 20 ms 滤波。正向右转时左轮更快；车轴速度为两轮平均，角速度为 (vL − vR)/b。后轴从输入横偏与偏航起步，每 5 ms 按轮速积分。参考距离是独立控制参数。</td></tr>
 <tr data-fields="mass rolling grade gear efficiency supplyV"><th scope="row">质量、坡度、滚阻、传动与供电<br><code>F = mg(sin θ + μ cos θ); T = Fr/(2Gη); ωₘ = vG/r</code></th><td>匀速直行时两轮均分牵引力，r 以 m 计，v 取轮速限幅后的直行速度。DR1 滚动拟合斜率为 0.0865。质量和坡度增加所需牵引力，齿比改变转矩和转速。</td></tr>
 <tr data-fields="motorLimits"><th scope="row">每台电机的稳态判据<br><code>I = (T + 0.00124)/0.00775; V = 1.7548 I − 0.0103 + 0.007259 ωₘ + 0.9310</code></th><td>所有路段每 5 ms 按当前坡度、限幅后的左右轮速分别估算稳态需求。两轮均分纵向载荷，反转轮按其转向计算，电流和电压沿轮的转向计符号。任一电机的电流幅值超过 1.4 A（Handbook §8.2）或电压幅值超过设定可用电压，该步即停止。系数来自 DR1 的运行与堵转拟合，静止时反电动势取零。转弯阻力、电机瞬态和实际制动性能需实测。</td></tr>
-<tr data-fields="height gateWidth gateLength bendRadius sRadius gapSize regime scenario"><th scope="row">整车高度、赛道与窄道<br><code>clearance = W_gate/2 − max |Y_part|; roof margin = 200 mm − H</code></th><td>只取与有限道长相交的部件。窄道宽长影响净空；半径决定赛道曲率，断线长度决定无漆区。课程模式限制输入，综合赛道使用固定分段尺寸。整车高度用于隧道检查。</td></tr>
+<tr data-fields="height gateWidth gateLength bendRadius sRadius gapSize regime scenario"><th scope="row">整车高度、赛道与窄道<br><code>clearance = W_gate/2 − max |Y_part|; roof margin = 200 mm − H</code></th><td>只有进入窄道的部件才计入净空，因此窄道的宽度和长度都会影响结果。弯道半径决定曲率，断线长度决定白线中断的距离。课程工况限制输入范围，综合赛道各段的尺寸固定。隧道净空按整车高度计算。</td></tr>
 <tr data-fields="depth offset yaw radius angle"><th scope="row">CAD 姿态与转弯占地<br><code>P_world = P_axle + R(yaw) P_body</code></th><td>入道深度、横偏与偏航用于静态净空图。转弯半径与转角用于刚体扫掠，按各顶点在整个角度区间的极值取包络；零半径绕后轴转。</td></tr>
 <tr data-fields="scanAxes raceStart rate shift"><th scope="row">扫描、回放与横移<br><code>pᵢ = p₀ + i (p₁ − p₀)/(N − 1)</code></th><td>参数扫描逐点重跑所选方案，单点取指定值。分段起跑改变初始位置。回放倍率与时间条只改变观看进度；布局横移只移动静态白线。回放 CSV 的 uphill_deg 为赛道上坡角度，local_grade_deg 为当前帧的有符号坡度。综合赛道从所选起点沿中心线跟踪后轴里程，每步里程修正最多取后轴步长的两倍，原地掉头时保持。盲行距离取帧起点，连续失线时长计入该帧实际执行的区间。</td></tr>
-</tbody></table><p>模型采用平面刚体与指令轮速。轮胎打滑、起步加速度、驱动器瞬态、制动距离及传感器个体差异需要实车数据；终点检查取发出停车指令时的车身位置。</p><p><a href="https://www.roboticsbook.org/S52_diffdrive_actions">差速运动学参考</a> · <a href="https://www.vishay.com/docs/83760/tcrt5000.pdf">TCRT5000 器件手册</a></p></details>
-<h2>Handbook 与 Canvas 规格</h2><p>Canvas §1.4、§1.6 给出白线 17 ± 3 mm、平滑弯最小半径 50 mm、最小窄点 280 mm、断线最长 6 mm、至多六个循迹传感器。回放使用组合弯道和直道窄点。<a href="https://canvas.manchester.ac.uk/courses/89030/pages/1-introduction#Specification">Canvas 原文</a></p>
+</tbody></table><p>模型按左右轮指令速度计算车身在平面上的运动。轮胎打滑、起步加速度、驱动器瞬态和探头之间的差异都要靠实车测量。终点读数是停车指令发出时的车身位置，不包含后续制动距离。</p><p><a href="https://www.roboticsbook.org/S52_diffdrive_actions">差速运动学参考</a>　<a href="https://www.vishay.com/docs/83760/tcrt5000.pdf">TCRT5000 器件手册</a></p></details>
+<section class="reference-section" id="trialAuditNotes" tabindex="-1"><h2>转向试验的模型检验</h2>
+<p>2026 年 11 月 26 日的试验使用同一组六个探头，轮距为 130 mm，设定车速全程不变。轨迹由轮速指令计算，尚无实车编码器记录可供对照。</p>
+<h3>差速与停车</h3><p>后轴中心以 0.5 m/s 沿半径 50 mm 的圆弧右转时，左轮应为 1.15 m/s，右轮应为 −0.15 m/s。检验程序用另一种积分方法逐帧核对车轴位置。停车时，程序检查发令那一刻离终点最远的车身角点。</p>
+<h3>光学标定</h3><p>探头离地 13.3 和 28.3 mm 时，台架实测的横向半电平宽度分别为 18.38 和 19.23 mm。离地 8 mm 时，模型把这两组数据外推至 18.08 mm。</p>
+<h3>控制参数与延迟</h3><p>车速设为 0.5 m/s，参考距离取 62 mm，不加延迟。用模拟器默认参数从三个横偏起步，小车都在交错急弯丢线。换成 DR2 草案的 Kd 和曲率限幅，三组都完成往返。在两档曲率限幅下分别试跑也得到同样的结果。Kd 取 0.008 时三组全停，取 0.032 时三组全过。</p>
+</section>
+<section class="reference-section" id="reference1"><h2>Handbook 与 Canvas 规格</h2><p>Canvas §1.4、§1.6 给出白线 17 ± 3 mm、平滑弯最小半径 50 mm、最小窄点 280 mm、断线最长 6 mm、至多六个循迹传感器。回放使用组合弯道和直道窄点。<a href="https://canvas.manchester.ac.uk/courses/89030/pages/1-introduction#Specification">Canvas 原文</a></p>
 <p>Canvas §1.4 另列折角弯每 50 mm 最多改向 45°、高架段挡墙最高 50 mm、坡角小于 18°、接缝台阶最高 4 mm、隧道限高 200 mm，以及预赛终点整车 200 mm 停车范围。综合赛道将这些条件分段组合。</p>
 <p>Canvas §1.6 要求使用配发的两套电机减速箱、电机驱动板、BLE 模块和指定电池组，电源须有串联开关。额外零件预算 £40，禁止使用成品循迹阵列。</p>
-<h2>综合极限赛道</h2><p>路线、段长与掉头位置为试验设置。去程和返程共用白线，直线段覆盖 14、17、20 mm 线宽，光照切换采用 Lab 2 室内与强光背景。4 mm 台阶、材料变化与日照反射率需实测。高架段用 50 mm 侧墙的平面边界，窄道宽 280 mm，隧道限高 200 mm。坡度取 ±17.9°，沿途按局部坡度和轮速检查 DR1 模型的电压、电流需求。坡道轨迹采用俯视运动学。掉头由一个虚拟 BLE 事件触发，轮速限幅作用于原地转向。回程越过线尾并失线 20 mm 后发停车指令，以车身最远点检查 200 mm 范围；实际制动距离需实测。</p><h2>底盘依据</h2>
+</section>
+<section class="reference-section" id="reference2"><h2>综合极限赛道</h2><p>这条赛道的路线、段长和掉头位置都是为本次试验选定的。小车沿同一条白线往返，各段采用 14、17 或 20 mm 的白线，室内与强光背景取自 Lab 2。实车通过 4 mm 台阶时的冲击，以及不同材料在日照下的反射率，都缺少测量数据。</p><p>高架段按 50 mm 高的侧墙计算平面边界，窄道宽 280 mm，隧道限高 200 mm。上下坡分别为 +17.9° 和 −17.9°。轨迹按俯视图计算，DR1 模型则用各处的坡度和轮速估算电压、电流。</p><p>虚拟 BLE 信号触发原地掉头，两轮仍受轮速上限约束。返程时，控制探头已越过线尾且连续盲行已达 20 mm，才会发出停车指令。盲行距离从最后一次丢线起算，越过线尾时继续累计。停车指令发出时，离终点最远的车身点也须在 200 mm 范围内。</p></section>
+<section class="reference-section" id="reference3"><h2>底盘依据</h2>
+<p>实车预设的尺寸取自 SolidWorks 总装。主顶板为 150 × 125 mm，六个探头的采样位置分别取各自安装孔组的中心。以驱动轴中心为原点，X 向前，Y 向右。CAD 中的前万向球离地 4.34 mm。探头的装车目标是离地 8 mm，仿真也按这个高度计算。整车质量、负载下的车轮滚动周长、轮速响应和 8 mm 高度下的光斑宽度仍待测量。 <cite>vertical battery assembly.SLDASM, esp PCB.SLDASM, buggy_simulation_params.json</cite></p>
 <p>Handbook 印刷页 28 指明两个驱动轮，第 42 页 §8.9 列出电机减速箱与车轮、Ball castor #955 及试验底盘（图未按比例绘制）。两个后轮差速驱动，前端由一只球形万向轮支承。后轴中心为平面运动基准，钢球随车体自由滚动。车体转动时，球心的侧向速度等于后轴角速度乘以后轴至球心距离。<cite>Handbook 第 42 页</cite></p>
 <p>OneDrive 的 DR1 记录驱动轮实测直径 76 mm。Management project / Productcost.docx 列一只 3/4 英寸金属球万向轮，球径换算为 19.05 mm。Handbook 第 90 页 §16.2 指定 Acetal；组内物料表列一张 250 × 250 × 3 mm 板材。轮径、球径和底板成品尺寸均可扫参。</p>
-<p>底板、轮距、胎宽、轮座外廓和安装坐标均为方案输入。窄道净空取有限道长内各部件最靠近侧壁的位置。转弯占地按刚体、车轮无侧滑计算整个转角内的外框，包含底板、驱动轮、万向轮、传感器板和探头。图上只绘出选定姿态；计算包含姿态之间的极值。实车装有外伸线束或支架时，还需核对其外廓。</p>
+<p>窄道净空按各方案的底板、轮距、胎宽、轮座外廓和安装位置计算。只有进入窄道的部件才参与计算，其中最靠近侧壁的部件决定净空。转弯占地按刚性车身、车轮无侧滑计算，包含底板、驱动轮、万向轮、传感器板和探头。图中只画出选定姿态，计算会检查整个转角。实车上的外伸线束和支架也要留出空间。</p>
 <p>课程模型含万向轮总成、轮座、轮胎和电机组件。<a href="https://canvas.manchester.ac.uk/courses/89030/modules/items/4101721">Canvas 机械模型</a></p>
-<h2>驱动与供电</h2><p>Handbook §9.3.1 给出 9 V 电池、车载隔离 5 V / 400 mA 电源及每通道约 10 V / 1.8 A 的驱动板上限。每台电机按 §8.2 的 1.4 A 运行限值检查。DR1 按 10 V 计算。PCB 页分别计算车载电源和 Sensors Lab 的 myDAQ 100 mA 电源轨在全部 LED 同时点亮后的余量（§11.2.2）。车载余量还需供 Nucleo、编码器与接收电路使用。</p><p>OneDrive · Group 52 DR1，第 2、4、6 页。匀速直行按两轮均分牵引力，使用滚阻拟合斜率 0.0865、电枢电阻 1.7548 Ω、转矩拟合 T = 0.00775 I − 0.00124、反电动势拟合 E = 0.007259 ω + 0.9310。DR1 预测整车约 0.912 kg，计算取 0.920 kg、减速比 15、齿轮总效率 0.722。整车质量待装车后称量。DR1 按静摩擦系数 0.111 估算起步需求。回放与扫描均在积分前检查左右轮的稳态需求，可另设轮端 rpm 限幅。</p>
-<h2>零件与测量</h2><p>ESP Technical Handbook 2026–27 印刷页 66 给出 TCRT5000 外形 10.2 × 5.8 × 7 mm；页 61–62 描述黑白反射测试，页 72 给出差速运动关系。OneDrive 中 Group 52 的 DR1 记录轮径 76 mm，Productcost.docx 列出六个 TCRT5000，第八周周报记录六路模拟输入。安装坐标以后轴中心为原点。板上通道随 PCB 移动，独立安装通道固定在车架坐标。封装长边沿车身纵向，探头朝地面。</p>
-<h3>Sensors Lab · lab data final.xlsx / Sheet1!A14:G24</h3><p>探头离地高度和横移位置均以 mm 记录。黑、白电压为每组 3 次读数的算术平均。<a href="https://livemanchesterac-my.sharepoint.com/shared?id=%2Fpersonal%2Fchenxi_shen_student_manchester_ac_uk%2FDocuments%2FApps%2FEEEN21000%20Embedded%20Systems%2Flab2%20sensor">OneDrive 实验目录</a></p><div id="raw"></div><h3>横移曲线拟合</h3><div id="fitData"></div><div class="twins"><div><h3>13.3 mm · 横移电压 V</h3><canvas class="heatplot" id="fitPlotlow" aria-label="13.3 mm 横移电压与模型"></canvas></div><div><h3>28.3 mm · 横移电压 V</h3><canvas class="heatplot" id="fitPlothigh" aria-label="28.3 mm 横移电压与模型"></canvas></div></div><p>橙点为每个位置的三次读数均值，蓝线为回放使用的对称响应模型。RMSE 为模型在同组 29 个位置的电压拟合误差，独立验证需要另一次横移实验。</p>
-<h2>试算模型</h2><p>TCRT5000 的 950 nm 发射管与光电三极管朝向同一面。黑面也会反光，白线边缘的响应由照明与接收视场共同决定。手册第 67 页图 3 区分封装表面工作距离与台架基准；图 8 的 CTR 随 LED 电流而变。电压标定采用组内黑白面实测值。</p>
+</section>
+<section class="reference-section" id="reference4"><h2>驱动与供电</h2><p>Handbook §9.3.1 给出 9 V 电池、车载隔离 5 V / 400 mA 电源及每通道约 10 V / 1.8 A 的驱动板上限。每台电机按 §8.2 的 1.4 A 运行限值检查。DR1 按 10 V 计算。PCB 页分别计算车载电源和 Sensors Lab 的 myDAQ 100 mA 电源轨在全部 LED 同时点亮后的余量（§11.2.2）。车载余量还需供 Nucleo、编码器与接收电路使用。</p><p>匀速直行时，两轮平分牵引力。Group 52 的 DR1（OneDrive，第 2、4、6 页）给出滚阻拟合斜率 0.0865、电枢电阻 1.7548 Ω、转矩拟合 T = 0.00775 I − 0.00124 和反电动势拟合 E = 0.007259 ω + 0.9310。报告估算整车约重 0.912 kg，计算时取 0.920 kg，减速比取 15，齿轮总效率取 0.722。装车后才能称得实际质量。DR1 按静摩擦系数 0.111 估算起步需求。回放和参数扫描都在更新位置前检查左右轮的稳态需求，也可以单独设置轮端转速上限。</p>
+</section>
+<section class="reference-section" id="reference5"><h2>零件与测量</h2><p>ESP Technical Handbook 2026–27 第 66 页给出 TCRT5000 的尺寸（10.2 × 5.8 × 7 mm），第 61–62 页描述黑白反射测试，第 72 页列出差速运动公式。Group 52 在 DR1 中测得轮径为 76 mm。组内物料表 Productcost.docx 列有六个 TCRT5000，第八周周报记录了六路模拟输入。</p><p>安装坐标从后轴中心量起。装在 PCB 上的探头随板移动，独立安装的探头固定在车架上。探头朝下，封装长边沿车身纵向。</p>
+<h3>Sensors Lab 工作簿 lab data final.xlsx（Sheet1!A14:G24）</h3><p>探头离地高度和横移位置均以 mm 记录。黑、白电压为每组 3 次读数的算术平均。<a href="../../data/sensors/lab%20data%20final.xlsx">下载实验工作簿</a></p><div id="raw"></div><h3>横移曲线拟合</h3><div id="fitData"></div><div class="twins"><div><h3>离地 13.3 mm 时的横移电压（V）</h3><canvas class="heatplot" id="fitPlotlow" aria-label="13.3 mm 横移电压与模型"></canvas></div><div><h3>离地 28.3 mm 时的横移电压（V）</h3><canvas class="heatplot" id="fitPlothigh" aria-label="28.3 mm 横移电压与模型"></canvas></div></div><p>每个圆点是该位置三次电压测量的平均值，实线是回放使用的对称响应模型。表中的 RMSE 是模型在这 29 个位置的电压均方根误差。独立验证需要另一组横移数据。</p>
+</section>
+<section class="reference-section" id="reference6"><h2>试算模型</h2><p>TCRT5000 的 950 nm 发射管与光电三极管朝向同一面。黑面也会反光，白线边缘的响应由照明与接收视场共同决定。手册第 67 页图 3 区分封装表面工作距离与台架基准；图 8 的 CTR 随 LED 电流而变。电压标定采用组内黑白面实测值。</p>
 <p>Sheet1!A27:G56 给出 13.3 和 28.3 mm 的横移数据。按同高度黑白标定的 50% 阈值对两侧交点做线性插值，得到触发总宽。用两侧 25%–75% 过渡宽度估计高斯核 σ，再用幂函数使模型在参考白条（按 17 mm）上复现 50% 宽度。两个实测高度之间按线性插值，低于 13.3 mm 时外推至 8 mm。</p>
-<p>二维光学：拟合得到横向权重，纵向宽度是可调的试算假设。对随车旋转的响应核在实际白线区域积分；弯道用相邻的条带多边形，弧长步距最多 4 mm，R50 及 20 mm 线宽时外边弦误差小于 0.05 mm。断线直接挖空。高斯核在 ±4σ 截断并归一化，纵向用三点高斯积分，均匀核模式按相交面积计算。</p>
+<p>光学模型用横移实测数据拟合横向权重，纵向宽度可以调整。响应核随车身转动，在白线覆盖的区域内积分，断线处按无漆处理。弯道由相邻的条带多边形拼成，沿弧每段最多 4 mm。在半径 50 mm、线宽 20 mm 的弯道上，外边缘的弦误差小于 0.05 mm。高斯核在 ±4σ 处截断、归一化，纵向用三点高斯积分。均匀核直接计算相交面积。</p>
 <p>TCRT5000 台架反馈电阻为 2.7 kΩ（B3）。高度扫描未标注 LED 电流，模型把默认 180 Ω 作为参考工况。其他 LED 电阻按 (5 − 1.25) / R 计算电流，用两组电流扫描（A62:G71）的相对变化修正黑白电平。低于 13.3 mm 时沿用最近一组相对增益。</p>
 <p>LED 关闭时室内和强光的实测中位数分别为 0.203 和 4.345 mV（B7:D7、B9:D9）。按候选负载换算电压，接收级预留 0.2 V，ADC 为 3.3 V、12 位；判线沿用室内黑白标定。</p>
-<p>CAD 以自定义或矩形 Acetal 底板、两个后驱动轮、前万向轮座矩形外廓、PCB 和各探头封装计算净空。图上显示进入窄道的部分到侧界的横向距离。包络给出选定姿态的几何余量，未计螺头、线束、制造误差与结构变形。</p>
-<p>回放每 5 ms 更新。原模型按触发探头的横向坐标与归一化输出求加权平均，用于 PD 转向。Kp = 2/L²，其中 L 为回放中的 PD 参考距离（mm），两车共用、Kd = 0.008/mm、20 ms 微分滤波、曲率限幅 ±0.035/mm。默认起步时轴心位于直线中心，原模型失线后保持上次曲率，盲行 20 mm 结束。每步按通过供电检查的左右轮速积分圆弧，短赛道时限 15 s；综合赛道按线长和设定速度计算时限，最多 180 s。连续净空下界按车轴速度与最大角点速度扩张窄道入口，递归细分可能更危险的帧间区段；上界取实际检查姿态中的最小值，目标上下界差 0.1 mm。</p><p>Handbook 比例 P 使用同一线位和比例增益。Group 48 预设将每组探头从左至右排序，六路权重为 5、3、1、−1、−3、−5。组内极差超过 0.4 时判线，失线后按上一次的方向寻线。滤波与 PD 按公开程序的 0.4 ms 周期更新，两次光学采样之间保持读数。转弯时外轮保持设定车速，内轮减速。预设共用当前车身、光学模型、供电检查和赛道裁判。实车轮速 PI、加速过程与比赛成绩需分别验证。</p><h2>往届对照 · 2023/24 Group 48</h2><p>该组公开的 KiCad 板上 U1–U6 单排，中心距 20 mm，首末中心相距 100 mm。他们的算法逐路归一化，用最大与最小读数之差判线，丢线后按最近一次转向的符号寻线。对照实验可在参数扫描中改变间距，观察捕获区间和内部盲区。<a href="https://www.linkedin.com/pulse/2nd-year-embedded-systems-project-final-race-winner-hakeem-jfuzf/">比赛复盘</a> · <a href="https://github.com/Amrlxyz/esp-lfr-buggy/tree/master/hardware/Sensor%20PCB">PCB 原文件</a> · <a href="https://github.com/Amrlxyz/esp-lfr-buggy/blob/e5f88ff091e61738208cddde94bf5245f0a4c1ef/src/sensor_array.cpp">传感器程序</a> · <a href="https://github.com/Amrlxyz/esp-lfr-buggy/blob/e5f88ff091e61738208cddde94bf5245f0a4c1ef/main.cpp#L582-L592">轮速分配</a></p></section>
-</main><script id="simModel">
+<p>CAD 净空计算包括矩形或自定义的 Acetal 底板、后驱动轮、前万向轮座、PCB 和探头封装。前轮座按矩形外廓处理。图中标出进入窄道的车身部件到侧壁的横向距离。装车时还要给螺头、线束、制造误差和结构变形留出余量。</p>
+<p>回放每 5 ms 更新一次。内置 PD 按触发探头的归一化读数加权，算出白线的横向位置。两辆车共用参考距离 L（mm），比例增益 Kp = 2/L²。默认 Kd 为 0.008/mm，微分滤波时间为 20 ms，曲率限制在 ±0.035/mm。默认从直线中心起步，失线后沿上一次曲率行驶，连续盲行 20 mm 即停止。</p><p>每一步先检查左右轮的供电，再按轮速沿圆弧更新位置。短赛道的时限为 15 s，综合赛道按线长和设定车速确定时限，最长 180 s。计算帧间净空时，模型用车轴和车身角点的速度上限扩展窄道入口，在可能更靠近侧墙的两帧之间继续细分。这样得到净空下界，检查过的姿态中最小的净空给出上界。计算目标是把上下界之差缩至 0.1 mm。</p><p>Handbook 比例 P 根据同一白线位置转向，比例增益和内置 PD 相同。Group 48 算法按每组探头从左到右的顺序分配权重，六路时依次为 5、3、1、−1、−3、−5。组内最大与最小读数相差超过 0.4 就判定检测到白线，失线后向上次检测到白线的一侧寻线。</p><p>Group 48 的公开程序每 0.4 ms 更新滤波和 PD。仿真沿用这个周期，两次光学采样之间使用上一次的读数。转弯时外轮保持设定车速，内轮减速。预设只复现循迹控制。车身、光学响应、供电和赛道判定都取自当前仿真。原车的轮速 PI 和加速过程没有包含在内，比赛成绩见比赛复盘。</p></section>
+<section class="reference-section" id="reference7"><h2>2023/24 赛季 Group 48 的设计</h2><p>在 Group 48 公开的 KiCad 板上，U1 到 U6 排成一行，相邻探头中心距 20 mm，两端探头相距 100 mm。他们的算法先将各路读数归一化，用最大值与最小值之差判线，失线后向上次检测到白线的一侧寻线。在参数扫描页改变探头间距，可以对比横向捕获区间和内部盲区的宽度。<a href="https://www.linkedin.com/pulse/2nd-year-embedded-systems-project-final-race-winner-hakeem-jfuzf/">比赛复盘</a>　<a href="https://github.com/Amrlxyz/esp-lfr-buggy/tree/master/hardware/Sensor%20PCB">PCB 原文件</a>　<a href="https://github.com/Amrlxyz/esp-lfr-buggy/blob/e5f88ff091e61738208cddde94bf5245f0a4c1ef/src/sensor_array.cpp">传感器程序</a>　<a href="https://github.com/Amrlxyz/esp-lfr-buggy/blob/e5f88ff091e61738208cddde94bf5245f0a4c1ef/main.cpp#L582-L592">轮速分配</a></p></section>
+</section>
+</section>
+<aside id="properties" class="dock">
+  <div id="sourceIndex" class="source-index"><div class="dock-head"><h2>目录</h2></div><div class="index-links"></div></div>
+  <div class="dock-head"><h2>设计参数</h2><span class="meta">A | B</span></div>
+  <div class="dock-body"><div class="property-units">尺寸单位 mm</div>
+    <p id="cadModelNote" hidden>尺寸取自 CAD 总装，探头计划装在离地 8 mm 处。车重、轮速响应和光斑宽度尚未测量。</p><div id="fields" class="fields"></div>
+    <h3 class="dock-section">课程约束</h3><dl class="key-values" id="courseLimits"></dl>
+    <div class="status" role="status" id="validation"></div>
+  </div>
+  <div class="dock-foot"><button id="copyAB">复制 A 到 B</button><button id="defaults">恢复示例</button></div>
+</aside>
+<aside id="measurements" class="dock" aria-labelledby="measurementTitle">
+  <div class="dock-head"><h2 id="measurementTitle">测量结果</h2><span id="measurementMeta" class="meta"></span></div>
+  <div class="dock-body">
+    <table class="summary-table"><thead><tr><th>项目</th><th>A</th><th>B</th></tr></thead><tbody id="summaryRows"></tbody></table>
+    <h3 class="dock-section">检查 <span id="checkDesign" class="meta"></span></h3><ul id="checkRows" class="check-list"></ul>
+    <h3 class="dock-section">选中探头 <span id="selectedChannel" class="meta"></span></h3><dl class="key-values" id="probeValues"></dl>
+  </div>
+  <div class="dock-foot"><button id="export">导出当前对比 CSV</button></div>
+</aside></div>
+</main>
+<footer class="statusbar" aria-label="状态栏">
+  <span id="benchStatus">就绪</span><small role="status" id="courseStatus"></small><span>光标 <output id="cursorStatus">X — Y —</output> <small class="unit">mm</small></span>
+  <span>栅格 <b class="mono">10</b> <small class="unit">mm</small></span><span>捕捉 <b class="mono">0.1</b> <small class="unit">mm</small></span>
+  <span>单位 <small class="unit">mm</small></span><span class="status-time">模型 dt <output id="modelDt"></output> <small class="unit">ms</small>　仿真 <output id="simTime"></output> <small class="unit">s</small></span>
+</footer>
+<script id="simModel">
 'use strict';
 const dt = 0.005;
 const blindLimit = 20; // mm of axle travel after losing the last control channel
@@ -441,6 +517,45 @@ function rectangle(x,y,length,width){
 }
 // Canvas §1.4 and §1.6 specify the course envelope and line-sensor allowance.
 const courseLimits=Object.freeze({minLine:14,maxLine:20,minRadius:50,minGate:280,maxGap:6,maxSensors:6});
+// Default SolidWorks assembly, November 2026. Each box uses the vehicle datum
+// (right, forward, up in mm). The simulator's plan polygons use [forward, right].
+const cadArrayLookahead=121.09;
+const cadParts={
+  plate:{name:'主顶板',right:[-62.5,62.5],forward:[-19.32,130.68],z:[64.03,67.03]},
+  pcb:{name:'传感器板',right:[-46.90,47.07],forward:[85.94,128.08],z:[10.87,39.40]},
+  caster:{name:'前万向轮座',right:[-16.36,16.41],forward:[64.73,92.06],z:[4.34,86.06]},
+  extras:[
+    {name:'左齿轮箱',right:[-113.50,-16.99],forward:[-18.90,48.20],z:[14.93,67.03]},
+    {name:'右齿轮箱',right:[16.99,113.50],forward:[-18.90,48.20],z:[14.93,67.03]},
+    {name:'下底板',right:[-62.5,62.5],forward:[-19.32,56.68],z:[14.93,17.93]},
+    {name:'前传感器板托架',right:[-58.3,58.3],forward:[83.28,130.68],z:[16.03,22.03]},
+    {name:'电池盒',right:[-14.46,14.50],forward:[-11.67,53.78],z:[18.67,83.19]},
+    {name:'驱动板安装板',right:[-62.5,62.5],forward:[-18.57,126.73],z:[87.03,90.03]},
+    {name:'主控板',pcb:true,right:[-35.13,34.87],forward:[66.23,150.20],z:[92.03,112.30]},
+    {name:'电机驱动板',pcb:true,right:[-62.75,64.46],forward:[-6.42,56.33],z:[97.43,114.53]}
+  ]
+};
+function cadVehicleDesign(){
+  const {plate,pcb,caster}=cadParts;
+  const span=([lo,hi])=>+(hi-lo).toFixed(3);
+  const centre=([lo,hi])=>+(0.5*(lo+hi)).toFixed(3);
+  const pcbForward=centre(pcb.forward),boardRight=centre(pcb.right);
+  // S1–S6 vehicle coordinates already include the 0.7073° yaw and -0.3738 mm shift.
+  const sensors=[[-36.371,120.645],[-21.372,120.830],[-6.373,121.016],
+    [5.626,121.164],[20.625,121.349],[35.623,121.534]];
+  return {
+    vehicleModel:'currentCad',length:span(plate.forward),width:span(plate.right),rearInset:-plate.forward[0],outline:null,
+    axle:194.80,driveDiameter:82.00,tyre:39.27,gear:15,height:114.53,
+    ballDiameter:20.20,casterInset:+(plate.forward[1]-78.26).toFixed(2),
+    housingLength:span(caster.forward),housingWidth:span(caster.right),boardRight,
+    boardDepth:span(pcb.forward),boardWidth:span(pcb.right),sensorInset:+(plate.forward[1]-pcbForward).toFixed(2),
+    sensorHeight:8,arrayLookahead:cadArrayLookahead,pitch:0,hole:0,layout:'custom',roles:null,
+    customPositions:sensors.map(([right,forward])=>({mount:'pcb',right:right-boardRight,forward:forward-pcbForward}))
+  };
+}
+function sensorPackage(c){
+  return c.vehicleModel==='currentCad'?{width:11.1,depth:11.2}:{width:5.8,depth:10.2};
+}
 function chassis(c){
   const front=c.length-c.rearInset;
   return {plateCentre:front-c.length/2, casterX:front-c.casterInset, look:front-c.sensorInset};
@@ -520,7 +635,16 @@ function slicePoints(poly,low,high){
   }
   return result;
 }
-function footprint(c){
+function footprint(c,wallHeight=Infinity){
+  if(c.vehicleModel==='currentCad'){
+    const project=({right:[l,r],forward:[b,f],z})=>z[0]>wallHeight?[]:[[b,l],[f,l],[f,r],[b,r]];
+    const {width,depth}=sensorPackage(c);
+    // The saved tyre mesh runs from -41.00 to +40.85 mm along the vehicle.
+    // Use the measured tyre width and centre planes without rounding their sum.
+    return [project(cadParts.plate),rectangle(-.075,-c.axle/2,81.85,c.tyre),rectangle(-.075,c.axle/2,81.85,c.tyre),
+      project(cadParts.pcb),...c.positions.map(p=>c.sensorHeight>wallHeight?[]:rectangle(c.look+p.forward,p.right,depth,width)),
+      project(cadParts.caster),...cadParts.extras.map(project)];
+  }
   return [plateVertices(c),rectangle(0,-c.axle/2,c.driveDiameter,c.tyre),
     rectangle(0,c.axle/2,c.driveDiameter,c.tyre),c.hasBoard?rectangle(c.look,c.boardRight,c.boardDepth,c.boardWidth):[],
     ...c.positions.map(({forward,right})=>rectangle(c.look+forward,right,10.2,5.8)),
@@ -603,6 +727,7 @@ function wheelSpeedLimit(c){
   return Math.min(c.wheelCap?1000*c.wheelCap:Infinity,rpmLimit); // mm/s at the tyre
 }
 const controllerLabels={idealPD:'理想 PD（原模型）',proportional:'比例 P（Handbook）',group48:'Group 48 冠军车（2023/24）',custom:'自定义 C/C++'};
+const steeringTunings={original:{kd:.008,limit:.035},dr2:{kd:.032,limit:.030}};
 function makeController(c,customStep){
   const speed=c.speed;
   if(c.algorithm==='custom')return customStep;
@@ -634,6 +759,7 @@ function makeController(c,customStep){
       return [speed+2*Math.min(0,trim),speed-2*Math.max(0,trim)];
     };
   }
+  const {kd,limit}=steeringTunings[c.steeringTuning??'original'];
   let lastE=null,deriv=0,k=0,source='none';
   return (sensor,ds)=>{
     if(sensor.source!==source){lastE=null;deriv=0;}
@@ -642,24 +768,35 @@ function makeController(c,customStep){
     else{
       const slope=lastE===null||ds<1e-9?0:(sensor.e-lastE)/ds;
       deriv+=(slope-deriv)*dt/(.020+dt);
-      k=clamp(2*sensor.e/c.controlRef**2+(c.algorithm==='proportional'?0:.008*deriv),-.035,.035);
+      k=clamp(2*sensor.e/c.controlRef**2+(c.algorithm==='proportional'?0:kd*deriv),-limit,limit);
       lastE=sensor.e;
     }
     return [speed*(1+k*c.axle/2),speed*(1-k*c.axle/2)];
   };
 }
+function replayController(c,customStep){
+  const step=makeController(c,customStep);
+  if(!c.delayTicks)return step;
+  // Only the fixed PD experiment requests a whole-sample command delay.
+  const queue=Array.from({length:c.delayTicks},()=>[0,0]);
+  return (sensor,ds,previous)=>{
+    queue.push(step(sensor,ds,previous));
+    return queue.shift();
+  };
+}
 function simulate(c,kind,startId='full',customStep=null){
-  let controller=makeController(c,customStep),controllerError=null;
+  let controller=replayController(c,customStep),controllerError=null;
   const track=course(kind,c),parts=footprint(c),frames=[];track.paint=paintTrack(track,c.line);
   let p={x:90,y:c.startOffset,a:rad(c.startYaw)},distance=0,blind=0;
   const extreme=!!track.sections,parking=extreme&&startId==='parking',single=track.sections?.find(section=>section.id===startId);
+  const wallParts=extreme&&c.vehicleModel==='currentCad'?footprint(c,50):parts;
   let station=extreme?(parking?260:single?.start??90):null;
   const start=extreme?stationPose(track,station):null;
   if(start){const a=start.a+(parking?Math.PI:0);p={...at({...start,a},0,c.startOffset),a:a+rad(c.startYaw)};}
   let phase=parking?'home':'out',pivotEnd=0,bleEvents=0,homeCrossed=false,stopDistance=null;
   const bodyReach=extreme?Math.max(...parts.flat().map(([x,y])=>Math.hypot(x,y))):0;
   const uphill=extreme?driveLoad(c,track.uphillGrade):null;
-  const gate=sweptGate(parts,track.gate,c.axle);
+  const gate=sweptGate(wallParts,track.gate,c.axle);
   let driveFailure=null;
   let clearFrame=null,lossFrame=null,lossStart=null,reason='timeout';
   let hadPrimary=false,lostPrimaryAt=null,reacquired=0,maxRecovery=null;
@@ -672,7 +809,7 @@ function simulate(c,kind,startId='full',customStep=null){
     if(extreme && (!single||single.id==='return') && phase==='out' && station>=track.bleStation){
       phase='pivot';pivotEnd=p.a+Math.PI;bleEvents++;
     }
-    if(phase==='pivot' && p.a>=pivotEnd-1e-9){phase='home';controller=makeController(c,customStep);blind=0;lossStart=null;blindOrigin=distance;hadPrimary=false;lostPrimaryAt=null;}
+    if(phase==='pivot' && p.a>=pivotEnd-1e-9){phase='home';controller=replayController(c,customStep);blind=0;lossStart=null;blindOrigin=distance;hadPrimary=false;lostPrimaryAt=null;}
     const grade=!zone?c.grade:(zone.id==='climb'?track.uphillGrade:zone.id==='descent'?-track.uphillGrade:0)*(phase==='home'?-1:1);
     const sensor=sense(p,c,track);
     let cmdLeft=0,cmdRight=0;
@@ -700,7 +837,7 @@ function simulate(c,kind,startId='full',customStep=null){
     const ball=casterVelocity(v,omega,c);
     const nearBridge=!extreme || (station>=track.sections[4].start-bodyReach && station<=track.sections[6].end+bodyReach);
     const f={...p,...sensor,ball,nearBridge,station,lineWidth:zone?.width??c.line,zone:zone?.id,phase,grade,leftRPM:left*60/(Math.PI*c.driveDiameter),rightRPM:right*60/(Math.PI*c.driveDiameter),t:i*dt,distance,left,right,cmdLeft,cmdRight,blind,lossTime:lossStart===null?0:(i-lossStart)*dt,
-      clear:nearBridge?clearance(p,parts,track.gate):null,leftDrive:null,rightDrive:null,wheelLimited:cmdLeft!==left||cmdRight!==right};
+      clear:nearBridge?clearance(p,wallParts,track.gate):null,leftDrive:null,rightDrive:null,wheelLimited:cmdLeft!==left||cmdRight!==right};
     frames.push(f);
     const wall=gate.add(frames[i-1],f);
     if(f.clear!==null&&(clearFrame===null||f.clear<frames[clearFrame].clear))clearFrame=i;
@@ -750,12 +887,31 @@ function canvasFrame(canvas){
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   }
   const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.setLineDash([]);ctx.lineWidth=stroke.part;
+  ctx.fillStyle=paint.paper;ctx.fillRect(0,0,w,h);
   return {ctx,w,h};
 }
 const names=['A','B'];
-const colour={A:'#236893',B:'#a25221'};
-const shared={surfaceBlack:null,surfaceWhite:null,grade:0,regime:'course',bendRadius:50,sRadius:125,gateWidth:280,gateLength:225,gapSize:6,controlRef:30,spatial:'lab',light:'room',aspect:1,wheelCap:0,line:17,spot:5,threshold:.5,speed:.5,startOffset:0,startYaw:0};
-const choices={controlRef:[30,50,75,104,150,200],spatial:['lab','box'],light:['room','bright'],aspect:[.5,1,2],wheelCap:[0,.6,1],line:[14,17,20],spot:[2,5,8],threshold:[.35,.5,.65],speed:[.2,.4,.5,.8],startOffset:[-35,-15,0,15,35],startYaw:[-20,-10,0,10,20]};
+// Read the CSS palette only on the main thread. The model also runs in a Worker.
+const paint={},stroke={},type={},colour={};
+let drawingDate;
+function initDrawingStyle(){
+  const root=getComputedStyle(document.documentElement);
+  const token=name=>root.getPropertyValue('--'+name).trim();
+  for(const name of ['ink','ink-2','ink-3','ink-4','line','line-soft','chrome-1','chrome-2','chrome-3',
+    'paper','accent','variant-b','warn','grid-dot','track','plate','wheel','pcb']){
+    paint[name.replace(/-(.)/g,(_,letter)=>letter.toUpperCase())]=token(name);
+  }
+  for(const name of ['outline','wheel','pcb','part','dimension'])stroke[name]=Number(token('stroke-'+name));
+  type.mono=token('mono');
+  type.number=token('number-size')+' '+type.mono;
+  type.note=token('note-size')+' '+type.mono;
+  const today=new Date();drawingDate=[today.getFullYear(),today.getMonth()+1,today.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+  colour.A=paint.accent;colour.B=paint.variantB;
+}
+const defaultConditions=Object.freeze({surfaceBlack:null,surfaceWhite:null,grade:0,regime:'course',bendRadius:50,sRadius:125,gateWidth:280,gateLength:225,gapSize:6,controlRef:30,spatial:'lab',light:'room',aspect:1,wheelCap:0,line:17,spot:5,threshold:.5,speed:.5,startOffset:0,startYaw:0});
+const shared={...defaultConditions};
+const choices={controlRef:[30,40,50,62,75,104,cadArrayLookahead,150,200],spatial:['lab','box'],light:['room','bright'],aspect:[.5,1,2],wheelCap:[0,.6,1],line:[14,17,20],spot:[2,5,8],threshold:[.35,.5,.65],speed:[.2,.4,.5,.8],startOffset:[-35,-15,0,15,35],startYaw:[-20,-10,0,10,20]};
 const designFields=[
   ['sensorHeight','探头离地高度 / mm',8,28.3,'any'],['ledR','LED 电阻 / Ω',100,700,.5],['load','接收 R2 / Ω',1000,10000,10],['rxV','接收供电 / V',3,5,.1],
   ['pitch','预设横向间距',0,null,'any'],['boardWidth','板宽',0,null,'any'],['boardDepth','板深',0,null,'any'],['hole','端孔直径',0,null,'any'],
@@ -811,19 +967,39 @@ function positionsForLayout(c){
     return {right,forward};
   });
 }
-const base={algorithm:'idealPD',controllerId:null,outline:null,roles:null,mass:.92,gear:15,efficiency:.722,rolling:.0865,supplyV:9,height:100,driveDiameter:76,ballDiameter:19.05,maxRPM:0,layout:'row',customPositions:null,sensorHeight:13.3,ledR:180,load:2700,rxV:5,pitch:8,boardWidth:56,boardDepth:24,hole:2.7,boardRight:0,length:140,width:100,axle:130,tyre:26,rearInset:28,casterInset:30,sensorInset:8,housingLength:30,housingWidth:26};
+const base={vehicleModel:'custom',algorithm:'idealPD',controllerId:null,outline:null,roles:null,mass:.92,gear:15,efficiency:.722,rolling:.0865,supplyV:9,height:100,driveDiameter:76,ballDiameter:19.05,maxRPM:0,layout:'row',customPositions:null,sensorHeight:13.3,ledR:180,load:2700,rxV:5,pitch:8,boardWidth:56,boardDepth:24,hole:2.7,boardRight:0,length:140,width:100,axle:130,tyre:26,rearInset:28,casterInset:30,sensorInset:8,housingLength:30,housingWidth:26};
 const designs={A:{...base},B:{...base,layout:'distributed'}};
+const alternateDesigns={A:null,B:null};
+const cadFixedFields=new Set(['length','width','axle','driveDiameter','tyre','gear','height','rearInset','casterInset',
+  'sensorInset','boardWidth','boardDepth','boardRight','ballDiameter','housingLength','housingWidth','pitch','sensorHeight','hole']);
+const isCadDesign=d=>d.vehicleModel==='currentCad';
 function straightGate(c){return {x:0,y:0,a:0,length:c.gateLength,half:c.gateWidth/2};}
 const pose={depth:35,offset:25,yaw:18};
 let mode='pcb',race=null,frame=0,raf=0,playing=false,startFrame=0,startTime=0;
-function conf(n,overrides={}){const c={...designs[n],...shared,...overrides};Object.assign(c,chassis(c));c.positions=sensorPositions(c).map(p=>({...p,right:p.mount==='body'?p.right:p.right+c.boardRight,forward:p.mount==='body'?p.forward-c.look:p.forward}));c.hasBoard=c.positions.some(p=>p.mount!=='body');c.sensor=buildSensor(c);return c;}
+function conf(n,overrides={}){return configure({...designs[n],...shared,...overrides});}
+function trialConfig(controlRef,startOffset,speed,delayTicks=0,steeringTuning='original',vehicleModel='draft'){
+  const hardware=vehicleModel==='currentCad'?cadVehicleDesign():{vehicleModel:'draft',rearInset:70,pitch:10,sensorHeight:8};
+  return configure({...base,...hardware,...defaultConditions,controlRef,startOffset,speed,delayTicks,steeringTuning});
+}
+function configure(c){Object.assign(c,chassis(c));c.positions=sensorPositions(c).map(p=>({...p,right:p.mount==='body'?p.right:p.right+c.boardRight,forward:p.mount==='body'?p.forward-c.look:p.forward}));c.hasBoard=c.positions.some(p=>p.mount!=='body');c.sensor=buildSensor(c);return c;}
 const format=(v,suffix=' mm')=>v==null?'—':v.toFixed(1)+suffix;
-function partName(i,count=6){
+function partName(i,count=6,vehicleModel){
+  if(vehicleModel==='currentCad'){
+    if(i===0)return cadParts.plate.name;
+    if(i>=count+5)return cadParts.extras[i-count-5].name;
+  }
   return i===count+5?'前万向轮钢球':i===count+4?'前万向轮座':i<4?['底板','左后驱动轮','右后驱动轮','传感器板'][i]:'S'+(i-3)+' 封装';
 }
 const sem=(v)=>v<-.000001?'越界':v<=.000001?'接触':'有余量';
+function withReadingUnits(markup){
+  return String(markup).replace(/(\d)([ \u00a0]*)(m\/s|mA|mV|rpm|mm|ms|kg|kΩ|[AVΩ°]|s)(?=$|[\s/<·，。)）])/g,'$1$2<small class="unit">$3</small>');
+}
+function displayReading(element,text){
+  const escaped=String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  element.innerHTML=withReadingUnits(escaped);
+}
 function metrics(id,rows){
-  byId(id).innerHTML='<table class="metrics"><thead><tr><th>测量项</th><th class="ca">方案 A</th><th class="cb">方案 B</th></tr></thead><tbody>'+rows.map(([label,...vals])=>'<tr><td>'+label+'</td>'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  byId(id).innerHTML='<table class="metrics"><thead><tr><th>测量项</th><th class="ca">方案 A</th><th class="cb">方案 B</th></tr></thead><tbody>'+rows.map(([label,...vals])=>'<tr><td>'+label+'</td>'+vals.map(v=>'<td>'+withReadingUnits(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 function makeTwins(id,markup){
   byId(id).innerHTML=names.map(n=>'<div class="pane"><div class="pair-label '+n.toLowerCase()+'"><strong>方案 '+n+'</strong><span id="'+id+'Label'+n+'"></span></div>'+markup(n)+'</div>').join('');
@@ -851,22 +1027,23 @@ function coverage(c){
 }
 function assembly(c){
   const ys=c.positions.map(p=>p.right),xs=c.positions.map(p=>p.forward);
+  const {width,depth:packageDepth}=sensorPackage(c);
   const mounted=c.positions.filter(p=>p.mount!=='body');
-  const halfSpan=mounted.length?Math.max(...mounted.map(p=>Math.abs(p.right-c.boardRight)))+2.9:null;
+  const halfSpan=mounted.length?Math.max(...mounted.map(p=>Math.abs(p.right-c.boardRight)))+width/2:null;
   const edge=mounted.length?c.boardWidth/2-halfSpan:null;
-  const depth=mounted.length?c.boardDepth/2-Math.max(...mounted.map(p=>Math.abs(p.forward)))-5.1:null;
+  const depth=mounted.length?c.boardDepth/2-Math.max(...mounted.map(p=>Math.abs(p.forward)))-packageDepth/2:null;
   const conflicts=new Set();let gap=Infinity;
   c.positions.forEach((p,i)=>{
-    if(p.mount!=='body' && (Math.abs(p.right-c.boardRight)+2.9>c.boardWidth/2 || Math.abs(p.forward)+5.1>c.boardDepth/2))conflicts.add(i);
+    if(p.mount!=='body' && (Math.abs(p.right-c.boardRight)+width/2>c.boardWidth/2 || Math.abs(p.forward)+packageDepth/2>c.boardDepth/2))conflicts.add(i);
     for(let j=0;j<i;j++){
-      const dx=Math.abs(xs[i]-xs[j])-10.2,dy=Math.abs(ys[i]-ys[j])-5.8;
+      const dx=Math.abs(xs[i]-xs[j])-packageDepth,dy=Math.abs(ys[i]-ys[j])-width;
       const d=dx>0||dy>0?Math.hypot(Math.max(0,dx),Math.max(0,dy)):Math.max(dx,dy);
       gap=Math.min(gap,d);
       if(d<0){conflicts.add(i);conflicts.add(j);}
     }
   });
-  return {span:ys.length?Math.max(...ys)-Math.min(...ys)+5.8:null,edge,depth,gap:Number.isFinite(gap)?gap:null,conflicts,halfSpan,
-    minimumBoardWidth:halfSpan===null?null:2*(halfSpan+c.hole)};
+  return {span:ys.length?Math.max(...ys)-Math.min(...ys)+width:null,edge,depth,gap:Number.isFinite(gap)?gap:null,conflicts,halfSpan,
+    minimumBoardWidth:halfSpan===null||c.vehicleModel==='currentCad'?null:2*(halfSpan+c.hole)};
 }
 function planBounds(points){
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
@@ -885,65 +1062,153 @@ function editorFrame(n,w,h,whole=byId('zoom'+n).value==='car'){
     if(!carViewBounds)fitCarView();
     bounds=carViewBounds;
   }else{
-    const c=conf(n);
+    const c=conf(n),{width,depth}=sensorPackage(c);
     bounds=planBounds([...rectangle(c.look,c.boardRight,c.boardDepth,c.boardWidth),
-      ...c.positions.flatMap(p=>rectangle(p.forward+c.look,p.right,10.2,5.8))]);
+      ...c.positions.flatMap(p=>rectangle(p.forward+c.look,p.right,depth,width))]);
   }
-  const scale=Math.min(Math.max(1,w-108)/Math.max(1,bounds.width),
-    Math.max(1,h-104)/Math.max(1,bounds.length),7);
-  return {scale,cx:w/2-(bounds.right+bounds.left)*scale/2,cy:h/2+(bounds.front+bounds.back)*scale/2,whole};
+  const box=sheetBounds(w,h),sw=box.right-box.left,sh=box.bottom-box.top;
+  const narrow=w<740;
+  const availableHeight=narrow?sh-152:sh*.68;
+  const scale=Math.min(Math.max(1,sw-(narrow?85:165))/Math.max(1,bounds.width),
+    Math.max(1,availableHeight)/Math.max(1,bounds.length),7);
+  const centreX=box.left+sw*(narrow?.5:.46),centreY=narrow?box.top+31+Math.max(1,availableHeight)/2:box.top+sh*.43;
+  return {scale,cx:centreX-(bounds.right+bounds.left)*scale/2,cy:centreY+(bounds.front+bounds.back)*scale/2,whole};
 }
 let drag=null;
 const picked={A:0,B:0};
 // Orthographic grid and dimension lines share the sensor editor's millimetre transform.
+function sheetBounds(w,h){
+  const inset=w<420?6:10;
+  return {left:inset,right:w-inset,top:h<300?23:36,bottom:h-(h<300?19:31)};
+}
+function sheetClip(ctx,box){
+  ctx.beginPath();ctx.rect(box.left+6,box.top+6,box.right-box.left-12,box.bottom-box.top-12);ctx.clip();
+}
+const gridPatterns=new WeakMap();
 function drawingGrid(ctx,w,h,cx,cy,scale,downPositive=false){
-  const decade=10**Math.floor(Math.log10(75/scale));
-  const major=([1,2,5,10].find(step=>step*decade*scale>=50)||10)*decade;
-  const minor=major/5;
-  ctx.fillStyle='#202730';ctx.fillRect(0,0,w,h);
-  ctx.font='10px ui-monospace,Menlo,monospace';
-  for(const vertical of [true,false]){
-    const origin=vertical?cx:cy,size=vertical?w:h,spacing=scale*minor;
-    for(let i=Math.ceil(-origin/spacing);i<=(size-origin)/spacing;i++){
-      const px=Math.round(origin+i*spacing)+.5,primary=i%5===0;
-      const a=vertical?{x:px,y:0}:{x:0,y:px},b=vertical?{x:px,y:h}:{x:w,y:px};
-      line(ctx,[a,b],i===0?'#63737d':primary?'#414e5a':'#2b3540',1);
-      if(primary && i!==0){
-        ctx.fillStyle='#a5b2bc';ctx.textAlign='left';
-        ctx.fillText(String(+(minor*i*(vertical||downPositive?1:-1)).toPrecision(6)),vertical?px+3:4,vertical?h-6:px-3);
-      }
-    }
+  const pitch=10*scale;
+  ctx.fillStyle=paint.paper;ctx.fillRect(0,0,w,h);
+  if(pitch<=1.4){ctx.fillStyle=paint.gridDot;ctx.fillRect(0,0,w,h);return;}
+  const dpr=ctx.getTransform().a;
+  let tile=gridPatterns.get(ctx);
+  if(!tile||tile.pitch!==pitch||tile.dpr!==dpr){
+    const stamp=document.createElement('canvas'),edge=Math.ceil(Math.min(pitch*dpr,1024));
+    stamp.width=stamp.height=edge;
+    const dot=stamp.getContext('2d');
+    dot.fillStyle=paint.gridDot;dot.beginPath();dot.arc(edge/2,edge/2,.7*edge/pitch,0,Math.PI*2);dot.fill();
+    tile={pitch,dpr,edge,pattern:ctx.createPattern(stamp,'repeat')};gridPatterns.set(ctx,tile);
   }
+  tile.pattern.setTransform(new DOMMatrix().translate(cx-pitch/2,cy-pitch/2).scale(pitch/tile.edge));
+  ctx.fillStyle=tile.pattern;ctx.fillRect(0,0,w,h);
+}
+function segment(ctx,x1,y1,x2,y2,colour,width=stroke.dimension){
+  line(ctx,[{x:x1,y:y1},{x:x2,y:y2}],colour,width);
+}
+function arrowhead(ctx,x,y,dx,dy,length=5){
+  ctx.beginPath();ctx.moveTo(x,y);
+  ctx.lineTo(x+dx*length-dy*1.9,y+dy*length+dx*1.9);
+  ctx.lineTo(x+dx*length+dy*1.9,y+dy*length-dx*1.9);ctx.closePath();ctx.fill();
+}
+function dimension(ctx,a,b,offset,vertical,label){
+  const axis=vertical?'y':'x',perp=vertical?'x':'y';
+  const xy=(along,across)=>vertical?[across,along]:[along,across];
+  for(const p of [a,b]){
+    const direction=Math.sign(offset-p[perp]);
+    segment(ctx,...xy(p[axis],p[perp]+direction*3),...xy(p[axis],offset+direction*3),paint.ink4);
+  }
+  const lo=Math.min(a[axis],b[axis]),hi=Math.max(a[axis],b[axis]),mid=(lo+hi)/2;
+  segment(ctx,...xy(lo,offset),...xy(hi,offset),paint.ink2);
+  ctx.fillStyle=paint.ink2;
+  const length=Math.min(5,(hi-lo)/3);
+  arrowhead(ctx,...xy(lo,offset),...xy(1,0),length);arrowhead(ctx,...xy(hi,offset),...xy(-1,0),length);
+  ctx.font=type.number;ctx.textAlign='center';ctx.textBaseline='middle';
+  const width=ctx.measureText(label).width+6;
+  const [x,y]=xy(mid,offset);
+  ctx.fillStyle=paint.paper;ctx.fillRect(x-width/2,y-7,width,14);
+  ctx.fillStyle=paint.ink;ctx.fillText(label,x,y);
 }
 function chassisDimensions(ctx,c,cx,cy,scale,w,h){
-  const x=right=>cx+right*scale,y=forward=>cy-forward*scale;
+  const X=r=>cx+r*scale,Y=f=>cy-f*scale;
   const vertices=plateVertices(c),plate=planBounds(vertices),body=planBounds(footprint(c).flat());
-  const bottom=Math.min(h-24,y(body.back)+21),side=Math.min(w-20,x(body.right)+23);
-  ctx.save();ctx.lineWidth=1;ctx.strokeStyle='#b6c6ce';
-  function segment(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
-  function label(name,value,ax,ay,rotate){
-    const text=SimLocale.translate(name)+' '+Number(value.toFixed(2));
-    ctx.save();ctx.translate(ax,ay);if(rotate)ctx.rotate(-Math.PI/2);
-    ctx.font='11px ui-monospace,Menlo,monospace';ctx.textAlign='center';
-    const width=ctx.measureText(text).width+8;
-    ctx.fillStyle='#202730';ctx.fillRect(-width/2,-8,width,16);
-    ctx.fillStyle='#ecf3f6';ctx.fillText(text,0,4);ctx.restore();
+  const bottom=Y(body.back),left=X(body.left)-23,right=X(body.right)+21;
+  const atSide=lateral=>({x:X(lateral),y:Y(Math.min(...vertices.filter(p=>p[1]===lateral).map(p=>p[0])))});
+  const atEnd=forward=>({x:X(Math.min(...vertices.filter(p=>p[0]===forward).map(p=>p[1]))),y:Y(forward)});
+  const value=v=>String(+v.toFixed(2));
+  ctx.save();
+  dimension(ctx,atEnd(plate.front),atEnd(plate.back),left,true,value(plate.length));
+  dimension(ctx,atSide(plate.left),atSide(plate.right),bottom+16,false,value(plate.width));
+  dimension(ctx,{x:X(-c.axle/2),y:Y(-c.driveDiameter/2)},{x:X(c.axle/2),y:Y(-c.driveDiameter/2)},bottom+35,false,value(c.axle));
+  const tyreEdge=X((c.axle+c.tyre)/2);
+  dimension(ctx,{x:tyreEdge,y:Y(c.driveDiameter/2)},{x:tyreEdge,y:Y(-c.driveDiameter/2)},right,true,'⌀'+value(c.driveDiameter));
+  ctx.restore();
+}
+function viewScale(scale){
+  const ratio=96/(25.4*scale);
+  return ratio>=1?'1 : '+Number(ratio.toFixed(2)):Number((1/ratio).toFixed(2))+' : 1';
+}
+function drawSheet(ctx,w,h,scale,n,view,channels){
+  const box=sheetBounds(w,h),compact=w<740,small=h<330;
+  const left=box.left+6,right=box.right-6,top=box.top+6,bottom=box.bottom-6;
+  ctx.save();ctx.lineWidth=stroke.dimension;ctx.strokeStyle=paint.lineSoft;
+  ctx.strokeRect(box.left,box.top,box.right-box.left,box.bottom-box.top);
+  ctx.strokeStyle=paint.gridDot;ctx.strokeRect(left,top,right-left,bottom-top);
+  const axisX=right-31,axisY=top+29;
+  const vertical=view==='窄道净空'||view==='转弯占地'||view==='整车回放';
+  ctx.fillStyle=paint.ink3;
+  segment(ctx,axisX,axisY,axisX+19,axisY,paint.ink3);
+  arrowhead(ctx,axisX+19,axisY,-1,0);
+  const endY=axisY+(vertical?18:-18);
+  segment(ctx,axisX,axisY,axisX,endY,paint.ink3);arrowhead(ctx,axisX,endY,0,vertical?-1:1);
+  ctx.textAlign='center';ctx.font=type.note;ctx.fillText(vertical?'X':'Y',axisX+19,axisY-5);
+  ctx.fillText(vertical?'Y':'X',axisX-7,endY+3);
+
+  const lineY=bottom-(small?15:25),barX=left+12;
+  const maxLength=Math.min(150,(right-left)*(compact?.22:.27)),target=maxLength/scale;
+  const decade=10**Math.floor(Math.log10(target)),length=([5,2,1].find(v=>v*decade<=target)||1)*decade;
+  const lengthPx=length*scale;
+  segment(ctx,barX,lineY,barX+lengthPx,lineY,paint.ink2);
+  for(let i=0;i<=4;i++)segment(ctx,barX+i*lengthPx/4,lineY,barX+i*lengthPx/4,lineY+(i%2?3:6),paint.ink2);
+  ctx.fillStyle=paint.ink3;ctx.textAlign='left';ctx.fillText('0',barX,lineY+16);
+  if(lengthPx>85){ctx.textAlign='center';ctx.fillText(String(+(length/2).toPrecision(4)),barX+lengthPx/2,lineY+16);}
+  ctx.textAlign='right';ctx.fillText(+length.toPrecision(4)+' mm',barX+lengthPx+8,lineY+16);
+
+  const bw=Math.min(compact?226:302,(right-left)*.68),rowH=small?14:compact?16:22;
+  const bx=right-bw,by=bottom-4*rowH,split=bx+(compact?40:48);
+  ctx.fillStyle=paint.paper;ctx.fillRect(bx,by,bw,rowH*4);
+  ctx.strokeStyle=paint.ink2;ctx.lineWidth=stroke.part;ctx.strokeRect(bx,by,bw,rowH*4);
+  for(let i=1;i<4;i++)segment(ctx,bx,by+i*rowH,right,by+i*rowH,paint.lineSoft);
+  segment(ctx,split,by,split,bottom,paint.lineSoft);
+  const trans=SimLocale.display;
+  const entries=[['方案',n],['视图',trans(view)],['比例',viewScale(scale)],['制图',compact?'G52':'EEEN21000 Group 52']];
+  entries.forEach(([key,value],i)=>{
+    const y=by+rowH*(i+.5);
+    ctx.textBaseline='middle';ctx.font=type.note;ctx.textAlign='left';
+    ctx.fillStyle=paint.ink3;ctx.fillText(trans(key),bx+6,y,split-bx-10);
+    ctx.fillStyle=paint.ink;ctx.fillText(value,split+7,y);
+  });
+  ctx.font=type.note;ctx.textAlign='right';ctx.fillStyle=paint.ink3;
+  ctx.fillText(trans('通道数')+' '+channels,right-6,by+rowH*.5);
+  ctx.fillText(trans('单位')+'  mm',right-6,by+rowH*2.5);
+  ctx.fillText((compact?'':trans('日期')+'  ')+drawingDate,right-6,by+rowH*3.5);
+  ctx.restore();
+}
+function drawBoardLegend(ctx,w,lineWidth){
+  const trans=SimLocale.display;
+  ctx.save();ctx.font=type.note;ctx.textBaseline='middle';ctx.textAlign='left';
+  let x=15;const y=17;
+  for(const [label,symbol] of [['已触发','on'],['未触发','off'],['白线','line']]){
+    ctx.strokeStyle=paint.ink2;ctx.lineWidth=stroke.part;
+    if(symbol==='line'){
+      ctx.setLineDash([3,2]);segment(ctx,x,y,x+13,y,paint.ink3);ctx.setLineDash([]);x+=17;
+    }else{
+      ctx.fillStyle=symbol==='on'?paint.ink:paint.paper;ctx.fillRect(x,y-4,8,8);ctx.strokeRect(x,y-4,8,8);x+=12;
+    }
+    const caption=trans(label)+(symbol==='line'?' '+lineWidth+' mm':'');
+    ctx.fillStyle=paint.ink2;ctx.fillText(caption,x,y);x+=ctx.measureText(caption).width+13;
   }
-  segment(x(plate.left),bottom,x(plate.right),bottom);
-  for(const lateral of [plate.left,plate.right]){
-    const edge=Math.min(...vertices.filter(p=>p[1]===lateral).map(p=>p[0]));
-    segment(x(lateral),y(edge)+2,x(lateral),bottom+4);
-    segment(x(lateral)-3,bottom+3,x(lateral)+3,bottom-3);
+  if(w>660){
+    ctx.fillStyle=paint.ink3;ctx.textAlign='right';ctx.fillText(trans('后轴中心为原点'),w-15,y);
   }
-  // Put the width text below the dimension line so even a 10 mm plate keeps both ticks visible.
-  label('底板宽',plate.width,x((plate.left+plate.right)/2),bottom+10,false);
-  segment(side,y(plate.front),side,y(plate.back));
-  for(const longitudinal of [plate.front,plate.back]){
-    const edge=Math.max(...vertices.filter(p=>p[0]===longitudinal).map(p=>p[1]));
-    segment(x(edge)+2,y(longitudinal),side+4,y(longitudinal));
-    segment(side-3,y(longitudinal)+3,side+3,y(longitudinal)-3);
-  }
-  label('底板长',plate.length,side,y((plate.front+plate.back)/2),true);
   ctx.restore();
 }
 const sizePair=(length,width)=>[length,width].map(v=>Number(v.toFixed(2))).join(' × ')+' mm';
@@ -953,7 +1218,8 @@ function outsidePlan(c,frame,w,h){
 }
 function planReadout(c){
   const body=planBounds(footprint(c).flat());
-  return '底板长 × 宽 '+sizePair(c.length,c.width)+'　轮距 '+format(c.axle)+
+  const plate=c.vehicleModel==='currentCad'?'主顶板长 × 宽':'底板长 × 宽';
+  return plate+' '+sizePair(c.length,c.width)+'　轮距 '+format(c.axle)+
     '　两后轮外侧间距 '+format(c.axle+c.tyre)+'　整车外廓长 × 宽 '+sizePair(body.length,body.width);
 }
 function drawPlanVehicle(ctx,c,cx,cy,scale,n,ns){
@@ -963,43 +1229,59 @@ function drawPlanVehicle(ctx,c,cx,cy,scale,n,ns){
 function drawBoard(n){
   const c=conf(n),shift=+byId('shift').value,ns=optical(c,shift),{ctx,w,h}=canvasFrame(byId('board'+n));
   const {scale,cx,cy,whole}=drag?.n===n?drag:editorFrame(n,w,h);
-  const fit=assembly(c);
-  ctx.textAlign='left';
+  const X=right=>cx+right*scale,Y=forward=>cy-forward*scale;
+  const box=sheetBounds(w,h),fit=assembly(c),pack=sensorPackage(c);
+  ctx.save();sheetClip(ctx,box);
   drawingGrid(ctx,w,h,cx,cy,scale);
+  const band=X(shift-c.line/2);
+  ctx.fillStyle=paint.track;ctx.fillRect(band,0,c.line*scale,h);
+  ctx.setLineDash([7,4]);
+  for(const x of [band,band+c.line*scale])segment(ctx,x,0,x,h,paint.ink4);
+  ctx.setLineDash([]);
   if(whole){
+    chassisDimensions(ctx,c,cx,cy,scale,w,h);
     drawPlanVehicle(ctx,c,cx,cy,scale,n,ns);
   }else if(c.hasBoard){
-    ctx.fillStyle='#315347';ctx.fillRect(cx+(c.boardRight-c.boardWidth/2)*scale,cy-(c.look+c.boardDepth/2)*scale,c.boardWidth*scale,c.boardDepth*scale);
+    const bx=X(c.boardRight-c.boardWidth/2),by=Y(c.look+c.boardDepth/2);
+    ctx.fillStyle=paint.pcb;ctx.fillRect(bx,by,c.boardWidth*scale,c.boardDepth*scale);
+    ctx.strokeStyle=paint.ink;ctx.lineWidth=stroke.pcb;ctx.strokeRect(bx,by,c.boardWidth*scale,c.boardDepth*scale);
   }
-  ctx.fillStyle='rgba(232,239,222,.095)';ctx.fillRect(cx+(shift-c.line/2)*scale,0,c.line*scale,h);
+  ctx.font=type.note;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  if(c.hasBoard){
+    ctx.fillStyle=paint.ink2;ctx.fillText('PCB-1',X(c.boardRight),Y(c.look+c.boardDepth/2)-4);
+  }
   for(const [i,p] of c.positions.entries()){
-    const x=cx+p.right*scale,y=cy-(c.look+p.forward)*scale;
-    ctx.fillStyle=fit.conflicts.has(i)?'#d87c68':ns[i]+1e-10>=c.threshold?'#e2ec92':'#d2dfd4';
-    ctx.fillRect(x-2.9*scale,y-5.1*scale,5.8*scale,10.2*scale);
-    ctx.strokeStyle='#475d55';ctx.strokeRect(x-2.9*scale,y-5.1*scale,5.8*scale,10.2*scale);
-    if(scale>=2.8){ctx.textAlign='center';ctx.fillStyle='#21332e';ctx.font='bold 10px monospace';ctx.fillText(''+(i+1),x,y+3);}
+    const x=X(p.right),y=Y(c.look+p.forward),dx=pack.width*scale/2,dy=pack.depth*scale/2;
+    if(!whole||fit.conflicts.has(i)){
+      ctx.fillStyle=ns[i]+1e-10>=c.threshold?paint.ink:paint.paper;ctx.fillRect(x-dx,y-dy,dx*2,dy*2);
+      ctx.strokeStyle=fit.conflicts.has(i)?paint.warn:paint.ink;ctx.lineWidth=stroke.part;ctx.strokeRect(x-dx,y-dy,dx*2,dy*2);
+    }
+    if(scale>=1.7){ctx.fillStyle=paint.ink3;ctx.fillText('S'+(i+1),x,y+dy+10);}
   }
   const selected=c.positions[picked[n]];
   if(selected){
-    const x=cx+selected.right*scale,y=cy-(c.look+selected.forward)*scale;
-    const dx=2.9*scale+3,dy=5.1*scale+3;
-    ctx.strokeStyle='#ffce71';ctx.lineWidth=1.5;ctx.strokeRect(x-dx,y-dy,2*dx,2*dy);
-    const volts=readout(c.sensor,fractions1D(c,shift)[picked[n]],c.sensor.bg).voltage;
-    const text='S'+(picked[n]+1)+'  '+volts.toFixed(3)+' V';
-    ctx.font='11px ui-monospace,Menlo,monospace';ctx.textAlign='left';
-    const size=ctx.measureText(text).width+10;
-    const labelX=clamp(x+24,20,w-size-5),labelY=clamp(y-30,19,h-18);
-    line(ctx,[{x:x+dx,y:y-dy},{x:labelX,y:labelY}],'#f4c871',1);
-    ctx.fillStyle='#202730';ctx.fillRect(labelX,labelY-13,size,17);
-    ctx.fillStyle='#ffda91';ctx.fillText(text,labelX+4,labelY);
+    const index=picked[n],x=X(selected.right),y=Y(c.look+selected.forward),dx=pack.width*scale/2+2,dy=pack.depth*scale/2+2;
+    ctx.lineWidth=stroke.pcb;ctx.strokeStyle=colour[n];ctx.setLineDash([4,2]);ctx.strokeRect(x-dx,y-dy,2*dx,2*dy);ctx.setLineDash([]);
+    const label='S'+(index+1)+'  TCRT5000',reading=ns[index].toFixed(2)+' / '+SimLocale.display('阈值')+' '+c.threshold.toFixed(2);
+    const width=Math.max(ctx.measureText(label).width,ctx.measureText(reading).width)+10;
+    const fitsLeft=x-dx-width-65>box.left,fitsRight=x+dx+width+65<box.right;
+    const direction=fitsLeft&&(selected.right<c.boardRight||!fitsRight)?-1:1;
+    const start=x+direction*dx,end=clamp(start+direction*64,box.left+9+(direction<0?width:0),box.right-9-(direction>0?width:0));
+    const labelY=clamp(y-dy-27,box.top+16,box.bottom-38);
+    const mid=end+direction*8,bx=direction>0?mid:mid-width;
+    line(ctx,[{x:start,y:y-dy},{x:end,y:labelY},{x:mid,y:labelY}],colour[n],stroke.dimension);
+    ctx.fillStyle=colour[n];ctx.beginPath();ctx.arc(start,y-dy,1.8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=paint.paper;ctx.fillRect(bx,labelY-8,width,27);
+    ctx.textAlign='left';ctx.fillStyle=paint.ink;ctx.fillText(label,bx+4,labelY+2);
+    ctx.fillStyle=paint.ink3;ctx.fillText(reading,bx+4,labelY+15);
   }
-  ctx.textAlign='left';ctx.font='11px monospace';ctx.fillStyle='#d9e2e6';ctx.fillText('X ↑',8,16);ctx.textAlign='right';ctx.fillText('Y →',w-8,h-18);
-  if(whole)chassisDimensions(ctx,c,cx,cy,scale,w,h);
+  ctx.restore();drawSheet(ctx,w,h,scale,n,whole?'传感器布局俯视图':'布局放大',c.positions.length);
+  drawBoardLegend(ctx,w,c.line);
   byId('fitBoard'+n).hidden=!whole;
   byId('boardSize'+n).hidden=!whole;
-  if(whole)byId('boardSize'+n).textContent=planReadout(c)+(outsidePlan(c,{cx,cy,scale},w,h)?'　超出画布，请点适合整车。':'');
-  byId('boardsLabel'+n).textContent=c.positions.length+' 路'+(c.positions.length>courseLimits.maxSensors?' · 超出课程六路上限':'');
-  byId('boardRead'+n).textContent='探头高度 '+format(c.sensorHeight)+' · '+heightBasis(c)+'　'+countOn(ns,c.threshold)+' 路触发　'+fractions1D(c,shift).map(f=>readout(c.sensor,f,c.sensor.bg).voltage.toFixed(2)).join(' / ')+(ns.length?' V':'');
+  if(whole)displayReading(byId('boardSize'+n),planReadout(c)+(outsidePlan(c,{cx,cy,scale},w,h)?'　车身超出画布。点击「显示整车」可查看全貌。':''));
+  byId('boardsLabel'+n).textContent=c.positions.length+' 路'+(c.positions.length>courseLimits.maxSensors?'（超出课程六路上限）':'');
+  displayReading(byId('boardRead'+n),'探头高度 '+format(c.sensorHeight)+' ('+heightBasis(c)+')'+'　'+countOn(ns,c.threshold)+' 路触发　'+fractions1D(c,shift).map(f=>readout(c.sensor,f,c.sensor.bg).voltage.toFixed(2)).join(' / ')+(ns.length?' V':''));
 }
 function scanLimit(){
   return Math.max(70,...names.map(n=>{
@@ -1007,21 +1289,84 @@ function scanLimit(){
     return Math.ceil((Math.max(...c.positions.map(p=>Math.abs(p.right)))+20)/10)*10;
   }));
 }
+// Every discontinuity is a boundary from the optical model. Keep flat runs horizontal
+// even when two adjacent channels switch between the same pair of screen pixels.
+function captureSeries(c,limit){
+  const stats=coverage(c),lo=-limit,hi=limit;
+  const cuts=[...new Set([lo,hi,...stats.bands.flatMap(b=>[b.lo,b.hi]).filter(x=>x>lo&&x<hi)])].sort((a,b)=>a-b);
+  const runs=[];
+  for(let i=1;i<cuts.length;i++){
+    const a=cuts[i-1],b=cuts[i],hits=countOn(optical(c,(a+b)/2),c.threshold);
+    if(runs.length&&runs.at(-1).hits===hits)runs.at(-1).hi=b;
+    else runs.push({lo:a,hi:b,hits});
+  }
+  return {runs,issue:stats.invalid};
+}
 function drawCapture(){
-  const {ctx,w,h}=canvasFrame(byId('capture'));
-  const hi=scanLimit(),lo=-hi,left=30,right=w-22,X=e=>left+(right-left)*(e-lo)/(hi-lo);
-  ctx.font='11px monospace';ctx.textAlign='left';
-  names.forEach((n,i)=>{
-    const y=12+i*32,stats=coverage(conf(n));ctx.fillStyle='#e1e4e6';ctx.fillRect(left,y,right-left,22);
-    for(const b of stats.bands){ctx.fillStyle=b.hits>=2?'#416b83':b.hits?'#b7cbd7':'#e1e4e6';ctx.fillRect(X(b.lo),y,X(b.hi)-X(b.lo),22);}
-    if(stats.invalid){ctx.fillStyle='#903d24';ctx.fillText(SimLocale.translate(stats.invalid),left+10,y+15);}
-    ctx.fillStyle=colour[n];ctx.fillText(n,12,y+15);
+  const {ctx,w,h}=canvasFrame(byId('capture')),hi=scanLimit(),shift=+byId('shift').value;
+  const pair=names.map(n=>conf(n)),series=pair.map(c=>captureSeries(c,hi));
+  const peak=Math.max(6,...series.flatMap(s=>s.runs.map(r=>r.hits)));
+  const left=45,right=w-16,top=12,bottom=h-31;
+  const X=x=>left+(right-left)*(x+hi)/(2*hi),Y=y=>bottom-(bottom-top)*y/peak;
+  ctx.save();ctx.font=type.note;ctx.textBaseline='middle';ctx.textAlign='right';
+  const stride=Math.max(1,Math.ceil(peak/6)),yticks=[...new Set([0,peak,...Array.from({length:Math.floor(peak/stride)},(_,i)=>(i+1)*stride)])];
+  for(const v of yticks){
+    segment(ctx,left,Y(v),right,Y(v),paint.gridDot);
+    segment(ctx,left,Y(v),left+4,Y(v),paint.ink3);
+    ctx.fillStyle=paint.ink3;ctx.fillText(String(v),left-5,Y(v));
+  }
+  segment(ctx,left,top,left,bottom,paint.ink2);segment(ctx,left,bottom,right,bottom,paint.ink2);
+  const step=Math.max(20,Math.ceil(hi/(w<480?2:4)/10)*10),xticks=[-hi,hi,0];
+  for(let x=step;x<hi;x+=step)if(Math.abs(X(hi)-X(x))>24)xticks.push(x,-x);
+  for(const x of xticks){
+    segment(ctx,X(x),bottom,X(x),bottom-5,paint.ink3);
+    ctx.fillStyle=paint.ink3;ctx.fillText(String(x).replace('-','−'),X(x)+3,bottom+9);
+  }
+  ctx.textAlign='center';ctx.fillText(SimLocale.display('白线横移位置 / mm'),(left+right)/2,h-6);
+  ctx.save();ctx.translate(11,(bottom+top)/2);ctx.rotate(-Math.PI/2);
+  ctx.fillText(SimLocale.display('触发通道数'),0,0);ctx.restore();
+
+  const cursorX=X(shift);
+  ctx.setLineDash([3,3]);segment(ctx,cursorX,top,cursorX,bottom,paint.ink2);ctx.setLineDash([]);
+  const labelPositions=[];
+  series.forEach(({runs},i)=>{
+    const n=names[i];ctx.beginPath();ctx.moveTo(X(runs[0].lo),Y(runs[0].hits));
+    for(const run of runs){ctx.lineTo(X(run.lo),Y(run.hits));ctx.lineTo(X(run.hi),Y(run.hits));}
+    ctx.strokeStyle=colour[n];ctx.lineWidth=2;ctx.lineJoin='miter';ctx.stroke();
+    const others=series[1-i].runs;
+    const distinct=runs.filter(r=>r.hits>0&&r.hi-r.lo>2&&others.some(o=>o.lo<(r.lo+r.hi)/2&&o.hi>(r.lo+r.hi)/2&&o.hits!==r.hits));
+    const candidate=(distinct.length?distinct:runs.filter(r=>r.hits>0)).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo))[0];
+    const position=candidate?(candidate.lo+candidate.hi)/2:(i?.67:-.67)*hi;
+    const x=X(position),y=Y(candidate?.hits||0);
+    const crowded=labelPositions.some(([lx,ly])=>Math.abs(lx-x)<18&&Math.abs(ly-y)<14);
+    ctx.font=type.number;ctx.textAlign='center';ctx.fillStyle=colour[n];
+    ctx.fillText(n,clamp(x+(crowded?13:0),left+6,right-6),clamp(y+(crowded?9:-7),top+5,bottom-5));
+    labelPositions.push([x,y]);
   });
-  ctx.fillStyle='#55616a';ctx.textAlign='center';
-  const tick=Math.max(20,Math.ceil(hi/5/10)*10);
-  for(let j=-Math.floor(hi/tick);j<=Math.floor(hi/tick);j++){const e=j*tick;ctx.fillRect(X(e),70,1,4);ctx.fillText(e,X(e),88);}
-  ctx.fillText(SimLocale.translate('横向线位 / mm'),w/2,h-3);
-  ctx.fillStyle='#ab4f22';ctx.fillRect(X(+byId('shift').value),8,1.5,60);
+
+  const panel=(x,y,width,height)=>{
+    ctx.fillStyle=paint.paper;ctx.fillRect(x,y,width,height);
+    ctx.strokeStyle=paint.lineSoft;ctx.lineWidth=stroke.dimension;ctx.strokeRect(x,y,width,height);
+  };
+  ctx.font=type.note;ctx.textAlign='left';
+  const tr=SimLocale.display,counts=pair.map(c=>countOn(optical(c,shift),c.threshold));
+  const values=names.map((n,i)=>n+' '+counts[i]+' '+tr('路').trim());
+  const offset=tr('横移')+'  '+shift.toFixed(1)+' mm';
+  const readWidth=Math.max(ctx.measureText(offset).width,values.reduce((sum,v)=>sum+ctx.measureText(v).width,0)+13)+13;
+  const x=left+7,y=top+3;
+  panel(x,y,readWidth,30);ctx.fillStyle=paint.ink;ctx.fillText(offset,x+6,y+8);
+  ctx.fillStyle=colour.A;ctx.fillText(values[0],x+6,y+21);
+  ctx.fillStyle=colour.B;ctx.fillText(values[1],x+readWidth-6-ctx.measureText(values[1]).width,y+21);
+  const legendWidth=ctx.measureText(tr('方案 A')).width+38,lx=right-legendWidth-4;
+  panel(lx,y,legendWidth,30);
+  names.forEach((n,i)=>{
+    const yy=y+8+i*13;segment(ctx,lx+6,yy,lx+22,yy,colour[n],2);
+    ctx.fillStyle=paint.ink2;ctx.fillText(tr('方案 '+n),lx+27,yy);
+  });
+  ctx.restore();
+  const issues=series.flatMap((s,i)=>s.issue?[names[i]+'  '+s.issue]:[]);
+  byId('captureIssue').textContent=issues.join('　');
+  byId('capture').setAttribute('aria-description',tr('白线横移')+' '+shift.toFixed(1)+' mm, '+values.join(' / '));
 }
 function sweepRows(){
   const cases=shared.spatial==='box'?choices.spot.map(spot=>({spot})):[...new Set([8,13.3,28.3,...names.map(n=>designs[n].sensorHeight)])].sort((a,b)=>a-b).map(sensorHeight=>({sensorHeight}));
@@ -1038,15 +1383,15 @@ function heightBasis(c){
 function updatePCB(){
   const c=names.map(n=>conf(n)),fit=c.map(assembly),stats=c.map(coverage);
 byId('shift').min=-scanLimit();byId('shift').max=scanLimit();
-  names.forEach(drawBoard);drawCapture();byId('shiftValue').textContent=format(+byId('shift').value);
-  byId('physicsHint').textContent='Sensors Lab · 2026-11-23 · 探头高度在参数面板中设置。';
+  names.forEach(drawBoard);drawCapture();displayReading(byId('shiftValue'),format(+byId('shift').value));
+  byId('physicsHint').textContent='数据来自 2026 年 11 月 23 日的 Sensors Lab 工作簿。自定义车型可在参数面板中调整探头高度。';
   const rule=f=>c.map((v,i)=>f(v,fit[i],stats[i]));
   metrics('pcbMetrics',[
-    ['全部 LED 点亮后余量 · 车载 400 mA / myDAQ 100 mA',...c.map(v=>{
+    ['全部 LED 点亮后的剩余电流（车载 400 mA / myDAQ 100 mA）',...c.map(v=>{
       const leds=v.positions.length*v.sensor.currentMA;
       return [400,100].map(limit=>limit<leds?'<strong class="alert">'+format(limit-leds,' mA')+'</strong>':format(limit-leds,' mA')).join(' / ');
     })],
-    ['探头高度 / 横向响应依据',...c.map(v=>format(v.sensorHeight)+' · '+heightBasis(v))],
+    ['探头高度 / 横向响应依据',...c.map(v=>format(v.sensorHeight)+' ('+heightBasis(v)+')')],
     ['单颗探头触发总宽（当前白线与阈值）',...stats.map(v=>v.invalid||format(v.singleWidth))],
     ['LED 电流估算',...c.map(v=>format(v.sensor.currentMA,' mA'))],
     ['黑 / 白接收电压（当前照明）',...c.map(v=>[0,1].map(f=>readout(v.sensor,f,v.sensor.bg).voltage.toFixed(3)).join(' / ')+' V')],
@@ -1089,31 +1434,51 @@ function line(ctx,pts,col,width=1){
 }
 function vehicle(ctx,c,p,scale,n,signal,hit){
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
-  const parts=footprint(c);
+  const parts=footprint(c),measured=c.vehicleModel==='currentCad';
   function box(i,fill){
+    const width=i===1||i===2?stroke.wheel:i===3?stroke.pcb:stroke.part;
     const [[x,y],[x1],[,y1]]=parts[i];
     ctx.fillStyle=fill;ctx.fillRect(x,y,x1-x,y1-y);
-    ctx.lineWidth=(i===hit?2:1)/scale;
-    ctx.strokeStyle=i===hit?'#d14e2b':i===0?(n==='A'?'#7ab0cd':'#d49768'):'#8e9d9f';
-    ctx.strokeRect(x,y,x1-x,y1-y);
+    ctx.strokeStyle=i===hit?colour[n]:paint.ink;ctx.lineWidth=width/scale;ctx.strokeRect(x,y,x1-x,y1-y);
   }
+  function centreMark(x,y){
+    const arm=4/scale;
+    segment(ctx,x-arm,y,x+arm,y,paint.ink2,stroke.dimension/scale);
+    segment(ctx,x,y-arm,x,y+arm,paint.ink2,stroke.dimension/scale);
+  }
+  if(measured)cadParts.extras.forEach((part,i)=>{
+    if(part.z[0]<cadParts.plate.z[0])box(c.positions.length+5+i,paint.chrome1);
+  });
   ctx.beginPath();parts[0].forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
-  ctx.fillStyle=n==='A'?'rgba(103,152,178,.52)':'rgba(195,144,94,.56)';ctx.fill();
-  ctx.strokeStyle=hit===0?'#ff8150':n==='A'?'#9cc7d8':'#e5b488';ctx.lineWidth=(hit===0?2:1)/scale;ctx.stroke();
-  line(ctx,[{x:0,y:-c.axle/2},{x:0,y:c.axle/2}],'#728692',1.2/scale);
+  ctx.fillStyle=paint.plate;ctx.fill();ctx.strokeStyle=hit===0?colour[n]:paint.ink;ctx.lineWidth=stroke.outline/scale;ctx.stroke();
+  segment(ctx,0,-c.axle/2,0,c.axle/2,paint.ink2,stroke.wheel/scale);
   for(const i of [1,2]){
-    box(i,'#273238');
-    const y=(i===1?-1:1)*c.axle/2;
-    for(let tick=-3;tick<=3;tick++)line(ctx,[{x:tick*c.driveDiameter/8,y:y-c.tyre*.35},{x:tick*c.driveDiameter/8,y:y+c.tyre*.35}],'#748089',.8/scale);
+    box(i,paint.wheel);
+    const y=(i===1?-1:1)*c.axle/2,inset=Math.min(1.5,c.tyre/5,c.driveDiameter/5);
+    ctx.strokeStyle=paint.ink4;ctx.lineWidth=stroke.dimension/scale;
+    ctx.strokeRect(-c.driveDiameter/2+inset,y-c.tyre/2+inset,c.driveDiameter-2*inset,c.tyre-2*inset);
+    ctx.setLineDash([6/scale,2/scale,1/scale,2/scale]);
+    segment(ctx,-c.driveDiameter/2-2,y,c.driveDiameter/2+2,y,paint.ink4,stroke.dimension/scale);
+    ctx.setLineDash([]);centreMark(0,y);
   }
-  box(c.positions.length+4,'#52615e');
+  ctx.setLineDash([7/scale,2/scale,1/scale,2/scale]);
+  segment(ctx,-c.rearInset,0,c.length-c.rearInset,0,paint.ink4,stroke.dimension/scale);ctx.setLineDash([]);
+  centreMark(0,0);
+  box(c.positions.length+4,paint.chrome1);
   ctx.beginPath();ctx.arc(c.casterX,0,c.ballDiameter/2,0,2*Math.PI);
-  ctx.fillStyle='#f0f1df';ctx.fill();ctx.strokeStyle=hit===c.positions.length+5?'#d14e2b':'#263b41';ctx.lineWidth=1/scale;ctx.stroke();
-  if(c.hasBoard)box(3,'#32584b');
-  for(let i=0;i<c.positions.length;i++)box(i+4,signal&&signal[i]+1e-10>=c.threshold?'#e6ed84':'#cad8cf');
-  const tip=c.casterX*.55;
-  line(ctx,[{x:0,y:0},{x:tip,y:0}],'#19333b',1.5/scale);
-  line(ctx,[{x:tip-5,y:-4},{x:tip,y:0},{x:tip-5,y:4}],'#19333b',1.5/scale);
+  ctx.fillStyle=paint.paper;ctx.fill();ctx.strokeStyle=!measured&&hit===c.positions.length+5?colour[n]:paint.ink;
+  ctx.lineWidth=stroke.part/scale;ctx.stroke();
+  ctx.beginPath();ctx.arc(c.casterX,0,1.35/scale,0,2*Math.PI);ctx.fillStyle=paint.ink;ctx.fill();
+  if(c.hasBoard)box(3,paint.pcb);
+  if(measured){
+    // Show the upper electronics as a translucent projection above the probe board.
+    ctx.save();ctx.globalAlpha=.72;
+    cadParts.extras.forEach((part,i)=>{
+      if(part.z[0]>cadParts.plate.z[1])box(c.positions.length+5+i,part.pcb?paint.pcb:paint.plate);
+    });
+    ctx.restore();
+  }
+  for(let i=0;i<c.positions.length;i++)box(i+4,signal&&signal[i]+1e-10>=c.threshold?paint.ink:paint.paper);
   ctx.restore();
 }
 function scanPrediction(key,x){
@@ -1125,76 +1490,111 @@ function scanResidual(key){
   const points=scans[key].points;
   return Math.sqrt(points.reduce((sum,[x,v])=>sum+(scanPrediction(key,x)-v)**2,0)/points.length);
 }
+function chartLegend(ctx,right,y,items){
+  ctx.save();ctx.font=type.note;ctx.textAlign='right';ctx.textBaseline='middle';
+  let x=right;
+  for(const [ink,text,style] of [...items].reverse()){
+    ctx.fillStyle=paint.ink2;ctx.fillText(text,x,y);x-=ctx.measureText(text).width+5;
+    if(style==='point'){
+      ctx.beginPath();ctx.arc(x-7,y,2.4,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();
+    }else{
+      ctx.setLineDash(style?[3,2]:[]);segment(ctx,x-15,y,x,y,ink,style?stroke.dimension:stroke.wheel);
+    }
+    x-=26;
+  }
+  ctx.restore();
+}
 function drawFit(name){
   const scan=scans[name],{white}=scan;
   const {ctx,w,h}=canvasFrame(byId('fitPlot'+name));
-  const left=39,right=w-14,top=11,bottom=h-27;
+  const left=42,right=w-14,top=25,bottom=h-27;
   const x0=scan.points[0][0],x1=scan.points.at(-1)[0],maxV=Math.ceil(Math.max(white,...scan.points.map(p=>p[1]))*2)/2;
   const X=x=>left+(x-x0)/(x1-x0)*(right-left),Y=y=>bottom-(bottom-top)*y/maxV;
-  ctx.font='10px monospace';ctx.fillStyle='#506069';
+  ctx.font=type.number;ctx.fillStyle=paint.ink2;
   for(const v of [0,maxV/2,maxV]){
-    line(ctx,[{x:left,y:Y(v)},{x:right,y:Y(v)}],'#d2dadd',1);
+    line(ctx,[{x:left,y:Y(v)},{x:right,y:Y(v)}],paint.lineSoft,1);
     ctx.textAlign='right';ctx.fillText(v.toFixed(2),left-3,Y(v)+3);
   }
   ctx.textAlign='center';
   for(let x=50;x<=100;x+=10)ctx.fillText(String(x),X(x),bottom+12);
-  ctx.fillText(SimLocale.translate('横移位置 / mm'),w/2,h-2);
+  ctx.fillText(SimLocale.display('横移位置 / mm'),w/2,h-2);
   const points=Array.from({length:221},(_,i)=>{const x=x0+(x1-x0)*i/220;
     return {x:X(x),y:Y(scanPrediction(name,x))};});
-  line(ctx,points,'#29678b',1.6);
-  ctx.fillStyle='#a24d22';for(const [x,v] of scan.points){ctx.beginPath();ctx.arc(X(x),Y(v),2.4,0,2*Math.PI);ctx.fill();}
+  ctx.strokeStyle=paint.ink3;ctx.lineWidth=stroke.dimension;ctx.strokeRect(left,top,right-left,bottom-top);
+  chartLegend(ctx,right,11,[[paint.ink2,SimLocale.display('响应模型'),false],[paint.ink3,SimLocale.display('实测'),'point']]);
+  ctx.textAlign='left';ctx.fillStyle=paint.ink2;ctx.fillText('V',left,15);
+  line(ctx,points,paint.ink2,stroke.wheel);
+  ctx.fillStyle=paint.ink3;for(const [x,v] of scan.points){ctx.beginPath();ctx.arc(X(x),Y(v),2.4,0,2*Math.PI);ctx.fill();}
 }
 
+function worldFrame(w,h,bounds){
+  const box=sheetBounds(w,h),left=box.left+22,right=box.right-22;
+  const top=box.top+18,bottom=box.bottom-(w<740?88:57);
+  const {xmin,xmax,ymin,ymax}=bounds;
+  const scale=Math.min(Math.max(1,right-left)/Math.max(1,xmax-xmin),Math.max(1,bottom-top)/Math.max(1,ymax-ymin));
+  return {scale,middleX:(left+right)/2,middleY:(top+bottom)/2};
+}
+const projections=new WeakMap();
 function drawPose(n){
-  const {ctx,w,h}=canvasFrame(byId('pose'+n)),s=cadState(n),gate=straightGate(s.c);
+  const canvas=byId('pose'+n),{ctx,w,h}=canvasFrame(canvas),s=cadState(n),gate=straightGate(s.c);
   const vertices=names.flatMap(k=>footprint(conf(k)).flat().map(([x,y])=>at(s.p,x,y)));
-  const left=Math.min(-15,...vertices.map(q=>q.x)),right=Math.max(gate.length+15,...vertices.map(q=>q.x));
+  const xmin=Math.min(-15,...vertices.map(q=>q.x)),xmax=Math.max(gate.length+15,...vertices.map(q=>q.x));
   const span=Math.max(gate.half,...vertices.map(q=>Math.abs(q.y)));
-  const scale=Math.min((w-24)/(right-left),(h-20)/(2*span)),cx=w/2-(left+right)*scale/2,cy=h/2;
-  drawingGrid(ctx,w,h,cx,cy,scale,true);
+  const {scale,middleX,middleY}=worldFrame(w,h,{xmin,xmax,ymin:-span,ymax:span});
+  const cx=middleX-(xmin+xmax)*scale/2,cy=middleY;
+  projections.set(canvas,{cx,cy,scale});
+  ctx.save();sheetClip(ctx,sheetBounds(w,h));drawingGrid(ctx,w,h,cx,cy,scale,true);
   ctx.translate(cx,cy);ctx.scale(scale,scale);
-  ctx.fillStyle='rgba(229,192,114,.12)';ctx.fillRect(0,-gate.half,gate.length,gate.half*2);ctx.setLineDash([5/scale,3/scale]);
-  line(ctx,[{x:-190,y:0},{x:330,y:0}],'#a1abb0',1/scale);ctx.setLineDash([]);
-  for(const y of [-gate.half,gate.half])line(ctx,[{x:0,y},{x:gate.length,y}],'#ad7437',2/scale);
+  ctx.fillStyle=paint.track;ctx.fillRect(0,-gate.half,gate.length,gate.half*2);ctx.setLineDash([5/scale,3/scale]);
+  segment(ctx,xmin,0,xmax,0,paint.ink4,stroke.dimension/scale);ctx.setLineDash([]);
+  for(const y of [-gate.half,gate.half])segment(ctx,0,y,gate.length,y,paint.ink2,stroke.outline/scale);
+  if(s.hit)line(ctx,[s.hit.point,s.hit.wall],s.margin<0?paint.warn:colour[n],stroke.dimension/scale);
   vehicle(ctx,s.c,s.p,scale,n,null,s.hit?.partIndex);
   if(s.hit){
-    line(ctx,[s.hit.point,s.hit.wall],'#f4b667',2/scale);
-    const mid={x:(s.hit.point.x+s.hit.wall.x)/2,y:(s.hit.point.y+s.hit.wall.y)/2};
-    ctx.save();ctx.translate(mid.x,mid.y);ctx.scale(1/scale,1/scale);ctx.font='12px monospace';
-    const txt=format(s.margin);ctx.fillStyle='#202730';ctx.fillRect(5,-13,ctx.measureText(txt).width+7,16);
-    ctx.fillStyle='#ffd18e';ctx.fillText(txt,8,-1);ctx.restore();
-    for(const q of [s.hit.point,s.hit.wall]){ctx.fillStyle='#f4b667';ctx.beginPath();ctx.arc(q.x,q.y,3/scale,0,2*Math.PI);ctx.fill();}
+    const {point,wall}=s.hit,mx=(point.x+wall.x)/2,my=(point.y+wall.y)/2;
+    ctx.fillStyle=s.margin<0?paint.warn:colour[n];
+    for(const q of [point,wall]){ctx.beginPath();ctx.arc(q.x,q.y,2/scale,0,Math.PI*2);ctx.fill();}
+    ctx.translate(mx,my);ctx.scale(1/scale,1/scale);ctx.font=type.number;
+    const txt=format(s.margin,'');ctx.fillStyle=paint.paper;ctx.fillRect(5,-9,ctx.measureText(txt).width+8,15);
+    ctx.fillStyle=paint.ink;ctx.fillText(txt,9,2);
   }
-  byId('posesLabel'+n).textContent='底板 '+s.c.length+' × '+s.c.width+' mm';
-  byId('poseRead'+n).textContent=s.hit?sem(s.margin)+'　'+format(s.margin)+' · '+partName(s.hit.partIndex,s.c.positions.length):'车体尚未进入窄道';
+  ctx.restore();drawSheet(ctx,w,h,scale,n,'窄道净空',s.c.positions.length);
+  byId('posesLabel'+n).textContent=(s.c.vehicleModel==='currentCad'?'主顶板':'底板')+' '+s.c.length+' × '+s.c.width+' mm';
+  displayReading(byId('poseRead'+n),s.hit?sem(s.margin)+'　'+format(s.margin)+'  '+partName(s.hit.partIndex,s.c.positions.length,s.c.vehicleModel):'车体尚未进入窄道');
 }
 function mapArea(w,h){return {l:38,r:w-14,t:11,b:h-32};}
 function drawMap(n){
   const c=conf(n);
   const {ctx,w,h}=canvasFrame(byId('map'+n)),a=mapArea(w,h);
   const X=v=>a.l+(v+60)/120*(a.r-a.l),Y=v=>a.b-(v+100)/200*(a.b-a.t);
-  ctx.fillStyle='#efe2d9';ctx.fillRect(a.l,a.t,a.r-a.l,a.b-a.t);
+  ctx.fillStyle=paint.paper;ctx.fillRect(a.l,a.t,a.r-a.l,a.b-a.t);
+  ctx.save();ctx.beginPath();ctx.rect(a.l,a.t,a.r-a.l,a.b-a.t);ctx.clip();
+  for(let x=a.l-(a.b-a.t);x<a.r;x+=14)segment(ctx,x,a.b,x+(a.b-a.t),a.t,paint.warn);
+  ctx.restore();
   for(let ix=a.l;ix<a.r;ix++){
     const lim=sliceLimits(c,-60+120*(ix+.5-a.l)/(a.r-a.l));
-    if(!lim){ctx.fillStyle='#e0e4e5';ctx.fillRect(ix,a.t,1,a.b-a.t);continue;}
+    if(!lim){ctx.fillStyle=paint.chrome1;ctx.fillRect(ix,a.t,1,a.b-a.t);continue;}
     const y0=Y(clamp(lim.high,-100,100)),y1=Y(clamp(lim.low,-100,100));
-    if(y1>y0){ctx.fillStyle='#b7ccd4';ctx.fillRect(ix,y0,1,y1-y0);}
+    if(y1>y0){ctx.fillStyle=paint.track;ctx.fillRect(ix,y0,1,y1-y0);}
   }
-  ctx.font='10px monospace';ctx.fillStyle='#4b585f';
+  ctx.font=type.number;ctx.fillStyle=paint.ink2;
   for(const e of [-100,-50,0,50,100]){
-    line(ctx,[{x:a.l,y:Y(e)},{x:a.r,y:Y(e)}],'#a6b1b5',.5);ctx.textAlign='right';ctx.fillText(e,a.l-4,Y(e)+3);
+    line(ctx,[{x:a.l,y:Y(e)},{x:a.r,y:Y(e)}],paint.lineSoft,stroke.dimension);ctx.textAlign='right';ctx.fillText(e,a.l-4,Y(e)+3);
   }
   ctx.textAlign='center';
-  for(const yaw of [-60,-30,0,30,60]){line(ctx,[{x:X(yaw),y:a.t},{x:X(yaw),y:a.b}],'#abb3b6',.5);ctx.fillText(yaw+'°',X(yaw),a.b+14);}
-  ctx.fillText(SimLocale.translate('偏航角'),w/2,h-3);ctx.save();ctx.translate(10,h/2);ctx.rotate(-Math.PI/2);ctx.fillText(SimLocale.translate('横偏 mm'),0,0);ctx.restore();
-  ctx.beginPath();ctx.arc(X(pose.yaw),Y(pose.offset),4,0,2*Math.PI);ctx.strokeStyle='#253841';ctx.lineWidth=2;ctx.stroke();
-  byId('mapsLabel'+n).textContent='轴心入道 '+pose.depth+' mm';
+  for(const yaw of [-60,-30,0,30,60]){line(ctx,[{x:X(yaw),y:a.t},{x:X(yaw),y:a.b}],paint.lineSoft,stroke.dimension);ctx.fillText(yaw+'°',X(yaw),a.b+14);}
+  ctx.fillText(SimLocale.display('偏航角'),w/2,h-3);ctx.save();ctx.translate(10,h/2);ctx.rotate(-Math.PI/2);ctx.fillText(SimLocale.display('横偏 mm'),0,0);ctx.restore();
+  ctx.beginPath();ctx.arc(X(pose.yaw),Y(pose.offset),4,0,2*Math.PI);ctx.strokeStyle=colour[n];ctx.lineWidth=stroke.outline;ctx.stroke();
+  ctx.strokeStyle=paint.ink3;ctx.lineWidth=stroke.dimension;ctx.strokeRect(a.l,a.t,a.r-a.l,a.b-a.t);
+  byId('mapsLabel'+n).textContent='后轴入道深度 '+pose.depth+' mm';
 }
 const turn={radius:0,angle:180};
 function syncOutline(n){
   const d=designs[n],points=plateVertices(d);
   byId('outline'+n).value=points.map(([x,y])=>[x+d.rearInset,y].map(v=>+v.toPrecision(13)).join(' ')).join('\n');
   byId('outlineNote'+n).textContent=d.outline?points.length+' 个顶点':'矩形';
+  byId('outline'+n).readOnly=isCadDesign(d);
+  for(const id of ['applyOutline','rectOutline'])byId(id+n).disabled=isCadDesign(d);
 }
 function initCadDesign(){
   makeTwins('plans',n=>'<canvas class="cadplot" id="plan'+n+'" aria-label="整车尺寸图"></canvas><div class="read size-read" id="planRead'+n+'"></div>');
@@ -1218,7 +1618,7 @@ function initCadDesign(){
     const el=byId('turnInput'+k);
     el.onchange=()=>{
       if(el.value===''||!el.validity.valid){el.value=turn[k];return;}
-      turn[k]=el.valueAsNumber;drawTurns();
+      turn[k]=el.valueAsNumber;drawTurns();updateMeasurements();
     };
   }
 }
@@ -1228,34 +1628,40 @@ function drawTurns(){
     return {n,c,parts,bounds,...canvasFrame(byId('turn'+n))};
   });
   const visible=panels.filter(p=>byId('turn'+p.n).clientWidth>0);
-  const scale=Math.min(...(visible.length?visible:panels).map(p=>Math.min((p.w-20)/p.bounds.depth,(p.h-20)/p.bounds.width)));
+  const scale=Math.min(...(visible.length?visible:panels).map(p=>worldFrame(p.w,p.h,p.bounds).scale));
   for(const panel of panels)drawTurn(panel,scale);
 }
 function drawTurn({n,c,parts,bounds,ctx,w,h},scale){
   const pivot=(turn.angle<0?-1:1)*turn.radius,steps=Math.max(1,Math.ceil(Math.abs(turn.angle)/10));
-  ctx.save();ctx.translate((w-(bounds.xmin+bounds.xmax)*scale)/2,(h-(bounds.ymin+bounds.ymax)*scale)/2);ctx.scale(scale,scale);
-  ctx.setLineDash([3/scale,3/scale]);ctx.strokeStyle='#576b72';ctx.lineWidth=1/scale;
+  const {middleX,middleY}=worldFrame(w,h,bounds);
+  const cx=middleX-(bounds.xmin+bounds.xmax)*scale/2,cy=middleY-(bounds.ymin+bounds.ymax)*scale/2;
+  projections.set(byId('turn'+n),{cx,cy,scale});
+  ctx.save();sheetClip(ctx,sheetBounds(w,h));drawingGrid(ctx,w,h,cx,cy,scale,true);
+  ctx.translate(cx,cy);ctx.scale(scale,scale);
+  ctx.setLineDash([3/scale,3/scale]);ctx.strokeStyle=paint.ink3;ctx.lineWidth=stroke.dimension/scale;
   ctx.strokeRect(bounds.xmin,bounds.ymin,bounds.depth,bounds.width);ctx.setLineDash([]);
   for(let i=0;i<=steps;i++){
     const a=rad(turn.angle)*i/steps,p={a,x:pivot*Math.sin(a),y:2*pivot*Math.sin(a/2)**2};
     if(i===steps){vehicle(ctx,c,p,scale,n,null,null);continue;}
     for(const poly of parts)if(poly.length){
       const path=poly.map(([x,y])=>at(p,x,y));
-      line(ctx,[...path,path[0]],i===0?'#507786':'rgba(79,110,121,.20)',.9/scale);
+      line(ctx,[...path,path[0]],i===0?paint.ink3:paint.lineSoft,stroke.part/scale);
     }
   }
-  ctx.restore();
-  byId('turnRead'+n).textContent='横向占宽 '+format(bounds.width)+'　纵向占长 '+format(bounds.depth);
+  ctx.restore();drawSheet(ctx,w,h,scale,n,'转弯占地',c.positions.length);
+  displayReading(byId('turnRead'+n),'转弯所需宽度 '+format(bounds.width)+'　所需长度 '+format(bounds.depth));
 }
 function updateCAD(){
   byId('gateLabel').textContent=shared.gateWidth+' × '+shared.gateLength+' mm';
   for(const n of names){
     if(!byId('cadPlan').hidden){
       const c=conf(n),{ctx,w,h}=canvasFrame(byId('plan'+n)),{cx,cy,scale}=editorFrame(n,w,h,true);
-      drawingGrid(ctx,w,h,cx,cy,scale);
-      drawPlanVehicle(ctx,c,cx,cy,scale,n,null);
+      projections.set(byId('plan'+n),{cx,cy,scale,plan:true});
+      ctx.save();sheetClip(ctx,sheetBounds(w,h));drawingGrid(ctx,w,h,cx,cy,scale);
       chassisDimensions(ctx,c,cx,cy,scale,w,h);
-      byId('planRead'+n).textContent=planReadout(c)+(outsidePlan(c,{cx,cy,scale},w,h)?'　超出画布，请点适合整车。':'');
+      drawPlanVehicle(ctx,c,cx,cy,scale,n,null);ctx.restore();
+      drawSheet(ctx,w,h,scale,n,'整车尺寸图',c.positions.length);
+      displayReading(byId('planRead'+n),planReadout(c)+(outsidePlan(c,{cx,cy,scale},w,h)?'　车身超出画布。点击「显示整车」可查看全貌。':''));
     }
     if(!byId('cadPose').hidden)drawPose(n);
     if(!byId('cadMap').hidden)drawMap(n);
@@ -1263,7 +1669,7 @@ function updateCAD(){
   if(!byId('cadTurn').hidden)drawTurns();
   const st=names.map(cadState);
   metrics('cadMetrics',[
-    ['底板长 × 宽',...st.map(({c})=>sizePair(c.length,c.width))],
+    [st.some(({c})=>c.vehicleModel==='currentCad')?'参考车板长 × 宽':'底板长 × 宽',...st.map(({c})=>sizePair(c.length,c.width))],
     ['整车外廓长 × 宽',...st.map(({parts})=>{const b=planBounds(parts.flat());return sizePair(b.length,b.width);})],
     ['驱动轮中心距',...st.map(({c})=>format(c.axle))],
     ['后轴 → 前万向轮球心',...st.map(s=>format(s.c.casterX))],
@@ -1271,10 +1677,10 @@ function updateCAD(){
     ['两后轮内侧间距',...st.map(s=>format(s.c.axle-s.c.tyre))],
     ['两后轮外侧间距',...st.map(s=>format(s.c.axle+s.c.tyre))],
     ['隧道高度余量（200 mm）',...st.map(s=>format(200-s.c.height))],
-    ['当前净空',...st.map(s=>s.hit?format(s.margin)+' · '+sem(s.margin):'未入道')],
-    ['最接近侧界的部件',...st.map(s=>s.hit?partName(s.hit.partIndex,s.c.positions.length):'—')],
-    ['当前偏航的无越界横偏区间¹',...st.map(s=>!s.limits?'未入道':s.limits.low>s.limits.high?'无可行横偏':s.limits.low.toFixed(1)+' 至 '+format(s.limits.high))]]);
-  byId('cadMetrics').insertAdjacentHTML('beforeend','<p class="foot">¹ 区间端点为刚好接触；浅棕色为越界，灰色为未入道。</p>');
+    ['当前净空',...st.map(s=>s.hit?format(s.margin)+' ('+sem(s.margin)+')':'未入道')],
+    ['最接近侧界的部件',...st.map(s=>s.hit?partName(s.hit.partIndex,s.c.positions.length,s.c.vehicleModel):'—')],
+    ['当前偏航角下可横移的范围¹',...st.map(s=>!s.limits?'未入道':s.limits.low>s.limits.high?'任何横移位置都会越界':s.limits.low.toFixed(1)+' 至 '+format(s.limits.high))]]);
+  byId('cadMetrics').insertAdjacentHTML('beforeend','<p class="foot">¹ 横移到区间端点时，车身刚好碰到侧墙。图中斜线表示越界，灰色表示车身尚未进入窄道。</p>');
 }
 let pendingRace=null;
 async function runSelected(c,kind,startId,signal){
@@ -1294,11 +1700,11 @@ function buildRace(){
   const job=new AbortController();pendingRace=job;
   byId('raceMetrics').replaceChildren();byId('events').replaceChildren();byId('clock').textContent='正在计算回放';
   for(const n of names){
-    byId('racesLabel'+n).textContent='正在计算回放';byId('raceRead'+n).textContent='';
+    byId('racesLabel'+n).textContent='正在计算回放';displayReading(byId('raceRead'+n),'');
     canvasFrame(byId('race'+n));canvasFrame(byId('scope'+n));
   }
   Promise.all(names.map(n=>runSelected(conf(n),kind,start,job.signal))).then(results=>{
-    if(!job.signal.aborted){pendingRace=null;finishRace(results);render();}
+    if(!job.signal.aborted){pendingRace=null;finishRace(results);render();if(playAfterBuild&&mode==='race'){playAfterBuild=false;byId('play').click();}}
   }).catch(error=>{if(!job.signal.aborted){pendingRace=null;byId('clock').textContent=error.message;}});
 }
 function finishRace(results){
@@ -1315,61 +1721,82 @@ function finishRace(results){
 function drawRun(n){
   const {ctx,w,h}=canvasFrame(byId('race'+n)),{runs,bounds:b}=race,r=runs[n],c=conf(n);
   const localFrame=Math.min(frame,r.frames.length-1),f=r.frames[localFrame],t=r.track;
-  const scale=Math.min((w-8)/(b.rx-b.lx),(h-8)/(b.by-b.ty));
-  ctx.translate((w-scale*(b.rx+b.lx))/2,(h-scale*(b.by+b.ty))/2);ctx.scale(scale,scale);
-  const grid=Math.max(100,Math.ceil((b.rx-b.lx+b.by-b.ty)/5000)*100);
-  for(let x=Math.floor(b.lx/grid)*grid;x<=b.rx;x+=grid)line(ctx,[{x,y:b.ty},{x,y:b.by}],'#41494e',.6/scale);
-  for(let y=Math.floor(b.ty/grid)*grid;y<=b.by;y+=grid)line(ctx,[{x:b.lx,y},{x:b.rx,y}],'#41494e',.6/scale);
-  if(t.gate)for(const side of [-t.gate.half,t.gate.half])line(ctx,[at(t.gate,0,side),at(t.gate,t.gate.length,side)],'#dfaa69',2/scale);
-  ctx.lineJoin='round';
+  const bounds={xmin:b.lx,xmax:b.rx,ymin:b.ty,ymax:b.by};
+  const {scale,middleX,middleY}=worldFrame(w,h,bounds),cx=middleX-scale*(b.rx+b.lx)/2,cy=middleY-scale*(b.by+b.ty)/2;
+  projections.set(byId('race'+n),{cx,cy,scale});
+  ctx.save();sheetClip(ctx,sheetBounds(w,h));drawingGrid(ctx,w,h,cx,cy,scale,true);
+  ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.lineJoin='round';
   if(t.edges){
-    ctx.beginPath();ctx.arc(0,0,200,0,2*Math.PI);ctx.fillStyle='rgba(117,165,133,.12)';ctx.fill();
-    ctx.strokeStyle='#799884';ctx.lineWidth=1/scale;ctx.stroke();
-    const tunnel=t.tunnel;ctx.fillStyle='rgba(133,159,187,.18)';ctx.beginPath();
-    [[0,-140],[tunnel.length,-140],[tunnel.length,140],[0,140]].forEach(([x,y],i)=>{const q=at(tunnel,x,y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.arc(0,0,200,0,2*Math.PI);ctx.fillStyle=paint.chrome1;ctx.fill();
+    ctx.strokeStyle=paint.ink4;ctx.lineWidth=stroke.dimension/scale;ctx.stroke();
+    const tunnel=t.tunnel;ctx.fillStyle=paint.chrome2;ctx.beginPath();
+    [[0,-140],[tunnel.length,-140],[tunnel.length,140],[0,140]].forEach(([x,y],i)=>{const q=at(tunnel,x,y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});
+    ctx.closePath();ctx.fill();
+  }
+  // Use the same painted polygons as the optical model, including unpainted gaps.
+  // Fill them together so the continuous curves have no seams between samples.
+  ctx.beginPath();
+  for(const {poly} of t.paint){
+    poly.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();
+  }
+  ctx.fillStyle=paint.track;ctx.fill();
+  for(const {poly} of t.paint){
+    line(ctx,[poly[0],poly[1]],paint.ink4,stroke.dimension/scale);
+    line(ctx,[poly[3],poly[2]],paint.ink4,stroke.dimension/scale);
+  }
+  if(t.gate)for(const side of [-t.gate.half,t.gate.half])line(ctx,[at(t.gate,0,side),at(t.gate,t.gate.length,side)],paint.ink2,stroke.outline/scale);
+  if(t.edges){
     for(const station of [t.stepStation,t.bleStation]){
-      const q=stationPose(t,station);line(ctx,[at(q,0,-24),at(q,0,24)],'#edac67',2/scale);
+      const q=stationPose(t,station);line(ctx,[at(q,0,-24),at(q,0,24)],paint.ink3,stroke.part/scale);
     }
-    ctx.fillStyle='#edf0eb';
-    for(const tile of t.paint){
-      ctx.beginPath();tile.poly.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fill();
-    }
-    ctx.font=(11/scale)+'px monospace';
-    for(const [i,section] of t.sections.entries()){
-      const q=stationPose(t,(section.start+section.end)/2);
-      ctx.fillStyle='#f5c67b';ctx.fillText(String(i+1),q.x+8/scale,q.y-7/scale);
-    }
-  }else if(t.gap===null)line(ctx,t.points,'#edf0eb',c.line);
-  else{
-    if(t.gap-t.gapSize/2>0)line(ctx,[t.points[0],{x:t.gap-t.gapSize/2,y:0}],'#edf0eb',c.line);
-    if(t.gap+t.gapSize/2<t.end.x)line(ctx,[{x:t.gap+t.gapSize/2,y:0},t.end],'#edf0eb',c.line);
+    ctx.font=(parseFloat(type.note)/scale)+'px '+type.mono;
+    t.sections.forEach((section,i)=>{
+      const q=stationPose(t,(section.start+section.end)/2);ctx.fillStyle=paint.ink2;ctx.fillText(String(i+1),q.x+8/scale,q.y-7/scale);
+    });
   }
-  ctx.setLineDash([4/scale,2/scale]);line(ctx,r.frames.slice(0,localFrame+1),n==='A'?'#77b9df':'#feb478',2/scale);ctx.setLineDash([]);
-  vehicle(ctx,c,f,scale,n,f.ns,null);
+  ctx.setLineDash([4/scale,2/scale]);line(ctx,r.frames.slice(0,localFrame+1),colour[n],stroke.wheel/scale);ctx.setLineDash([]);
+  vehicle(ctx,c,f,scale,n,f.ns,null);ctx.restore();
+  drawSheet(ctx,w,h,scale,n,'整车回放',c.positions.length);
+  chartLegend(ctx,w-15,17,[[paint.ink4,SimLocale.display('赛道白线'),false],[colour[n],SimLocale.display('轨迹'),true]]);
   const ended=localFrame===r.frames.length-1;
-  byId('racesLabel'+n).textContent=(ended?reasonLabel[r.reason]:f.source==='none'?'控制失线':f.source==='backup'?'备用接管':playing?'运行中':frame?'已暂停':'起点')+' · '+f.hits+'/'+c.positions.length+' 路';
-  byId('raceRead'+n).textContent=(f.zone?stageName(f.zone)+' · '+({out:'去程',pivot:'原地掉头',home:'返程'})[f.phase]+' · '+format(f.station)+' · '+f.grade.toFixed(1)+'°　':'')+(roleLabels[f.source]||'控制失线')+'　L/R '+[f.left,f.right].map(v=>(v/1000).toFixed(2)).join('/')+' m/s　前球侧向 '+(f.ball.right/1000).toFixed(2)+' m/s　净空 '+format(f.clear)+'　线位 '+format(f.e)+(f.source==='none'&&f.phase!=='pivot'?'　连续盲行 '+format(f.blind)+' / '+format(blindLimit):'');
-  byId('scope'+n).style.minHeight=Math.max(100,c.positions.length*17+22)+'px';
-  const sc=canvasFrame(byId('scope'+n)),cx=sc.ctx,x0=24,x1=sc.w-8,y0=4,y1=sc.h-18;
-  const X=i=>x0+i/Math.max(1,race.last)*(x1-x0);
-  cx.font='10px monospace';cx.textAlign='left';
+  byId('racesLabel'+n).textContent=(ended?runLabels[r.reason]:f.source==='none'?'控制失线':f.source==='backup'?'备用接管':playing?'运行中':frame?'已暂停':'起点')+'  '+f.hits+'/'+c.positions.length+' 路触发';
+  displayReading(byId('raceRead'+n),(f.zone?stageName(f.zone)+' ('+({out:'去程',pivot:'原地掉头',home:'返程'})[f.phase]+')　里程 '+format(f.station)+'　坡度 '+f.grade.toFixed(1)+'°　':'')+(roleLabels[f.source]||'控制失线')+'　L/R '+[f.left,f.right].map(v=>(v/1000).toFixed(2)).join('/')+' m/s　万向轮球心侧向速度 '+(f.ball.right/1000).toFixed(2)+' m/s　净空 '+format(f.clear)+'　线位 '+format(f.e)+(f.source==='none'&&f.phase!=='pivot'?'　连续盲行 '+format(f.blind)+' / '+format(blindLimit):''));
+  drawScope(n,c,r);
+}
+function drawScope(n,c,r){
+  const canvas=byId('scope'+n);
+  canvas.style.minHeight=Math.max(142,c.positions.length*20+45)+'px';
+  const {ctx,w,h}=canvasFrame(canvas),l=35,rr=w-15,t=25,b=h-27;
+  const X=i=>l+i/Math.max(1,race.last)*(rr-l);
+  ctx.font=type.note;ctx.textAlign='right';ctx.textBaseline='middle';
   for(let ch=0;ch<c.positions.length;ch++){
-    const top=y0+(y1-y0)*ch/c.positions.length,d=(y1-y0)/c.positions.length,Y=v=>top+d-2-v*(d-4);
-    cx.fillStyle='#4c5961';cx.fillText('S'+(ch+1),2,top+d*.75);
-    line(cx,[{x:x0,y:Y(shared.threshold)},{x:x1,y:Y(shared.threshold)}],'#d0d7da',.7);
-    cx.beginPath();r.frames.forEach((s,i)=>i?cx.lineTo(X(i),Y(s.ns[ch])):cx.moveTo(X(i),Y(s.ns[ch])));cx.strokeStyle=colour[n];cx.lineWidth=1.1;cx.stroke();
+    const height=(b-t)/c.positions.length,top=t+height*ch,Y=v=>top+height-2-v*(height-4);
+    ctx.fillStyle=paint.ink2;ctx.fillText('S'+(ch+1),l-6,top+height/2);
+    if(ch)segment(ctx,l,top,rr,top,paint.gridDot);
+    ctx.setLineDash([3,3]);segment(ctx,l,Y(c.threshold),rr,Y(c.threshold),paint.ink4);ctx.setLineDash([]);
+    ctx.beginPath();r.frames.forEach((s,i)=>i?ctx.lineTo(X(i),Y(s.ns[ch])):ctx.moveTo(X(i),Y(s.ns[ch])));
+    ctx.strokeStyle=colour[n];ctx.lineWidth=stroke.wheel;ctx.stroke();
   }
-  line(cx,[{x:X(frame),y:y0},{x:X(frame),y:y1}],'#313b40',1);
-  cx.fillStyle='#525e64';cx.fillText('0 s',x0,sc.h-3);cx.textAlign='right';cx.fillText((race.last*dt).toFixed(2)+' s',x1,sc.h-3);
+  ctx.strokeStyle=paint.ink3;ctx.lineWidth=stroke.dimension;ctx.strokeRect(l,t,rr-l,b-t);
+  for(let k=0;k<=4;k++){
+    const i=race.last*k/4;
+    segment(ctx,X(i),b,X(i),b-4,paint.ink3);
+    ctx.fillStyle=paint.ink3;ctx.fillText((i*dt).toFixed(2),X(i)+4,b+9);
+  }
+  ctx.setLineDash([4,3]);segment(ctx,X(frame),t,X(frame),b,paint.ink);ctx.setLineDash([]);
+  ctx.fillText(SimLocale.display('时间 / s'),rr,h-6);
+  chartLegend(ctx,rr,12,[[colour[n],SimLocale.display('方案 '+n),false],[paint.ink3,SimLocale.display('阈值')+' '+c.threshold.toFixed(2),true]]);
+  ctx.textAlign='left';ctx.fillStyle=paint.ink3;ctx.fillText(SimLocale.display('归一化响应')+'  0–1',l,12);
 }
 const reasonLabel={controllerError:'控制程序出错',wall:'侧墙接触',roof:'超过隧道限高',supply:'电机稳态需求超限',sectionEnd:'分段完成',stopInside:'停车指令位置合格',stopOutside:'停车指令位置超界',calibration:'标定无有效跨度',end:'探头到达线末端',lost:'盲行中止',timeout:'达到时限'};
+const runLabels={...reasonLabel,lost:'盲行已达 20 mm',calibration:'白线标定读数未高于黑面'};
 function raceSummary(){
   const track=race.runs.A.track;
-  if(track.sections)byId('courseLength').textContent=(track.end.s/1000).toFixed(2)+' m · 9 段';
+  if(track.sections)byId('courseLength').textContent=(track.end.s/1000).toFixed(2)+' m (9 段)';
   const both=names.map(n=>race.runs[n]),last=both.map(r=>r.frames.at(-1));
   metrics('raceMetrics',[
-    ['循迹算法',...names.map(n=>controllerLabels[designs[n].algorithm]+(designs[n].algorithm==='custom'?' · '+designs[n].controllerId.slice(0,8):''))],
-    ['路段结果',...both.map(r=>reasonLabel[r.reason])],
+    ['循迹算法',...names.map(n=>controllerLabels[designs[n].algorithm]+(designs[n].algorithm==='custom'?' ('+designs[n].controllerId.slice(0,8)+')':''))],
+    ['路段结果',...both.map(r=>runLabels[r.reason])],
     ['结束时触发数（主 / 备）',...last.map(f=>f.primary+' / '+f.backup)],
     ['结束时控制通道峰值 / 阈值',...last.map((f,i)=>{
       const positions=conf(names[i]).positions;
@@ -1379,39 +1806,39 @@ function raceSummary(){
       return peak.toFixed(5)+(f.primary||f.backup?' ≥ ':' < ')+shared.threshold;
     })],
     ['结束时连续盲行 / 限值',...last.map(f=>format(f.blind)+' / '+format(blindLimit))],
-    ['计算质量（DR1 预测取值 0.920 kg）',...names.map(n=>designs[n].mass.toFixed(3)+' kg')],
+    ['仿真用整车质量（DR1 取 0.920 kg）',...names.map(n=>designs[n].mass.toFixed(3)+' kg')],
     ['限幅后直行速度',...names.map(n=>driveLoad(conf(n)).speed.toFixed(3)+' m/s')],
     ...(both[0].track.sections?[
-      ['结束位置',...both.map(r=>stageName(r.frames.at(-1).zone)+' · '+format(r.frames.at(-1).station))],
+      ['结束位置',...both.map(r=>stageName(r.frames.at(-1).zone)+' ('+format(r.frames.at(-1).station)+')')],
       ['单次掉头指令',...both.map(r=>String(r.bleEvents))],
       ['停车时最远外廓点',...both.map(r=>format(r.stopDistance))],
       ['17.9° 上坡需求',...both.map(r=>r.uphill.current.toFixed(2)+' A / '+r.uphill.voltage.toFixed(2)+' V')]
     ]:[]),
     ...(!track.sections?[
-    ['匀速直行 · 每台电机所需电流',...names.map(n=>format((race.runs[n].uphill||driveLoad(conf(n))).current,' A'))],
-    ['匀速直行 · 每台电机所需电压',...names.map(n=>format((race.runs[n].uphill||driveLoad(conf(n))).voltage,' V'))],
+    ['匀速直行时每台电机所需的电流',...names.map(n=>format((race.runs[n].uphill||driveLoad(conf(n))).current,' A'))],
+    ['匀速直行时每台电机所需的电压',...names.map(n=>format((race.runs[n].uphill||driveLoad(conf(n))).voltage,' V'))],
     ['供电检查（限幅后直行）',...names.map(n=>(race.runs[n].uphill||driveLoad(conf(n))).ok?'可供给':'超出供电能力')]
     ]:[]),
     ...(both.some(r=>r.driveFailure)?[
       ['超限电机需求（电流 / 电压）',...both.map((r,i)=>r.driveFailure?
-        [last[i].leftDrive,last[i].rightDrive].map((d,j)=>d.ok?'':(j?'R ':'L ')+d.current.toFixed(3)+' A / '+d.voltage.toFixed(2)+' V').filter(Boolean).join(' · '):'—')]
+        [last[i].leftDrive,last[i].rightDrive].map((d,j)=>d.ok?'':(j?'R ':'L ')+d.current.toFixed(3)+' A / '+d.voltage.toFixed(2)+' V').filter(Boolean).join(', '):'—')]
     ]:[]),
     ['结束时刻',...both.map(r=>r.frames.at(-1).t.toFixed(3)+' s')],
-    ['连续运动的最小净空区间',...both.map(r=>!r.swept?(r.track.gate?'未入窄道':'无窄道'):Number.isFinite(r.swept.high)?(Math.floor(r.swept.low*100)/100).toFixed(2)+' 至 '+(Math.ceil(r.swept.high*100)/100).toFixed(2)+' mm':'入口边界待判')],
-    ['轮速指令触及限幅的帧数',...both.map(r=>r.frames.filter(f=>f.wheelLimited).length+' 帧')],
+    ['行驶中最小净空的估计范围',...both.map(r=>!r.swept?(r.track.gate?'未入窄道':'无窄道'):Number.isFinite(r.swept.high)?(Math.floor(r.swept.low*100)/100).toFixed(2)+' 至 '+(Math.ceil(r.swept.high*100)/100).toFixed(2)+' mm':'窄道入口处的净空尚未确定')],
+    ['轮速达到限值的帧数',...both.map(r=>r.frames.filter(f=>f.wheelLimited).length+' 帧')],
     ['备用接管时间',...both.map(r=>Math.round(r.frames.slice(0,-1).filter(f=>f.source==='backup'&&f.phase!=='pivot').length*dt*1000)+' ms')],
-    ['主循迹找回次数 / 最长找回路程',...both.map(r=>r.reacquired+' / '+format(r.maxRecovery))],
-    ['最长连续控制失线',...both.map(r=>(r.lossFrame===null?0:Math.round(r.frames[r.lossFrame].lossTime*1000))+' ms')] ]);
+    ['主探头重新找到白线的次数 / 最长寻线路程',...both.map(r=>r.reacquired+' / '+format(r.maxRecovery))],
+    ['控制探头最长连续失线时间',...both.map(r=>(r.lossFrame===null?0:Math.round(r.frames[r.lossFrame].lossTime*1000))+' ms')] ]);
   const el=byId('events');el.replaceChildren();
   for(const [i,r] of both.entries())if(r.controllerError){
-    const message=document.createElement('p');message.textContent=names[i]+' · '+r.controllerError;el.append(message);
+    const message=document.createElement('p');message.textContent=names[i]+'  '+r.controllerError;el.append(message);
   }
   for(const n of names)for(const [k,label] of [['clearFrame','最小净空附近'],['lossFrame','最长失线']]){
     const idx=race.runs[n][k],button=document.createElement('button');
-    button.textContent=n+' · '+label;button.disabled=idx===null;button.onclick=()=>jump(idx);el.append(button);
+    button.textContent=n+'  '+label;button.disabled=idx===null;button.onclick=()=>jump(idx);el.append(button);
   }
 }
-function drawRace(){names.forEach(drawRun);byId('time').value=frame;byId('clock').textContent=(frame*dt).toFixed(2)+' / '+(race.last*dt).toFixed(2)+' s';byId('play').textContent=playing?'Ⅱ 暂停':frame===race.last?'↺ 重播':'▶ 运行';}
+function drawRace(){names.forEach(drawRun);byId('time').value=frame;displayReading(byId('clock'),(frame*dt).toFixed(2)+' / '+(race.last*dt).toFixed(2)+' s');setCommandButton(byId('play'),playing?'pause':frame===race.last?'replay':'play',playing?'暂停':frame===race.last?'重播':'运行');updatePlaybackStatus();}
 function stop(){playing=false;cancelAnimationFrame(raf);}
 function jump(i){if(!race)return;stop();frame=i;drawRace();}
 function tick(t){
@@ -1421,10 +1848,11 @@ function tick(t){
   drawRace();if(playing)raf=requestAnimationFrame(tick);
 }
 function render(){
+  if(mode==='trials'){TrialBench.redraw();return;}
   const fixed=(mode==='race'&&byId('scenario').value==='extreme')||(mode==='sweep'&&byId('scanScenario').value==='extreme');
   for(const [key] of trackFields)byId('track'+key).disabled=fixed;
   document.querySelectorAll('input[data-shared=line]').forEach(el=>el.disabled=fixed);
-  byId('conditions').querySelector('details').hidden=fixed;
+  byId('conditions').querySelector('details').hidden=fixed;byId('quickTrack').hidden=fixed;
   byId('raceView').querySelector('[data-shared=line]').closest('label').hidden=fixed;
   document.querySelectorAll('.boxField').forEach(e=>e.hidden=shared.spatial!=='box');
   if(mode==='pcb')updatePCB();
@@ -1435,25 +1863,37 @@ function render(){
     if(race)drawRace();
   }
   for(const id of ['play','rewind','time','export'])byId(id).disabled=mode==='race'&&!race;
+  updateWorkbench();
 }
-function invalidate(){pendingRace?.abort();pendingRace=null;resetScan();if(mode==='sweep')refreshScanFields();stop();race=null;frame=0;render();}
+function invalidate(){playAfterBuild=false;pendingRace?.abort();pendingRace=null;resetScan();if(mode==='sweep')refreshScanFields();stop();race=null;frame=0;render();}
 function show(m){
-  byId('viewportStrip').hidden=m==='sweep';byId('layout').dataset.mode=m;
-  for(const group of document.querySelectorAll('.inspector-group')){
-    group.open=group.dataset.group===({pcb:'sensor',cad:'chassis',race:'drive',sweep:'chassis'})[m];
+  byId('viewportStrip').hidden=['sweep','source','trials'].includes(m);byId('layout').dataset.mode=m;
+  byId('vehicleModels').hidden=m==='trials';
+  byId('scanVehicleDesign').hidden=m!=='sweep';
+  if(m==='sweep'&&byId('scanDesign').value!==currentDesign()){
+    byId('scanDesign').value=currentDesign();resetScan();syncControllers();
   }
+  for(const group of document.querySelectorAll('.inspector-group')){
+    group.open=group.dataset.group===({pcb:'sensor',cad:'chassis',race:'drive',sweep:'chassis',source:'sensor'})[m] || (m==='pcb'&&group.dataset.group==='chassis');
+  }
+  playAfterBuild=false;byId('cursorStatus').textContent='X — Y —';
+  for(const cursor of document.querySelectorAll('.cursor-cross'))cursor.hidden=true;
+  if(mode==='trials')TrialBench.pause();
+  const trialEntryModel=m==='trials'?designs[currentDesign()].vehicleModel:null;
   stop();if(mode==='sweep' && byId('scanRun').disabled)resetScan();mode=m;
-  byId('conditions').hidden=m==='source';if(m==='sweep')refreshScanFields();
-  for(const v of ['pcb','cad','race','sweep'])byId(v+'View').hidden=v!==m;
-  byId('layout').hidden=m==='source';byId('sources').hidden=m!=='source';byId('export').hidden=m==='source'||m==='sweep';
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===m));render();
+  byId('conditions').hidden=m==='source'||m==='trials';if(m==='sweep')refreshScanFields();
+  for(const v of ['pcb','cad','race','sweep','trials'])byId(v+'View').hidden=v!==m;
+  byId('sources').hidden=m!=='source';byId('export').hidden=m==='source'||m==='sweep';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===m));
+  if(m==='trials')TrialBench.enter(trialEntryModel);
+  render();
 }
 function csvExport(){
   const rows=[],count=Math.max(...names.map(n=>conf(n).positions.length));
   const columns=fn=>Array.from({length:count},(_,i)=>fn(i));
   const padded=arr=>columns(i=>arr[i]??'');
-  const header=['analysis','design','uphill_deg',...designFields.map(([id])=>id+'_candidate_'+({ledR:'ohm',load:'ohm',rxV:'V',supplyV:'V',mass:'kg',efficiency:'ratio',gear:'ratio',rolling:'ratio',maxRPM:'rpm'}[id]||'mm')),'plate_vertices_forward_from_rear_and_right_mm','layout','sensor_count','PD_reference_mm',...columns(i=>['S'+(i+1)+'_mount','S'+(i+1)+'_role','S'+(i+1)+'_right_mm','S'+(i+1)+'_forward_from_rear_axle_mm']).flat(),'regime','gate_width_mm','gate_length_mm','single_bend_radius_mm','s_radius_mm','gap_mm','rear_axle_to_caster_mm','rear_axle_to_array_mm','line_mm','box_width_mm_if_used','threshold_assumption','optics','mm_per_raw_position','longitudinal_scale','lighting','wheel_cap_m_s_0_ideal'];
-  const baseRow=(view,n,c,uphillGrade=c.grade)=>[view,n,uphillGrade,...designFields.map(([k])=>k==='pitch'&&['custom','distributed'].includes(c.layout)?'':c[k]),plateVertices(c).map(([x,y])=>[x+c.rearInset,y].join(' ')).join('|'),c.layout,c.positions.length,c.controlRef,...columns(i=>{const p=c.positions[i];return p?[p.mount||'pcb',p.role,p.right,c.look+p.forward]:['','','',''];}).flat(),c.regime,c.gateWidth,c.gateLength,c.bendRadius,c.sRadius,c.gapSize,c.casterX,c.look,c.line,c.spot,c.threshold,c.spatial,1,c.aspect,c.light,c.wheelCap];
+  const header=['analysis','design','vehicle_model','uphill_deg',...designFields.map(([id])=>id+'_candidate_'+({ledR:'ohm',load:'ohm',rxV:'V',supplyV:'V',mass:'kg',efficiency:'ratio',gear:'ratio',rolling:'ratio',maxRPM:'rpm'}[id]||'mm')),'plate_vertices_forward_from_rear_and_right_mm','layout','sensor_count','PD_reference_mm',...columns(i=>['S'+(i+1)+'_mount','S'+(i+1)+'_role','S'+(i+1)+'_right_mm','S'+(i+1)+'_forward_from_rear_axle_mm']).flat(),'regime','gate_width_mm','gate_length_mm','single_bend_radius_mm','s_radius_mm','gap_mm','rear_axle_to_caster_mm','rear_axle_to_array_mm','rear_axle_to_pcb_centre_mm','line_mm','box_width_mm_if_used','threshold_assumption','optics','mm_per_raw_position','longitudinal_scale','lighting','wheel_cap_m_s_0_ideal'];
+  const baseRow=(view,n,c,uphillGrade=c.grade)=>[view,n,c.vehicleModel||'custom',uphillGrade,...designFields.map(([k])=>(k==='pitch'&&['custom','distributed'].includes(c.layout))||(k==='hole'&&isCadDesign(c))?'':c[k]),plateVertices(c).map(([x,y])=>[x+c.rearInset,y].join(' ')).join('|'),c.layout,c.positions.length,c.controlRef,...columns(i=>{const p=c.positions[i];return p?[p.mount||'pcb',p.role,p.right,c.look+p.forward]:['','','',''];}).flat(),c.regime,c.gateWidth,c.gateLength,c.bendRadius,c.sRadius,c.gapSize,c.casterX,c.arrayLookahead??c.look,c.hasBoard?c.look:null,c.line,c.spot,c.threshold,c.spatial,1,c.aspect,c.light,c.wheelCap];
   if(mode==='pcb'){
     rows.push([...header,'offset_mm','edge_mm','package_gap_mm','fore_aft_edge_mm','capture_min_mm','capture_max_mm','multi_total_mm','internal_blind_mm','single_sensor_trigger_width_mm','active',...columns(i=>'S'+(i+1)+'_normalized'),...columns(i=>'S'+(i+1)+'_V'),...columns(i=>'S'+(i+1)+'_ADC12')]);
     for(const n of names)for(const spec of sweepRows()){
@@ -1473,7 +1913,7 @@ function csvExport(){
       const sample=(yaw,offset,selected,lim)=>{
         const p={x:pose.depth,y:offset,a:rad(yaw)},hit=clearance(p,parts,gate,true);
         const margin=hit?(gate.half-Math.abs(hit.point.y)):null;
-        rows.push([...baseRow('cad',n,c),c.gateWidth,c.gateLength,pose.depth,yaw,offset,margin,hit?partName(hit.partIndex,c.positions.length):'',lim?.low,lim?.high,selected,turn.radius,turn.angle,bounds.width,bounds.depth,body.length,body.width,c.axle+c.tyre]);
+        rows.push([...baseRow('cad',n,c),c.gateWidth,c.gateLength,pose.depth,yaw,offset,margin,hit?partName(hit.partIndex,c.positions.length,c.vehicleModel):'',lim?.low,lim?.high,selected,turn.radius,turn.angle,bounds.width,bounds.depth,body.length,body.width,c.axle+c.tyre]);
       };
       sample(pose.yaw,pose.offset,1,sliceLimits(c,pose.yaw));
       for(let yaw=-60;yaw<=60;yaw+=2){const lim=sliceLimits(c,yaw);for(let e=-100;e<=100;e+=5)sample(yaw,e,0,lim);}
@@ -1496,9 +1936,9 @@ function saveCSV(rows,label){
   const a=document.createElement('a');a.href=url;a.download='G52-AB-'+label+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 const controllerNotes={
-  idealPD:'用线位偏差和变化率修正曲率，失线时保持上次曲率。',
-  proportional:'仅用线位偏差修正曲率，与原模型使用相同比例增益。',
-  group48:'按探头对比度判线，丢线后按记忆方向寻线。转弯时降低内轮速度，沿用当前车辆和设定车速。',
+  idealPD:'根据白线偏移量及其变化率修正曲率。失线后保持上一次的曲率。',
+  proportional:'只根据白线偏移量修正曲率，比例增益与原版 PD 相同。',
+  group48:'根据探头读数的差异识别白线。失线后向上次检测到白线的一侧寻线，转弯时内轮减速。',
   custom:'每 5 ms 运行一次已导入的控制函数。'
 };
 const importJobs={};
@@ -1508,7 +1948,7 @@ function syncControllers(){
     for(const [key,title] of Object.entries(controllerLabels)){
       if(key!=='custom')el.add(new Option(title,key));
     }
-    for(const [hash,name] of ControllerFiles.choices())el.add(new Option(controllerLabels.custom+' · '+name+' · '+hash.slice(0,8),'custom:'+hash));
+    for(const [hash,name] of ControllerFiles.choices())el.add(new Option(controllerLabels.custom+'  '+name+' ('+hash.slice(0,8)+')','custom:'+hash));
     el.value=c.algorithm==='custom'?'custom:'+c.controllerId:c.algorithm;
     if(id!=='scanAlgorithm')byId('algoNote'+n).textContent=controllerNotes[c.algorithm];
   }
@@ -1539,20 +1979,51 @@ function initControllers(){
   byId('scanAlgorithm').onchange=e=>select(e.target,byId('scanDesign').value);
   byId('controllerTemplate').onclick=ControllerFiles.download;
   byId('sameCar').onclick=()=>{
-    const {algorithm,controllerId}=designs.B;
-    Object.assign(designs.B,structuredClone(designs.A),{algorithm,controllerId});
-    updateInputs();invalidate();document.querySelector('[data-design-mode="both"]').click();
+    copyDesignToB(true);document.querySelector('[data-design-mode="both"]').click();
   };
+}
+function copyDesignToB(keepController){
+  const source=structuredClone(designs.A),previous=designs.B;
+  if(keepController)Object.assign(source,{algorithm:previous.algorithm,controllerId:previous.controllerId});
+  else{importJobs.B?.abort();byId('importStatusB').textContent='';}
+  if(isCadDesign(source)!==isCadDesign(previous))alternateDesigns.B=previous;
+  designs.B=source;carViewBounds=null;updateInputs();invalidate();
+}
+function selectVehicleModel(n,model){
+  const current=designs[n];
+  if(current.vehicleModel===model)return;
+  const next=alternateDesigns[n]??{...current,...cadVehicleDesign()};
+  const issue=courseNotice(courseIssue(shared,sensorPositions(next).length));
+  byId('validation').textContent=issue;
+  if(issue){
+    byId('vehicleModel'+n).value=current.vehicleModel;byId('courseStatus').textContent=issue;return;
+  }
+  byId('courseStatus').textContent='';
+  Object.assign(next,{algorithm:current.algorithm,controllerId:current.controllerId});
+  alternateDesigns[n]=current;designs[n]=next;carViewBounds=null;
+  updateInputs();invalidate();
 }
 function updateInputs(){
   syncControllers();
-  for(const [id] of designFields)for(const n of names)byId(id+n).value=designs[n][id];
+  for(const n of names){
+    const d=designs[n],cad=isCadDesign(d);
+    byId('vehicleModel'+n).value=d.vehicleModel;
+    for(const [id] of designFields){
+      const el=byId(id+n);
+      el.disabled=cad&&cadFixedFields.has(id);
+      const absent=cad&&(id==='pitch'||id==='hole');
+      el.value=absent?'':d[id];el.placeholder=absent?'—':'';
+    }
+  }
+  byId('cadModelNote').hidden=!names.some(n=>isCadDesign(designs[n]));
   names.forEach(syncLayout);names.forEach(syncOutline);
 }
 function syncLayout(n){
-  const c=conf(n);
-  byId('pattern'+n).value=c.layout;
-  byId('pitch'+n).disabled=['custom','distributed'].includes(c.layout);
+  const c=conf(n),cad=isCadDesign(c),pattern=byId('pattern'+n);
+  pattern.value=cad?'currentCad':c.layout;pattern.disabled=cad;
+  byId('pitch'+n).disabled=cad||['custom','distributed'].includes(c.layout);
+  byId('add'+n).disabled=cad;
+  byId('board'+n).title=cad?'选择探头以查看读数。':'拖动探头；方向键微调 0.1 mm，Shift 加方向键调 1 mm。双击空白处添加。';
   const chooser=byId('pick'+n);
   while(chooser.options.length>c.positions.length)chooser.remove(chooser.options.length-1);
   while(chooser.options.length<c.positions.length){const i=chooser.options.length;chooser.add(new Option('S'+(i+1),String(i)));}
@@ -1565,7 +2036,8 @@ function syncLayout(n){
       const tr=table.insertRow();
       tr.innerHTML='<th>S'+(i+1)+'</th><td><select data-mount aria-label="安装位置"><option value="pcb">传感器板</option><option value="body">独立安装</option></select></td><td><select id="role'+n+i+'" aria-label="S'+(i+1)+' 职责"><option value="steer">主循迹</option><option value="backup">失线接管</option><option value="log">仅记录</option></select></td>'+
         ['right','forward'].map(axis=>'<td><input id="'+axis+n+i+'" type="number" step="any" aria-label="方案 '+n+' S'+(i+1)+(axis==='right'?' 横向':' 前后')+' mm"></td>').join('')+
-        '<td><button type="button" data-remove aria-label="删除 S'+(i+1)+'">×</button></td>';
+        '<td><button type="button" data-remove aria-label="删除 S'+(i+1)+'">'+icon('remove')+'</button></td>';
+      tr.querySelectorAll('select').forEach(styleSelect);
       tr.querySelector('[data-remove]').onclick=()=>{
         const pts=sensorPositions(designs[n]).filter((_,j)=>i!==j);setCustom(n,pts);invalidate();
       };
@@ -1583,7 +2055,8 @@ function syncLayout(n){
       };
     }
     table.rows[i].querySelector('[data-mount]').value=p.mount||'pcb';byId('role'+n+i).value=p.role;
-    byId('right'+n+i).value=p.right;
+    for(const el of table.rows[i].querySelectorAll('input,[data-mount],[data-remove]'))el.disabled=cad;
+    byId('right'+n+i).value=cad?+p.right.toFixed(3):p.right;
     byId('forward'+n+i).value=+(c.look+p.forward).toFixed(8);
   });
 }
@@ -1593,9 +2066,19 @@ function setCustom(n,points){
 function placeSensor(n,i,point){
   const pts=sensorPositions(designs[n]).slice();pts[i]={...pts[i],...point};setCustom(n,pts);
 }
+function drawCursor(canvas,event,x,y){
+  const cross=canvas.parentElement.querySelector('.cursor-cross');
+  const rect=canvas.getBoundingClientRect(),px=event.clientX-rect.left,py=event.clientY-rect.top;
+  const label='X '+x.toFixed(1)+'　Y '+y.toFixed(1);
+  cross.hidden=false;cross.style.left=px+'px';cross.style.top=py+'px';
+  cross.classList.toggle('flip-x',px>rect.width-145);cross.classList.toggle('flip-y',py>rect.height-37);
+  cross.firstElementChild.textContent=label;
+  byId('cursorStatus').textContent=label;
+}
 function layoutEditor(n){
   const select=byId('pattern'+n);
   for(const [key,label] of Object.entries(layouts))select.add(new Option(label,key));
+  const cadLayout=new Option('实车六路阵列','currentCad');cadLayout.hidden=true;select.add(cadLayout);
   select.onchange=()=>{
     const d=designs[n];
     if(select.value==='custom')d.customPositions=sensorPositions(d).map(p=>({...p}));
@@ -1614,17 +2097,18 @@ function layoutEditor(n){
     const rect=canvas.getBoundingClientRect();
     return {right:(ev.clientX-rect.left-frame.cx)/frame.scale,forward:(frame.cy-ev.clientY+rect.top)/frame.scale};
   }
-  byId('pick'+n).onchange=ev=>{picked[n]=Number(ev.target.value);drawBoard(n);canvas.focus({preventScroll:true});};
+  byId('pick'+n).onchange=ev=>{picked[n]=Number(ev.target.value);inspectedDesign=n;drawBoard(n);updateMeasurements();canvas.focus({preventScroll:true});};
   canvas.onkeydown=ev=>{
     const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
-    if(!moves[ev.key]||ev.altKey||ev.metaKey||ev.ctrlKey||drag)return;
+    if(!moves[ev.key]||ev.altKey||ev.metaKey||ev.ctrlKey||drag||isCadDesign(designs[n]))return;
     const i=picked[n],p=sensorPositions(designs[n])[i];if(!p)return;
     ev.preventDefault();
     const [dx,dy]=moves[ev.key],step=ev.shiftKey?1:.1;
     placeSensor(n,i,{right:+(p.right+dx*step).toFixed(8),forward:+(p.forward+dy*step).toFixed(8)});invalidate();
   };
-  canvas.onpointerleave=()=>{if(!drag)byId('pointer'+n).textContent='X —　Y — mm';};
+  canvas.onpointerleave=()=>{if(!drag){canvas.parentElement.querySelector('.cursor-cross').hidden=true;byId('pointer'+n).textContent='X —　Y — mm';byId('cursorStatus').textContent='X — Y —';}};
   canvas.ondblclick=ev=>{
+    if(isCadDesign(designs[n]))return;
     const c=conf(n),frame=editorFrame(n,canvas.clientWidth,canvas.clientHeight),q=pointAt(ev,frame);
     if(c.positions.some(p=>Math.abs(p.right-q.right)<=2.9 && Math.abs(c.look+p.forward-q.forward)<=5.1))return;
     if(preventExtra(n))return;
@@ -1635,19 +2119,22 @@ function layoutEditor(n){
   canvas.onpointerdown=ev=>{
     if(ev.button!==0||drag)return;
     const frame=editorFrame(n,canvas.clientWidth,canvas.clientHeight),{scale}=frame,q=pointAt(ev,frame);
-    const c=conf(n),pts=c.positions;
+    const c=conf(n),pts=c.positions,pack=sensorPackage(c);
     const candidates=pts.map((p,i)=>({i,dx:q.right-p.right,dy:q.forward-(p.forward+c.look)}))
-      .filter(d=>Math.abs(d.dx)<=2.9+2/scale && Math.abs(d.dy)<=5.1+2/scale)
+      .filter(d=>Math.abs(d.dx)<=pack.width/2+2/scale && Math.abs(d.dy)<=pack.depth/2+2/scale)
       .sort((a,b)=>Math.hypot(a.dx,a.dy)-Math.hypot(b.dx,b.dy));
     if(!candidates.length)return;
     picked[n]=candidates[0].i;byId('pick'+n).value=String(picked[n]);canvas.focus({preventScroll:true});
-    drag={...candidates[0],n,...frame,pointer:ev.pointerId};drawBoard(n);
+    inspectedDesign=n;
+    if(isCadDesign(c)){drawBoard(n);updateMeasurements();return;}
+    drag={...candidates[0],n,...frame,pointer:ev.pointerId};drawBoard(n);updateMeasurements();
     canvas.setPointerCapture(ev.pointerId);
   };
   canvas.onpointermove=ev=>{
     const projection=drag?.n===n?drag:editorFrame(n,canvas.clientWidth,canvas.clientHeight);
     const cursor=pointAt(ev,projection);
     byId('pointer'+n).textContent='X '+cursor.forward.toFixed(1)+'　Y '+cursor.right.toFixed(1)+' mm';
+    drawCursor(canvas,ev,cursor.forward,cursor.right);
     if(drag?.n!==n||drag.pointer!==ev.pointerId)return;
     const q=pointAt(ev,drag),snap=v=>Math.round(v*10)/10;
     const right=snap(q.right-drag.dx),forward=snap(q.forward-drag.dy);
@@ -1655,7 +2142,7 @@ function layoutEditor(n){
     if(old.right===right&&Math.abs(c.look+old.forward-forward)<1e-8)return;
     const onBoard=old.mount!=='body' && (!drag.whole || (Math.abs(right-c.boardRight)<=c.boardWidth/2 && Math.abs(forward-c.look)<=c.boardDepth/2));
     placeSensor(n,drag.i,{right:onBoard?right-c.boardRight:right,forward:onBoard?forward-c.look:forward,mount:onBoard?'pcb':'body'});race=null;frame=0;
-    drawBoard(n);drawCapture();
+    drawBoard(n);drawCapture();updateMeasurements();
   };
   const finish=ev=>{if(drag?.n===n&&drag.pointer===ev.pointerId){drag=null;invalidate();}};
   canvas.onpointerup=finish;canvas.onpointercancel=finish;canvas.onlostpointercapture=finish;
@@ -1694,22 +2181,28 @@ function syncCourse(){
   for(const [key] of trackFields)byId('track'+key).value=shared[key];
   document.querySelectorAll('[data-shared="line"]').forEach(el=>el.value=shared.line);
 }
+function courseNotice(issue){
+  return issue.replace(/^(Canvas §1\.[46]) · (.+)$/,'$2 ($1)');
+}
 function commitTrack(key,value){
   const next={...shared,[key]:value};
   const issue=courseIssue(next,Math.max(...names.map(n=>sensorPositions(designs[n]).length)));
   if(!issue)shared[key]=value;
-  byId('courseStatus').textContent=issue;syncCourse();
+  byId('courseStatus').textContent=courseNotice(issue);syncCourse();
   if(!issue)invalidate();
 }
 function preventExtra(n){
   if(shared.regime==='free'||sensorPositions(designs[n]).length<courseLimits.maxSensors)return false;
-  byId('courseStatus').textContent='Canvas §1.6 · 最多六路。可在自由工况中添加。';return true;
+  byId('courseStatus').textContent='课程最多允许六个探头（Canvas §1.6）。切换到自由工况可继续添加。';return true;
 }
 function initCourse(){
   for(const [key,label] of trackFields){
     const wrap=document.createElement('label');wrap.textContent=label+' ';
     const input=document.createElement('input');Object.assign(input,{id:'track'+key,type:'number',step:'any'});
-    input.onchange=()=>commitTrack(key,input.valueAsNumber);wrap.append(input,key==='grade'?' °':' mm');byId('trackFields').append(wrap);
+    input.onchange=()=>commitTrack(key,input.valueAsNumber);wrap.insertAdjacentHTML('beforeend','<span class="unit">'+(key==='grade'?'°':'mm')+'</span>');
+    wrap.insertBefore(input,wrap.lastChild);
+    if(key==='gateWidth')byId('quickTrack').prepend(wrap);
+    else (key==='line'?byId('quickTrack'):byId('trackFields')).append(wrap);
   }
   byId('regime').onchange=e=>commitTrack('regime',e.target.value);
   syncCourse();
@@ -1727,7 +2220,12 @@ function driveLoad(c,grade=c.grade,speed=Math.min(c.speed,wheelSpeedLimit(c)/100
   return {speed,current,voltage,ok:Math.abs(current)<=1.4&&Math.abs(voltage)<=c.supplyV};
 }
 function scanFields(n,extreme=false){
-  const d=designs[n],fields=[...designFields.filter(([key])=>key!=='pitch'||!['custom','distributed'].includes(d.layout)).map(([key,title])=>[key,title]),...(extreme?[]:trackFields)];
+  const d=designs[n];
+  const editable=designFields.filter(([key])=>d.vehicleModel==='currentCad'
+    ?!cadFixedFields.has(key)
+    :key!=='pitch'||!['custom','distributed'].includes(d.layout));
+  const fields=[...editable.map(([key,title])=>[key,title]),...(extreme?[]:trackFields)];
+  if(d.vehicleModel==='currentCad')return fields;
   for(const [i] of sensorPositions(designs[n]).entries()){
     fields.push(['right:'+i,'S'+(i+1)+' 横向位置'],['forward:'+i,'S'+(i+1)+' 后轴前距']);
   }
@@ -1759,6 +2257,14 @@ function resetScan(){
   scanJob?.abort();scanJob=null;scanToken++;scanResults=[];
   byId('scanBody').replaceChildren();byId('scanStatus').textContent='';
   byId('scanRun').disabled=false;byId('scanCSV').disabled=true;
+  if(mode==='sweep')syncExportCommand();
+}
+function scanUnits(){
+  for(const id of ['1','2']){
+    const key=byId('axis'+id).value,unit=key==='grade'?'°':key?fieldUnit(key):'';
+    for(const prefix of ['lo','hi','num'])byId(prefix+id).nextElementSibling.textContent=prefix==='num'?'点':unit;
+    byId('scanBody').closest('table').tHead.rows[0].cells[Number(id)-1].innerHTML='变量 '+id+(unit?' <small class="unit">'+unit+'</small>':'');
+  }
 }
 function refreshScanFields(){
   const fields=scanFields(byId('scanDesign').value,byId('scanScenario').value==='extreme');
@@ -1766,8 +2272,16 @@ function refreshScanFields(){
     const el=byId('axis'+suffix),old=el.value;
     el.replaceChildren();if(suffix==='2')el.add(new Option('无',''));
     fields.forEach(([key,title])=>el.add(new Option(title,key)));
-    el.value=fields.some(([k])=>k===old)?old:suffix==='1'?'axle':'';
+    const allowed=fields.some(([key])=>key===old);
+    const fallback=fields.some(([key])=>key==='axle')?'axle':'ledR';
+    el.value=allowed?old:suffix==='1'?fallback:'';
+    if(old&&!allowed&&suffix==='1'){
+      const value=conf(byId('scanDesign').value)[fallback];
+      byId('lo1').value=byId('hi1').value=value;
+      byId('num1').value=1;
+    }
   }
+  scanUnits();
 }
 function axisValues(id){
   const key=byId('axis'+id).value;
@@ -1802,27 +2316,263 @@ async function runScan(){
     scanResults.push([n,c.regime,kind,a.key,a.value,b.key,b.value,name,out.time,out.blind,out.staticClear,out.clearLow,out.clearHigh,out.rpm,out.fit,out.drive?.current,out.drive?.voltage,out.drive?.ok,out.headroom,out.cover?.low,out.cover?.extent,out.cover&&!out.cover.invalid?out.cover.blind:null,out.reacquired,out.maxRecovery,JSON.stringify(inputs),JSON.stringify(pose),kind==='extreme'?byId('sweepStart').value:null,out.zone,out.station,out.leg,out.ble,out.stopDistance,c.algorithm,c.algorithm==='custom'?c.controllerId:'']);
     const tr=byId('scanBody').insertRow();
     const num=(v,d=1)=>Number.isFinite(v)?v.toFixed(d):'—';
-    const result=out.zone?name+' · '+stageName(out.zone)+' · '+format(out.station):name;
+    const outcome=out.issue?courseNotice(out.issue):runLabels[out.reason];
+    const result=out.zone?outcome+' ('+stageName(out.zone)+', '+format(out.station)+')':outcome;
     for(const value of [num(a.value,2),num(b.value,2),result,num(out.blind,0),out.cover?(out.cover.invalid||num(out.cover.low)+' … '+num(out.cover.extent)):'—',out.cover&&!out.cover.invalid?num(out.cover.blind):'—',num(out.staticClear),out.clearLow==null?'—':num(out.clearLow,2)+' … '+num(out.clearHigh,2),num(out.rpm),out.drive?num(out.drive.current,2)+' / '+num(out.drive.voltage,2):'—',out.drive?(out.drive.ok?'可供给':'超限'):'—',num(out.headroom),out.reacquired??'—',num(out.maxRecovery),out.fit||'—'])tr.insertCell().textContent=value;
     byId('scanStatus').textContent=scanResults.length+' / '+total;
   }
-  byId('scanRun').disabled=false;byId('scanCSV').disabled=false;
+  byId('scanRun').disabled=false;byId('scanCSV').disabled=false;syncExportCommand();
 }
 function initScan(){
   for(const id of ['1','2']){
     const row=document.createElement('div');row.className='controls';
     row.innerHTML='<label>变量 '+id+' <select id="axis'+id+'"></select></label>'+
       ['lo','hi','num'].map((k,j)=>'<label>'+['起值','止值','点数'][j]+' <input type="number" id="'+k+id+'" step="'+(j===2?'1':'any')+'" value="'+(id==='1'?[110,150,5][j]:[60,90,4][j])+'"></label>').join('');
+    for(const label of row.querySelectorAll('label:has(input)'))label.insertAdjacentHTML('beforeend','<small class="unit"></small>');
     byId('scanAxes').append(row);
   }
   refreshScanFields();
-  byId('scanDesign').onchange=()=>{resetScan();syncControllers();refreshScanFields();};
-  byId('scanAxes').onchange=resetScan;byId('scanScenario').onchange=resetScan;
+  byId('scanDesign').onchange=()=>{
+    const n=byId('scanDesign').value;
+    if(byId('layout').dataset.design==='both')inspectedDesign=n;
+    else setDisplayedDesign(n);
+    resetScan();syncControllers();refreshScanFields();updateWorkbench();
+  };
+  byId('scanAxes').onchange=()=>{resetScan();scanUnits();};byId('scanScenario').onchange=resetScan;
   byId('scanRun').onclick=runScan;
   byId('scanCSV').onclick=()=>saveCSV([scanHeader,...scanResults],'sweep');
 }
 
+const iconPaths={
+  A:'M2 11.5 6.8 2.5h.4l4.8 9M4 8h6',
+  B:'M3.5 2.5h4a2.4 2.4 0 0 1 0 4.8h-4zm0 4.8h4.6a2.3 2.3 0 0 1 0 4.6H3.5z',
+  both:'M1.5 2.5h11v9h-11zM7 2.5v9',
+  inspector:'M1.5 2h11v10h-11zM5.5 2v10M3 4.5h1M3 7h1',
+  fit:'M1.8 5V1.8H5m4 0h3.2V5m0 4v3.2H9m-4 0H1.8V9',
+  play:'m3.5 2.2 8 4.8-8 4.8z',pause:'M4.5 2.5v9m5-9v9',
+  replay:'M2 6a5 5 0 1 1 .7 4M2 2.5V6h3.5',rewind:'M2.5 2.5v9m9-9-7 4.5 7 4.5z',
+  add:'M7 2v10M2 7h10',remove:'m3 3 8 8m0-8-8 8',
+  check:'m2.3 7.2 3 3L12 3.8',warn:'M7 2.3v5.6m0 2.2v1',
+  export:'M7 1v7.5m-3-3 3 3 3-3M2 9v3h10V9',
+  copy:'M4.5 4.5h7v8h-7zM2 9V1.5h7',
+  triangle:'m5 4 3.5 3L5 10z',chevron:'m3.5 5.3 3.5 3.4 3.5-3.4'
+};
+function icon(name){
+  return '<svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+iconPaths[name]+'"/></svg>';
+}
+function styleSelect(select){
+  if(select.parentElement.classList.contains('select-control'))return;
+  const wrap=document.createElement('span');wrap.className='select-control';
+  select.before(wrap);wrap.append(select);wrap.insertAdjacentHTML('beforeend',icon('chevron'));
+}
+function setCommandButton(button,symbol,label){
+  const markup=icon(symbol)+'<span>'+SimLocale.display(label)+'</span>';
+  if(button.firstElementChild?.getAttribute('class')==='icon'&&button.lastElementChild.textContent===SimLocale.display(label))return;
+  button.innerHTML=markup;
+}
+const fieldUnit=id=>({ledR:'Ω',load:'Ω',rxV:'V',supplyV:'V',mass:'kg',gear:':1',efficiency:'1',rolling:'1',maxRPM:'rpm'}[id]||'mm');
+let inspectedDesign='A',initialDesigns,initialConditions,playAfterBuild=false;
+function currentDesign(){
+  if(mode==='sweep')return byId('scanDesign').value;
+  const design=byId('layout').dataset.design;
+  return design==='both'?inspectedDesign:design;
+}
+function quantities(value,unit=''){
+  return '<span class="quantity">'+value+'</span>'+(unit&&value!=='—'?' <small class="unit">'+unit+'</small>':'');
+}
+function keyValues(id,rows){
+  byId(id).innerHTML=rows.map(([label,value,unit])=>'<dt>'+label+'</dt><dd>'+quantities(value,unit)+'</dd>').join('');
+}
+function measurementRow(label,unit,values){
+  return '<tr><th scope="row">'+label+(unit?' <small class="unit">'+unit+'</small>':'')+'</th>'+values.map(value=>'<td>'+quantities(value)+'</td>').join('')+'</tr>';
+}
+function updateRunReadings(){
+  if(mode!=='race'||!race||!byId('liveHitsA'))return;
+  const set=(id,value)=>{const el=byId(id);if(el.textContent!==value)el.textContent=value;};
+  for(const n of names){
+    const frames=race.runs[n].frames,f=frames[Math.min(frame,frames.length-1)];
+    set('liveHits'+n,String(f.hits));set('liveLeft'+n,(f.left/1000).toFixed(2));set('liveRight'+n,(f.right/1000).toFixed(2));
+    set('liveDistance'+n,format(f.distance,''));set('liveClear'+n,format(f.clear,''));set('liveBlind'+n,format(f.blind,''));
+    if(n===currentDesign()&&byId('liveProbe'))set('liveProbe',f.ns[picked[n]]?.toFixed(2)??'—');
+  }
+  set('measurementMeta',(frame*dt).toFixed(2)+' s');
+}
+function updateMeasurements(){
+  const n=currentDesign(),pair=names.map(k=>conf(k)),c=pair[n==='A'?0:1],shift=+byId('shift').value;
+  byId('measurementMeta').textContent='横移 '+shift.toFixed(1)+' mm';
+  const bounds=pair.map(v=>planBounds(footprint(v).flat()));
+  const size=(l,w)=>[l,w].map(v=>+v.toFixed(2)).join(' × ');
+
+  const trigger=pair.map(v=>countOn(optical(v,shift),v.threshold));
+  const row=measurementRow;
+  let rows;
+  if(mode==='race'){
+    rows=[['触发通道数','路','Hits'],['左轮速度','m/s','Left'],['右轮速度','m/s','Right'],['行程','mm','Distance'],['当前净空','mm','Clear'],['连续盲行','mm','Blind']]
+      .map(([label,unit,key])=>row(label,unit,names.map(k=>'<span id="live'+key+k+'">—</span>')));
+    byId('measurementMeta').textContent='— s';
+  }else if(mode==='source'){
+    rows=[row('探头离地高度','mm',pair.map(v=>format(v.sensorHeight,''))),
+      row('标定黑 / 白 ADC 码','',pair.map(v=>v.sensor.blackCode+' / '+v.sensor.whiteCode)),
+      row('LED 电流估算','mA',pair.map(v=>v.sensor.currentMA.toFixed(2))),
+      row('判定阈值','',pair.map(v=>v.threshold.toFixed(2)))];
+    byId('measurementMeta').textContent='Sensors Lab';
+  }else{
+    rows=[
+      row(pair.some(isCadDesign)?'参考车板长 × 宽':'底板长 × 宽','mm',pair.map(v=>size(v.length,v.width))),
+      row('整车外廓长 × 宽','mm',bounds.map(b=>size(b.length,b.width))),
+      row('两后轮外侧间距','mm',pair.map(v=>format(v.axle+v.tyre,''))),
+      row('后轴 → PCB 中心','mm',pair.map(v=>v.hasBoard?format(v.look,''):'—'))
+    ];
+    if(pair.some(v=>v.vehicleModel==='currentCad')){
+      rows.push(row('后轴 → CAD 阵列中点','mm',pair.map(v=>v.vehicleModel==='currentCad'?v.arrayLookahead.toFixed(2):'—')));
+    }
+    if(mode==='cad'){
+      rows.push(row('后轴 → 前万向轮球心','mm',pair.map(v=>format(v.casterX,''))),
+        row('转弯占地','mm',pair.map(v=>{const b=turnEnvelope(footprint(v),turn.radius,turn.angle);return size(b.depth,b.width);})));
+      byId('measurementMeta').textContent=shared.gateWidth+' × '+shared.gateLength+' mm';
+    }else rows.push(row('触发通道数','路',trigger),
+      row('全探头横向捕获区间','mm',pair.map(v=>{const s=coverage(v);return s.invalid?'—':s.low.toFixed(1)+'…'+s.extent.toFixed(1);})));
+    rows.push(row('当前净空','mm',names.map(k=>format(cadState(k).margin,''))));
+  }
+  byId('summaryRows').innerHTML=rows.join('');
+  const fit=assembly(c),idx=picked[n],probe=c.positions[idx];
+  const checks=[
+    ['最小侧边余量',fit.edge,fit.edge===null||fit.edge>=0,format(fit.edge,''),'mm'],
+    ['含两侧裸孔的居中板宽¹',fit.minimumBoardWidth,fit.minimumBoardWidth===null||c.boardWidth>=fit.minimumBoardWidth,
+      fit.minimumBoardWidth===null?'—':(+c.boardWidth.toFixed(2))+' / '+(+fit.minimumBoardWidth.toFixed(2)),'mm'],
+    ['探头通道上限',c.positions.length,c.positions.length<=courseLimits.maxSensors,c.positions.length+' / '+courseLimits.maxSensors,'路']
+  ];
+  byId('checkDesign').textContent='方案 '+n;
+  byId('checkRows').innerHTML=checks.map(([label,value,ok,reading,unit])=>'<li><span class="'+(ok?'':'alert')+'" aria-label="'+(value===null?(isCadDesign(c)?'端孔尺寸待测':'分体安装'):ok?'通过':'超限')+'">'+(value===null?'—':icon(ok?'check':'warn'))+'</span><span>'+label+'</span><span>'+quantities(reading,unit)+'</span></li>').join('');
+  byId('selectedChannel').textContent=probe?n+' / S'+(idx+1):'—';
+  keyValues('probeValues',probe?[
+    ['右向坐标',probe.right.toFixed(1),'mm'],['前向坐标',(c.look+probe.forward).toFixed(1),'mm'],
+    ['归一化响应',mode==='race'?'<span id="liveProbe">—</span>':optical(c,shift)[idx].toFixed(2)],['判定阈值',c.threshold.toFixed(2)],['职责',roleLabels[probe.role]]
+  ]:[['通道','—']]);
+  updateRunReadings();
+}
+function updatePlaybackStatus(){
+  updateRunReadings();
+  byId('simTime').textContent=(frame*dt).toFixed(2);
+  byId('benchStatus').textContent=pendingRace?'正在计算回放':playing?'运行中':'就绪';
+  const command=byId('runCommand'),label=playing?'暂停':'运行仿真';
+  const symbol=playing?'pause':'play';
+  if(command.querySelector('span').textContent!==SimLocale.display(label)){
+    command.innerHTML=icon(symbol)+'<span>'+SimLocale.display(label)+'</span><kbd>F5</kbd>';
+  }
+}
+function syncExportCommand(){
+  const button=byId('menuExport');
+  if(mode==='trials'){button.disabled=byId('trialCSV').disabled;button.textContent='导出试验汇总 CSV';return;}
+  button.disabled=mode==='source'||byId(mode==='sweep'?'scanCSV':'export').disabled;
+  button.textContent=mode==='sweep'?'导出扫描 CSV':'导出当前对比 CSV';
+}
+function updateWorkbench(){
+  const design=mode==='sweep'?byId('scanDesign').value:byId('layout').dataset.design;
+  const shown=design==='both'?names:[design];
+  for(const label of byId('vehicleModels').querySelectorAll('[data-model-design]')){
+    label.hidden=mode==='sweep'&&label.dataset.modelDesign!==design;
+  }
+  const changed=JSON.stringify(shared)!==initialConditions||shown.some(n=>JSON.stringify(designs[n])!==initialDesigns[n]);
+  byId('documentStatus').textContent=(design==='both'?'方案 A / B':'方案 '+design)+(changed?'（已修改）':'');
+  byId('toolbarFit').disabled=mode!=='pcb'&&!(mode==='cad'&&!byId('cadPlan').hidden);
+  byId('runCommand').disabled=Boolean(pendingRace);
+  syncExportCommand();
+  byId('menuInspector').disabled=mode==='sweep'||mode==='source';
+  updateMeasurements();updatePlaybackStatus();
+}
+function startFromToolbar(){
+  if(mode==='trials'){byId('trialRun').click();return;}
+  if(mode!=='race')show('race');
+  if(race)byId('play').click();
+  else playAfterBuild=Boolean(pendingRace);
+}
+function initMenus(){
+  initialDesigns=Object.fromEntries(names.map(n=>[n,JSON.stringify(designs[n])]));initialConditions=JSON.stringify(shared);
+  for(const btn of document.querySelectorAll('[data-design-mode]'))btn.innerHTML=icon(btn.dataset.designMode);
+  byId('inspectorToggle').innerHTML=icon('inspector');
+  byId('toolbarFit').innerHTML=icon('fit');
+  byId('toolbarFit').onclick=()=>{
+    if(mode==='cad'){byId('fitPlan').click();return;}
+    for(const n of names)if(byId('board'+n).clientWidth)byId('zoom'+n).value='car';
+    fitCarView();render();
+  };
+  byId('runCommand').insertAdjacentHTML('afterbegin',icon('play'));
+  byId('runCommand').onclick=startFromToolbar;
+  for(const summary of document.querySelectorAll('details > summary'))summary.insertAdjacentHTML('afterbegin',icon('triangle'));
+  for(const [id,symbol] of [['rewind','rewind'],['export','export'],['copyAB','copy'],['defaults','replay']]){
+    byId(id).insertAdjacentHTML('afterbegin',icon(symbol));
+  }
+  byId('modelDt').textContent=String(dt*1000);
+  keyValues('courseLimits',[
+    ['探头通道上限',courseLimits.maxSensors,'路'],['窄道宽度','≥ '+courseLimits.minGate,'mm'],
+    ['白线宽度',courseLimits.minLine+' – '+courseLimits.maxLine,'mm'],['断线长度','≤ '+courseLimits.maxGap,'mm']
+  ]);
+  for(const event of ['focusin','pointerdown'])document.querySelector('.work').addEventListener(event,e=>{
+    const pane=e.target.closest('.twins > .pane');
+    if(!pane||byId('layout').dataset.design!=='both')return;
+    const n=pane===pane.parentElement.firstElementChild?'A':'B';
+    if(n!==inspectedDesign){inspectedDesign=n;updateMeasurements();}
+  });
+  const menus=[
+    ['文件',[['导出当前对比 CSV',()=>byId(mode==='trials'?'trialCSV':mode==='sweep'?'scanCSV':'export').click(),'menuExport'],['导入算法',()=>{show('race');byId('import'+currentDesign()).click();}]]],
+    ['编辑',[['复制 A 到 B',()=>byId('copyAB').click()],['恢复示例',()=>byId('defaults').click()]]],
+    ['视图',[...Array.from(document.querySelectorAll('nav [data-view]'),b=>[b.textContent,()=>b.click()]),['参数面板',()=>byId('inspectorToggle').click(),'menuInspector']]],
+    ['仿真',[['运行仿真',startFromToolbar],['回起点',()=>{if(mode==='trials'){TrialBench.seek(0);return;}show('race');byId('rewind').click();}]]],
+    ['工具',[['参数扫描',()=>show('sweep')],['坐标与职责',()=>{show('pcb');const el=byId('coordinates'+currentDesign()).closest('details');el.open=true;el.querySelector('summary').focus();}]]],
+    ['帮助',[['数据与假设',()=>show('source')],['参数公式与结果',()=>{show('source');byId('parameterGuide').open=true;byId('parameterGuide').scrollIntoView({block:'start'});}]]]
+  ];
+  const host=byId('menus');
+  for(const [title,commands] of menus){
+    const group=document.createElement('details');group.name='application-menu';group.className='menu';
+    group.innerHTML='<summary>'+title+'</summary><div class="menu-items"></div>';
+    for(const [label,run,id] of commands){
+      const button=document.createElement('button');button.textContent=label;if(id)button.id=id;
+      button.onclick=()=>{group.open=false;group.firstElementChild.focus();run();};
+      group.lastElementChild.append(button);
+    }
+    host.append(group);
+  }
+  host.addEventListener('focusout',e=>{
+    if(e.relatedTarget&&!host.contains(e.relatedTarget))for(const menu of host.children)menu.open=false;
+  });
+  document.addEventListener('pointerdown',e=>{
+    for(const menu of document.querySelectorAll('.menu[open],.flyout[open]'))if(!menu.contains(e.target))menu.open=false;
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='F5'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(!e.repeat&&!byId('runCommand').disabled)startFromToolbar();return;}
+    const group=e.target.closest('.menu,.flyout');if(!group)return;
+    if(e.key==='Escape'){group.open=false;group.firstElementChild.focus();return;}
+    if(!group.matches('.menu')||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      const groups=[...host.children],index=groups.indexOf(group)+(e.key==='ArrowRight'?1:-1);
+      const next=groups[(index+groups.length)%groups.length],opened=group.open;group.open=false;next.open=opened;next.firstElementChild.focus();return;
+    }
+    group.open=true;const items=[...group.querySelectorAll('button:not(:disabled)')];
+    const index=items.indexOf(document.activeElement);
+    const next=index<0?(e.key==='ArrowDown'?0:items.length-1):(index+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+    items[next]?.focus();
+  });
+}
+
+function setDisplayedDesign(design){
+  const layout=byId('layout');
+  if(layout.dataset.design!==design)carViewBounds=null;
+  layout.dataset.design=design;
+  for(const button of document.querySelectorAll('[data-design-mode]')){
+    button.setAttribute('aria-pressed',button.dataset.designMode===design);
+  }
+}
 function initWorkbench(){
+  document.querySelectorAll('select').forEach(styleSelect);
+  initMenus();
+  const links=byId('sourceIndex').querySelector('.index-links');
+  for(const section of byId('sources').querySelectorAll('#parameterGuide,.reference-section')){
+    const link=document.createElement('button');link.textContent=section.firstElementChild.textContent;
+    link.onclick=()=>{if(section.tagName==='DETAILS')section.open=true;section.scrollIntoView({block:'start'});};
+    links.append(link);
+  }
   const layout=byId('layout');
   const inspector=byId('inspectorToggle');
   inspector.onclick=()=>{
@@ -1830,11 +2580,7 @@ function initWorkbench(){
     inspector.setAttribute('aria-expanded',open);layout.classList.toggle('inspector-closed',!open);render();
   };
   for(const button of document.querySelectorAll('[data-design-mode]')){
-    button.onclick=()=>{
-      layout.dataset.design=button.dataset.designMode;
-      for(const b of button.parentElement.children)b.setAttribute('aria-pressed',b===button);
-      render();
-    };
+    button.onclick=()=>{setDisplayedDesign(button.dataset.designMode);render();};
   }
   for(const button of document.querySelectorAll('[data-target]')){
     button.onclick=()=>{
@@ -1846,13 +2592,14 @@ function initWorkbench(){
   }
 }
 function init(){
-  makeTwins('boards',n=>'<div class="board-toolbar"><select id="pattern'+n+'" aria-label="方案 '+n+' 布局"></select><select id="zoom'+n+'" aria-label="方案 '+n+' 视图"><option value="car">整车</option><option value="pcb">布局放大</option></select><button id="fitBoard'+n+'">适合整车</button><select id="pick'+n+'" aria-label="选中探头"></select><button id="add'+n+'">＋ 探头</button><details><summary>坐标与职责</summary><table class="coordinates" id="coordinates'+n+'"><thead><tr><th>通道</th><th>安装</th><th>职责</th><th>右 / mm</th><th>前 / mm</th><th></th></tr></thead><tbody></tbody></table></details></div><canvas tabindex="0" title="拖动探头；方向键微调 0.1 mm，Shift 加方向键调 1 mm。双击空白处添加。" class="boardplot" id="board'+n+'" aria-label="方案 '+n+' 传感器位置"></canvas><div class="read size-read" id="boardSize'+n+'"></div><div class="view-status"><output id="pointer'+n+'">X —　Y — mm</output><span class="read" id="boardRead'+n+'"></span></div>');
+  initDrawingStyle();
+  makeTwins('boards',n=>'<div class="board-toolbar"><label>布局 <select id="pattern'+n+'" aria-label="方案 '+n+' 布局"></select></label><label>视图 <select id="zoom'+n+'" aria-label="方案 '+n+' 视图"><option value="car">整车</option><option value="pcb">布局放大</option></select></label><button id="fitBoard'+n+'">显示整车</button><select id="pick'+n+'" aria-label="选中探头"></select><button id="add'+n+'">'+icon('add')+'探头</button><details><summary>坐标与职责</summary><table class="coordinates" id="coordinates'+n+'"><thead><tr><th>通道</th><th>安装</th><th>职责</th><th>右 / mm</th><th>前 / mm</th><th></th></tr></thead><tbody></tbody></table></details></div><div class="drawing-area"><canvas tabindex="0" title="拖动探头；方向键微调 0.1 mm，Shift 加方向键调 1 mm。双击空白处添加。" class="boardplot" id="board'+n+'" aria-label="方案 '+n+' 传感器位置"></canvas><span class="cursor-cross" hidden aria-hidden="true"><span></span></span><details class="board-readings"><summary>读数</summary><div class="read size-read" id="boardSize'+n+'"></div><div class="view-status"><output id="pointer'+n+'">X —　Y — mm</output><span class="read" id="boardRead'+n+'"></span></div></details></div>');
   makeTwins('poses',n=>'<canvas class="cadplot" id="pose'+n+'" aria-label="方案 '+n+' 当前姿态及净空"></canvas><div class="read" id="poseRead'+n+'"></div>');
   makeTwins('maps',n=>'<canvas class="heatplot" id="map'+n+'" aria-label="方案 '+n+' 可行横偏与偏航角，亦可用上方数值框选取"></canvas>');
   makeTwins('races',n=>'<div class="controls controller-picker"><label>循迹算法 <select id="algorithm'+n+'"></select></label><button id="import'+n+'">导入算法</button><input hidden type="file" accept=".c,.cc,.cpp,.cxx,.wasm" id="file'+n+'"><output role="status" id="importStatus'+n+'"></output><small class="controller-note" id="algoNote'+n+'"></small></div><canvas class="raceplot" id="race'+n+'" aria-label="方案 '+n+' 轨迹"></canvas><div class="read" id="raceRead'+n+'"></div>');
   makeTwins('scopes',n=>'<canvas class="scopeplot" id="scope'+n+'" aria-label="方案 '+n+' 通道归一化波形"></canvas>');
   const fields=byId('fields');
-  fields.innerHTML='<div class="field heading"><b>候选参数</b><strong class="ca">A</strong><strong class="cb">B</strong></div>';
+  fields.innerHTML='<div class="field heading"><span>参数</span><span>A</span><span>B</span><span></span></div>';
   const inspectorGroups={};
   for(const [key,title] of [['sensor','传感器与电路'],['chassis','底盘与安装'],['drive','驱动与供电参数']]){
     const group=document.createElement('details');group.className='inspector-group';
@@ -1861,7 +2608,8 @@ function init(){
   }
   for(const [id,title,min,max,step] of designFields){
     const row=document.createElement('div');row.className='field';
-    row.innerHTML='<span>'+title+'</span>'+names.map(n=>'<input type="number" id="'+id+n+'" aria-label="方案 '+n+' '+title+'">').join('');
+    const unit=fieldUnit(id),label=title.replace(/ \/ (?:mm|Ω|V|rpm|kg)/,'');
+    row.innerHTML='<span title="'+title+'">'+label+'</span>'+names.map(n=>'<input type="number" id="'+id+n+'" aria-label="方案 '+n+' '+title+'">').join('')+'<small class="unit">'+unit+'</small>';
     const group=['sensorHeight','ledR','load','rxV','pitch','boardWidth','boardDepth','hole','sensorInset','boardRight'].includes(id)?'sensor':
       ['mass','gear','efficiency','rolling','supplyV','maxRPM'].includes(id)?'drive':'chassis';
     inspectorGroups[group].append(row);
@@ -1898,30 +2646,39 @@ function init(){
       el.onblur=()=>{if(el.value===''||el.valueAsNumber!==designs[n][id])commit();};
     }
   }
+  for(const group of Object.values(inspectorGroups)){
+    const count=document.createElement('span');count.className='meta';
+    count.textContent=group.querySelectorAll('.field').length+' 项';group.querySelector('summary').append(count);
+  }
   initCadDesign();names.forEach(layoutEditor);initCourse();initScan();initControllers();
   const labels={spatial:{lab:'Sensors Lab 高度模型',box:'均匀核假设'},light:{room:'室内标定 / 室内运行',bright:'室内标定 / 强光运行'},wheelCap:{0:'理想跟随',0.6:'±0.6 m/s',1:'±1 m/s'}};
   const units={controlRef:' mm',aspect:'×',line:' mm',spot:' mm',threshold:'',speed:' m/s',startOffset:' mm',startYaw:'°'};
   document.querySelectorAll('input[data-shared=line]').forEach(el=>el.onchange=()=>commitTrack('line',el.valueAsNumber));
   document.querySelectorAll('select[data-shared]').forEach(el=>{
-    const key=el.dataset.shared;el.innerHTML=choices[key].map(v=>'<option value="'+v+'">'+(labels[key]?.[v]??v+units[key])+'</option>').join('');el.value=shared[key];
+    const key=el.dataset.shared;el.classList.toggle('numeric',typeof choices[key][0]==='number');el.innerHTML=choices[key].map(v=>'<option value="'+v+'">'+(labels[key]?.[v]??v+units[key])+'</option>').join('');el.value=shared[key];
     el.onchange=()=>{shared[key]=typeof choices[key][0]==='string'?el.value:Number(el.value);document.querySelectorAll('[data-shared="'+key+'"]').forEach(o=>o.value=el.value);invalidate();};
   });
-  for(const [id,title,min,max,unit] of [['depth','后轴入道',-300,250,'mm'],['offset','横偏',-100,100,'mm'],['yaw','偏航',-60,60,'°']]){
+  for(const [id,title,min,max,unit] of [['depth','后轴入道深度',-300,250,'mm'],['offset','横偏',-100,100,'mm'],['yaw','偏航',-60,60,'°']]){
     const label=document.createElement('label');label.textContent=title+' ';
     const el=document.createElement('input');Object.assign(el,{type:'number',min,max,step:1,value:pose[id],id:'poseInput'+id});
-    label.append(el,' '+unit);byId('poseFields').append(label);
-    el.onchange=()=>{if(el.value===''||!el.validity.valid){el.value=pose[id];return;}pose[id]=el.valueAsNumber;resetScan();updateCAD();};
+    label.append(el);label.insertAdjacentHTML('beforeend','<small class="unit">'+unit+'</small>');byId('poseFields').append(label);
+    el.onchange=()=>{if(el.value===''||!el.validity.valid){el.value=pose[id];return;}pose[id]=el.valueAsNumber;resetScan();updateCAD();updateMeasurements();};
   }
   for(const n of names)byId('map'+n).onclick=ev=>{
     const rect=ev.currentTarget.getBoundingClientRect(),a=mapArea(rect.width,rect.height),x=ev.clientX-rect.left,y=ev.clientY-rect.top;
     if(x<a.l||x>a.r||y<a.t||y>a.b)return;
     pose.yaw=Math.round(-60+120*(x-a.l)/(a.r-a.l));pose.offset=Math.round(100-200*(y-a.t)/(a.b-a.t));
-    byId('poseInputoffset').value=pose.offset;byId('poseInputyaw').value=pose.yaw;resetScan();updateCAD();
+    byId('poseInputoffset').value=pose.offset;byId('poseInputyaw').value=pose.yaw;resetScan();updateCAD();updateMeasurements();
   };
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
-  byId('shift').oninput=()=>{names.forEach(drawBoard);drawCapture();byId('shiftValue').textContent=format(+byId('shift').value);};
-  byId('defaults').onclick=()=>{for(const n of names){importJobs[n]?.abort();byId('importStatus'+n).textContent='';}carViewBounds=null;Object.assign(designs.A,base);Object.assign(designs.B,base,{layout:'distributed'});byId('validation').textContent='';updateInputs();invalidate();};
-  byId('copyAB').onclick=()=>{importJobs.B?.abort();byId('importStatusB').textContent='';Object.assign(designs.B,structuredClone(designs.A));updateInputs();invalidate();};
+  byId('shift').oninput=()=>{names.forEach(drawBoard);drawCapture();displayReading(byId('shiftValue'),format(+byId('shift').value));updateMeasurements();};
+  for(const n of names)byId('vehicleModel'+n).onchange=e=>selectVehicleModel(n,e.target.value);
+  byId('defaults').onclick=()=>{
+    for(const n of names){importJobs[n]?.abort();byId('importStatus'+n).textContent='';alternateDesigns[n]=null;}
+    designs.A={...base};designs.B={...base,layout:'distributed'};
+    carViewBounds=null;byId('validation').textContent='';updateInputs();invalidate();
+  };
+  byId('copyAB').onclick=()=>copyDesignToB(false);
   for(const id of ['raceStart','sweepStart']){
     const el=byId(id);el.add(new Option('全程往返','full'));
     for(const [id,title] of stages)el.add(new Option(title,id));
@@ -1929,13 +2686,13 @@ function init(){
   }
   for(const panel of ['raceStartFields','sweepStartFields']){
     const editor=document.createElement('details');
-    editor.innerHTML='<summary>材料标定</summary><div class="controls"><label>黑面 <input type="number" step="any" data-material="black"></label><label>白线 <input type="number" step="any" data-material="white"></label><button>应用</button><output role="status"></output></div><p class="foot">两项均填同一台架条件下的归一化读数。参考黑面为 0，参考白线为 1。两项留空沿用参考材料；输入作用于第 2 段接缝后的表面。</p>';
+    editor.innerHTML='<summary>材料标定</summary><div class="controls"><label>黑面读数 <input type="number" step="any" data-material="black"></label><label>白线读数 <input type="number" step="any" data-material="white"></label><button>应用</button><output role="status"></output></div><p class="foot">用同一台架条件下的两组读数标定第 2 段接缝后的路面。以参考黑面为 0、参考白线为 1 做归一化。两栏都留空时，沿用参考材料。</p>';
     byId(panel).append(editor);
     editor.querySelector('button').onclick=()=>{
       const fields=[...editor.querySelectorAll('input')],status=editor.querySelector('output');
       const vals=fields.map(el=>el.value===''?null:el.valueAsNumber);
       if(fields.some(el=>el.validity.badInput)||vals.some(v=>v!==null&&!Number.isFinite(v))||((vals[0]===null)!==(vals[1]===null))){
-        status.textContent='黑面与白线读数须成对填写。';return;
+        status.textContent='请同时填写黑面和白线读数，或将两栏都留空。';return;
       }
       [shared.surfaceBlack,shared.surfaceWhite]=vals;
       document.querySelectorAll('[data-material]').forEach(el=>el.value=(el.dataset.material==='black'?vals[0]:vals[1])??'');
@@ -1956,7 +2713,17 @@ function init(){
   byId('export').onclick=csvExport;
   byId('raw').innerHTML='<table class="metrics"><thead><tr><th>原表行</th><th>探头高度 mm</th><th>黑面 V</th><th>白线 V</th></tr></thead><tbody>'+rawHeight.map(([height,b,w],i)=>'<tr><td>'+(14+i)+'</td><td>'+height.toFixed(2)+'</td><td>'+b.toFixed(4)+'</td><td>'+w.toFixed(4)+'</td></tr>').join('')+'</tbody></table>';
   byId('fitData').innerHTML='<table class="metrics"><tr><th>探头高度 mm</th><th>横移位置数</th><th>50% 触发总宽 / mm</th><th>横向 σ / mm</th><th>横移拟合 RMSE / V</th></tr>'+Object.entries(scans).map(([k,v])=>'<tr><td>'+v.height+'</td><td>'+v.points.length+'</td><td>'+fitted[k].width.toFixed(2)+'</td><td>'+fitted[k].sigma.toFixed(2)+'</td><td>'+scanResidual(k).toFixed(3)+'</td></tr>').join('')+'</table>';
-  new ResizeObserver(()=>{if(mode==='source')Object.keys(scans).forEach(drawFit);}).observe(byId('sources'));
+  const fieldHints={
+    line:'赛道白线的宽度，单位为 mm。综合赛道各段有固定线宽。',
+    sensorHeight:'从探头量到地面。低于 13.3 mm 时，模型用外推估算横向响应。',
+    spot:'均匀光斑模型中，光斑沿车身左右方向的宽度。',
+    aspect:'光斑前后长度与左右宽度的比值。',
+    threshold:'单个探头的归一化读数达到这个值时，算作检测到白线。',
+    controlRef:'这个距离决定 Handbook 比例 P 和原模型 PD 的比例增益 Kp = 2/L²。',
+    startOffset:'起步时后轴中心偏离白线的距离，向右为正。',
+    startYaw:'起步时车头相对白线的角度，向右为正。',
+    wheelCap:'限制每个车轮的线速度。轮速也受轮端转速上限约束。'
+  };
   for(const row of document.querySelectorAll('#parameterGuide [data-fields]')){
     const description=row.cells[1];
     description.id='formula-'+row.dataset.fields.split(' ')[0];
@@ -1964,17 +2731,40 @@ function init(){
       const controls=[...names.map(n=>byId(field+n)),byId('track'+field),...document.querySelectorAll('[data-shared="'+field+'"]')];
       for(const el of controls.filter(Boolean)){
         el.setAttribute('aria-describedby',description.id);
-        el.title=[el.title,description.textContent].filter(Boolean).join(' ');
+        if(fieldHints[field])el.title=fieldHints[field];
       }
     }
   }
+  for(const canvas of document.querySelectorAll('canvas.cadplot,canvas.raceplot')){
+    const host=document.createElement('div');host.className='canvas-host';
+    canvas.before(host);host.append(canvas);
+    host.insertAdjacentHTML('beforeend','<span class="cursor-cross" hidden aria-hidden="true"><span></span></span>');
+    canvas.addEventListener('pointermove',e=>{
+      const f=projections.get(canvas);if(!f)return;
+      const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left-f.cx)/f.scale,y=(e.clientY-rect.top-f.cy)/f.scale;
+      drawCursor(canvas,e,f.plan?-y:x,f.plan?x:y);
+    });
+    canvas.addEventListener('pointerleave',()=>{host.lastElementChild.hidden=true;byId('cursorStatus').textContent='X — Y —';});
+  }
+  TrialBench.init();
   initWorkbench();
-  if(new URLSearchParams(location.search).get('scenario')==='extreme'){
+  const query=new URLSearchParams(location.search);
+  if(query.get('vehicle')==='currentCad'){
+    selectVehicleModel('A','currentCad');
+    byId('trialVehicle').value='currentCad';
+  }
+  if(query.get('view')==='trials')show('trials');
+  else if(query.get('scenario')==='extreme'){
     byId('scenario').value=byId('scanScenario').value='extreme';
     byId('raceStartFields').hidden=byId('sweepStartFields').hidden=false;show('race');
   }else show('pcb');
   SimLocale.start(render);
-  let lastWidth=0;new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(w>0&&w!==lastWidth){lastWidth=w;render();}}).observe(document.querySelector('.work'));
+  let redraw=0;
+  const resize=new ResizeObserver(entries=>{
+    if(redraw||!entries.some(e=>e.contentRect.width&&e.contentRect.height))return;
+    redraw=requestAnimationFrame(()=>{redraw=0;render();});
+  });
+  document.querySelectorAll('canvas').forEach(canvas=>resize.observe(canvas));
 }
 if(typeof window!=='undefined')init();
 </script></body></html>

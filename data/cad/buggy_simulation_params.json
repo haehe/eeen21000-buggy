@@ -1,0 +1,95 @@
+{
+  "units": "mm_and_deg",
+  "frame_convention": {
+    "origin": "midpoint_of_drive_axle_projected_to_ground",
+    "x_lateral_right_positive": true,
+    "y_forward_positive": true,
+    "z_up_positive": true
+  },
+  "chassis": {
+    "overall_envelope_mm": {
+      "width_x": 234.07,
+      "length_y": 191.2,
+      "height_z": 114.53
+    },
+    "envelope_bounds_mm": {
+      "x_min": -117.03,
+      "x_max": 117.03,
+      "y_min": -41.0,
+      "y_max": 150.2,
+      "z_min": 0.0,
+      "z_max": 114.53
+    },
+    "wheel_track_mm": 194.8,
+    "wheel_outer_diameter_mm": 82.0,
+    "wheel_axle_height_mm": 40.98,
+    "wheel_width_mm": 39.27,
+    "gearbox_ratio": 15.0,
+    "castor_count": 1,
+    "castor_forward_mm": 78.26,
+    "castor_ball_diameter_mm": 20.2,
+    "castor_cad_ground_gap_mm": 4.34
+  },
+  "sensor_array": {
+    "model": "TCRT5000_breakout_x6",
+    "count": 6,
+    "lookahead_from_axle_mm": 121.09,
+    "target_sensing_clearance_mm": 8.0,
+    "array_yaw_deg": 0.7073,
+    "midpoint_lateral_offset_mm": -0.3738,
+    "adjacent_spacings_mm": [
+      15.0,
+      15.0,
+      12.0,
+      15.0,
+      15.0
+    ],
+    "total_span_mm": 72.0,
+    "sensors": [
+      {
+        "id": "S1",
+        "x_rel_O_mm": -36.0,
+        "x_veh_mm": -36.371,
+        "y_veh_mm": 120.645
+      },
+      {
+        "id": "S2",
+        "x_rel_O_mm": -21.0,
+        "x_veh_mm": -21.372,
+        "y_veh_mm": 120.83
+      },
+      {
+        "id": "S3",
+        "x_rel_O_mm": -6.0,
+        "x_veh_mm": -6.373,
+        "y_veh_mm": 121.016
+      },
+      {
+        "id": "S4",
+        "x_rel_O_mm": 6.0,
+        "x_veh_mm": 5.626,
+        "y_veh_mm": 121.164
+      },
+      {
+        "id": "S5",
+        "x_rel_O_mm": 21.0,
+        "x_veh_mm": 20.625,
+        "y_veh_mm": 121.349
+      },
+      {
+        "id": "S6",
+        "x_rel_O_mm": 36.0,
+        "x_veh_mm": 35.623,
+        "y_veh_mm": 121.534
+      }
+    ]
+  },
+  "to_calibrate_on_hardware": [
+    "total_mass_kg",
+    "yaw_inertia_Iz_kg_m2",
+    "loaded_wheel_circumference_mm",
+    "motor_kv_and_time_constant_s",
+    "adc_channel_to_S1_S6_mapping",
+    "tcrt5000_spot_response_width_at_8mm"
+  ]
+}
